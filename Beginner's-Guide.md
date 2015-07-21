@@ -49,3 +49,5 @@ Concerning COBOL or TypeCobol lexical analysis, use the following method to writ
 5. Commit and profit.
 
 You have an example of language syntax test adding commit [[here|https://github.com/TypeCobolTeam/TypeCobol/commit/7d2dfee5ce1a744ff3ad64105d3ddf63d12d9a99]].
+
+To participate to, or simply to have an idea of the COBOL syntax implementation progression, take a look at [[this page|https://github.com/TypeCobolTeam/TypeCobol/wiki/Statements-priority-of-implementation]].
