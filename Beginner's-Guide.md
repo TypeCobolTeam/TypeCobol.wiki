@@ -8,7 +8,8 @@ Everybody can create [[issues|https://github.com/TypeCobolTeam/TypeCobol/issues]
 ## <a name="github">About Github</a>
 
 Github pretty much takes you by the hand so you won't feel too lost during your first few days of use.
-However here is an additional [[useful link|https://guides.github.com/activities/hello-world/]].
+
+In addition to [[Github's bootcamp|https://help.github.com/categories/bootcamp/]] (you get it on your profile page), here is an additional [[useful link|https://guides.github.com/activities/hello-world/]].
 * You shouldn't need to **Create a repository**, so you can forget about this section.
 * Feel free to **Open an issue** when you deem it necessary. Tag your issue whith the existing labels as much as possible. An issue should ne closed only if the task is done, meaning :
  1. There's a commit that fixes the issue
@@ -31,7 +32,7 @@ Github users foreign to the TypeCobolTeam [[organization|https://github.com/blog
 1. Create an issue describing what they want to do, labelling this issue with the _proposal_ label. Discussion ensue. If accepted by the TypeCobol Team, the issue gets the _enhancement_ label.
 2. [[Fork|https://help.github.com/articles/fork-a-repo/]] the TypeCobol Repository
 3. Hack the code as desired.
-4. Create a **Open a Pull Request** when the job is done. The pull request will be analyzed by TypeCobol Team members. When the Pull Request is good, a TypeCobol Team member will **Merge Pull Request**.
+4. **Open a Pull Request** when the job is done. The pull request will be analyzed by TypeCobol Team members. When the Pull Request is good, a TypeCobol Team member will **Merge Pull Request**.
 
 ## <a name="tests">About tests</a>
 
