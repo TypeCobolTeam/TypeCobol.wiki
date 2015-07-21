@@ -1,0 +1,23 @@
+# Beginner's Guide
+
+## About Github
+
+Github pretty much takes you by the hand so you won't feel too lost during your first few days of use.
+However here is an additional [[useful link|https://guides.github.com/activities/hello-world/]].
+* You shouldn't need to **Create a repository**, so you can forget about this section.
+* Feel free to **Open an issue** when you deem it necessary. Tag your issue whith the existing labels as much as possible. An issue should ne closed only if the task is done, meaning :
+ 1. There's a commit that fixes the issue
+ 2. Unit tests are written and committed, so the issue won't happen again
+Know that you can reference other github users in an issue with `@<pseudonym>`. The referenced user will be notified, allowing you to "poke" him/her and get his/her attention on a specific subject.
+* Git branch creation is easy and lightweight, so **Create a branch** for each focused but ongoing development (more than a few commits or more than a day worth of work).
+* **Commit** early, **Commit** often. Make your commits as atomic as possible. Branching is your friend for bigger scopes features/bugs. If your commits are related to an already created issue (and they _should_ be!), mention the issue in your commit comment, so your commit and the issue are intervined together. This can be done using the following syntax `issue #<issue number>: <your comment>`, and makes backtracking a lot easier.
+* Github users foreign to the TypeCobolTeam [[organization|https://github.com/blog/674-introducing-organizations]] and interested by contributing to the TypeCobol project have to :
+ 1. Create an issue describing what they want to do, labelling this issue with the _proposal_ label. Discussion ensue. If accepted by the TypeCobol Team, the issue gets the _enhancement_ label.
+ 1. [[Fork|https://help.github.com/articles/fork-a-repo/]] the TypeCobol Repository
+ 2. Hack the code as desired.
+ 3. Create a **Open a Pull Request** when the job is done. The pull request will be analyzed by TypeCobol Team members. When the Pull Request is good, a TypeCobol Team member will **Merge Pull Request**.
+* On the other hand, TypeCobol Team members can commit and push their work directly on the repository.
+
+## About the project
+The [[TypeCobol|https://github.com/TypeCobolTeam/TypeCobol]] project is owned by the organization [[TypeCobol Team|https://github.com/TypeCobolTeam]]. Members of the [[Taskforce|https://github.com/orgs/TypeCobolTeam/teams/taskforce]] can freely commit, push and merge, but only [[Owners|https://github.com/orgs/TypeCobolTeam/teams/owners]] can directly act on the organization settings, on teams (_ie._ add or remove members) or on repositories (_ie._ create and delete repositories).
+Everybody can create [[issues|https://github.com/TypeCobolTeam/TypeCobol/issues]], but people who do not belong to the TypeCobol Team should only create issues with the _proposal_ label.
