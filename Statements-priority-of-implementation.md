@@ -16,4 +16,4 @@ Feel free to commit some unit tests about syntax recognition (like [this](https:
 * If the tests for a rule exist, but if it is yet not implemented (test don't "pass" when run), its issue has the label **To Fix**.
 * If a rule has enough tests, and if these tests "pass" when run, its issue can be closed.
 
-When you commit tests or code for a specific rule, don't forget to reference the appropriate issue by writing ``#<issue number>`` in your code comment.
+When you commit tests or code for a specific rule, don't forget to reference the appropriate issue by writing ``issue #<issue number>`` in your code comment.
