@@ -9,8 +9,11 @@ Don't be fooled by the fact that some milestones are at 100% completion : for no
 
 Feel free to commit some unit tests about syntax recognition (like [this](https://github.com/TypeCobolTeam/TypeCobol/commit/7d2dfee5ce1a744ff3ad64105d3ddf63d12d9a99)) even before it is implemented, but please create the appropriate issue (if it isn't already created), and link the issue to the appropriate milestone ! This will better allow progress tracking.
 
-To make things clear :
+#### To make things clear :
+
 * If a rule implementation has not begun, its issue does not exist or has the label **To Analyze**.
 * If a rule is implemented, but not tested, or tests coverage is not sufficient, its issue has the label **To Test**.
 * If the tests for a rule exist, but if it is yet not implemented (test don't "pass" when run), its issue has the label **To Fix**.
 * If a rule has enough tests, and if these tests "pass" when run, its issue can be closed.
+
+When you commit tests or code for a specific rule, don't forget to reference the appropriate issue by writing ``#<issue number>`` in your code comment.
