@@ -3,7 +3,7 @@
 ## <a name="project">About the project</a>
 
 The [[TypeCobol|https://github.com/TypeCobolTeam/TypeCobol]] project is owned by the organization [[TypeCobol Team|https://github.com/TypeCobolTeam]]. Members of the [[Taskforce|https://github.com/orgs/TypeCobolTeam/teams/taskforce]] can freely commit, push and merge, but only [[Owners|https://github.com/orgs/TypeCobolTeam/teams/owners]] can directly act on the organization settings, on teams (_ie._ add or remove members) or on repositories (_ie._ create and delete repositories).
-Everybody can create [[issues|https://github.com/TypeCobolTeam/TypeCobol/issues]], but people who do not belong to the TypeCobol Team should only create issues with the _proposal_ label.
+Everybody can create [[issues|https://github.com/TypeCobolTeam/TypeCobol/issues]], but people who do not belong to the TypeCobol Team should only create issues with the _proposal_ label. People who do not belong [[cannot be assigned any issue|https://help.github.com/articles/permission-levels-for-an-organization-repository]], either.
 
 ## <a name="github">About Github</a>
 
