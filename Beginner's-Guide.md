@@ -38,16 +38,6 @@ Github users foreign to the TypeCobolTeam [[organization|https://github.com/blog
 
 For a feature to be finished or a bug to be fixed, sufficient unit tests must be written. No issue shall be closed if the unit tests are not written.
 
-### Syntax analysis tests
-
-Concerning COBOL or TypeCobol lexical analysis, use the following method to write tests:
-
-1. Write COBOL source code in one (or more) _.cbl_ file(s) put in the **TypeCobol.Test/Compiler/Parser/Samples** directory. Remember that you have to test _valid_ syntax as long as _invalid_ syntax. Don't hesitate to comment the intention behind the code.
-2. Write the expected result in one (or more) _.txt_ file(s) put in the **TypeCobol.Test/Compiler/Parser/ResultFiles** directory.
-3. Glue the test source and result together with some C#.
-4. Run all tests to be sure that your new test is a success and that you didn't broke any other test as a side effect.
-5. Commit and profit.
-
-You have an example of language syntax test adding commit [[here|https://github.com/TypeCobolTeam/TypeCobol/commit/7d2dfee5ce1a744ff3ad64105d3ddf63d12d9a99]].
+Concerning writing of COBOL syntax specific tests, take a look at [[this page|https://github.com/TypeCobolTeam/TypeCobol/wiki/Grammar-validation-by-unit-tests]].
 
 To participate to, or simply to have an idea of the COBOL syntax implementation progression, take a look at [[this page|https://github.com/TypeCobolTeam/TypeCobol/wiki/Statements-priority-of-implementation]].
