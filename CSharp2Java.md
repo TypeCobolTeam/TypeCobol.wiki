@@ -1,7 +1,7 @@
 ## Candidates
 
 1. Tangible Software CSharp to Java Converter (let's call it **CStoJC**)
- * GUI only. And the GUI is _very_ slow to initialize.
+ * GUI only. And the GUI is _very_ slow to initialize (like, 30s).
  * closed source
 2. Twiglet Software **CS2J**
  * usable via CLI or GUI
