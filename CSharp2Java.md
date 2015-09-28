@@ -19,6 +19,10 @@ Each comment is rewritten as is by all candidate. It other words: commented code
 `System.Console.WriteLine` converted to `System.out.println`.
 **TODO** Collections and Collection of generics
 
+#### Multiple classes in a single file
+![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) As Java allows only one `public` class in each file, all candidates write each class in its own file.
+**TODO** check edge cases
+
 ### Same but different
 
 #### Nested classes
@@ -29,8 +33,8 @@ Each comment is rewritten as is by all candidate. It other words: commented code
 #### Preprocessor directives
 **Tested with:** `#if DEBUG #else #endif`
 
-1. **CStoJC:** Takes both conditions and puts TODO comments
-2. **CS2J:** Takes RELEASE (else) condition.
+1. **CStoJC:** ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Takes both conditions and puts TODO comments
+2. **CS2J:** ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Takes RELEASE (else) condition.
 
 #### Implicit typing
 **Tested with:** 
