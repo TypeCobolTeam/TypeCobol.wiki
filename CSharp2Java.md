@@ -10,13 +10,28 @@
 
 ## Features
 
-### PREPROCESSOR DIRECTIVES
+### Twists
+
+#### Comments
+Each comment is rewritten as is by all candidate. It other words: commented code won't be converted at all.
+
+#### Librairies equivalents
+`System.Console.WriteLine` converted to `System.out.println`.
+
+### Same but different
+
+#### Nested classes
+![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) C# nested class are correctly generated as Java static nested classes by all candidates.
+
+### Unsupported by Java
+
+#### Preprocessor directives
 **Tested with:** `#if DEBUG #else #endif`
 
 1. **CStoJC:** Takes both conditions and puts TODO comments
 2. **CS2J:** Takes RELEASE (else) condition.
 
-### IMPLICIT TYPES
+#### Implicit typing
 **Tested with:** 
 ```csharp
 using Antlr4.Runtime; // not found
@@ -31,39 +46,23 @@ class Hello {
 }
 ```
 1. **CStoJC:** 
-```java
-import Antlr4.Runtime.*;
-
-public class Hello {
-    static void main(String[] args) {
-        RuleContext c1 = new RuleContext();
-        RuleContext c2 = new RuleContext();
-        Dummy d1 = new Dummy();
-        Dummy d2 = new Dummy();
-    }
-}
-```
-* Despite the C# using not being found, the Java import is deduced.
-* Usage of instances of not found classes is not a problem.
-* Implicit typing using `var` is not a problem.
+ * ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Despite the C# using not being found, a Java import line is guessed.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Usage of instances of not found classes is not a problem.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Implicit typing using `var` is not a problem.
 
 2. **CS2J:**
-```java
-// no import
-public class Hello {
-    public static void main(String[] args) throws Exception {
-        Hello.Main(args);
-    }
+ * ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Not found C# using is just discarded.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Usage of instances of not found classes is not a problem, as long as they are explicitely typed.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Implicit typing using `var` is not a problem when type is found.
+ * ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Implicit typing of not found classes gives "UNSUPPORTED" comment.
 
-    static void Main(String[] args) throws Exception {
-        RuleContext c1 = new RuleContext();
-        /* [UNSUPPORTED] 'var' as type is unsupported "var" */ c2 = new RuleContext();
-        Dummy d1 = new Dummy();
-        Dummy d2 = new Dummy();
-    }
-}
-```
-* Not found C# using is just discarded.
-* Usage of instances of not found classes is not a problem, as long as they are explicitely typed.
-* Implicit typing using `var` is not a problem when type is found.
-* Implicit typing of not found classes gives "UNSUPPORTED" comment.
+#### Switch
+
+1. **CStoJC:**
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on integer as is.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` with fall-though as is, although unsupported by C#.
+ * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `switch` on string as is, although unsupported by Java.
+2. **CS2J:**
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on integer as is.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` with fall-though as is, although unsupported by C#.
+ * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on string as a sequence of `if ... else` with local variable.
