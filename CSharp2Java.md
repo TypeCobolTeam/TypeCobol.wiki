@@ -15,15 +15,15 @@
 #### Comments
 Each comment is rewritten as is by all candidate. It other words: commented code won't be converted at all.
 
-#### Standard librairies equivalents
-`System.Console.WriteLine` converted to `System.out.println`.
-**TODO** Collections and Collection of generics
-
 #### Multiple classes in a single file
 ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) As Java allows only one `public` class in each file, all candidates write each class in its own file.
 **TODO** check edge cases
 
 ### Same but different
+
+#### Standard librairies equivalences
+`System.Console.WriteLine` converted to `System.out.println`.
+**TODO** Collections and Collection of generics
 
 #### Nested classes
 ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) C# nested class are correctly generated as Java static nested classes by all candidates.
