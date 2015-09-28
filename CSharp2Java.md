@@ -17,12 +17,17 @@ Each comment is rewritten as is by all candidate. It other words: commented code
 
 #### Multiple classes in a single file
 ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) As Java allows only one `public` class in each file, all candidates write each class in its own file.
+
 **TODO** check edge cases
 
 ### Same but different
 
 #### Standard librairies equivalences
-`System.Console.WriteLine` converted to `System.out.println`.
+* ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) `System.Console.WriteLine` converted to `System.out.println`.
+* `StreamReader` and `StreamWriter`
+ 1. **CStoJC:** ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converted as is.
+ 2. **CS2J:** ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Converted to `BufferedReader`/`BufferedInputStream` and `PrintWriter`/`PrintStream` (although `FileStream` is converted as is).
+
 **TODO** Collections and Collection of generics
 
 #### Nested classes
