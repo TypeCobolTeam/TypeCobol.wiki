@@ -14,7 +14,7 @@
 **Tested with:** `#if DEBUG #else #endif`
 
 1. **CStoJC:** Takes both conditions and puts TODO comments
-2. **CS2J:** Takes first condition
+2. **CS2J:** Takes RELEASE (else) condition.
 
 ### IMPLICIT TYPES
 **Tested with:** 
@@ -43,7 +43,7 @@ public class Hello {
     }
 }
 ```
-* Despite the C# using not being found, the Java import (not found either) was correctly deduced.
+* Despite the C# using not being found, the Java import is deduced.
 * Usage of instances of not found classes is not a problem.
 * Implicit typing using `var` is not a problem.
 
@@ -65,4 +65,5 @@ public class Hello {
 ```
 * Not found C# using is just discarded.
 * Usage of instances of not found classes is not a problem, as long as they are explicitely typed.
-* Implicit typing using `var` is not a problem when type is found. Implicit typing of not found classes gives "UNSUPPORTED" comment.
+* Implicit typing using `var` is not a problem when type is found.
+* Implicit typing of not found classes gives "UNSUPPORTED" comment.
