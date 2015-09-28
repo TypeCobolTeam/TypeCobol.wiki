@@ -73,3 +73,56 @@ class Hello {
  * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `goto` as is, although unsupported by Java. There is a TODO comment indicating goto does not exist.
 2. **CS2J:**
  * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `goto` as is, although unsupported by Java.
+
+#### Final methods
+**Tested with:**
+```csharp
+public class VirtualTest {
+	private class Parent {
+		public virtual void Overridable(string str) {
+			Console.WriteLine("In Parent.Overridable: " + str); 
+		}
+		public void NotOverridable(string str) {
+			Console.WriteLine("In Parent.Overridable: " + str); 
+		}
+	}
+	private class Child: Parent{
+		public void Overridable(int n){
+			Console.WriteLine("In Child.Overridable: " + n);    
+		}
+		public override void Overridable(string str){
+			Console.WriteLine("In Child.Overridable: " + str);  
+		}
+		public new void NotOverridable(string str) {
+			Console.WriteLine("In Child.NotOverridable: " + str); 
+		}
+	}
+
+    public static void test() {
+		Child ch = new Child();
+		ch.Overridable(100);
+		ch.Overridable("Should be child");
+		((Parent) ch).Overridable("Should be child");
+		ch.NotOverridable("Should be child");
+		((Parent) ch).NotOverridable("Should be parent");
+	}
+}
+```
+Calling `test()` results in the following (correct) output:
+```
+In Child.Overridable: 100
+In Child.Overridable: Should be child
+In Child.Overridable: Should be child
+In Child.NotOverridable: Should be child
+In Parent.Overridable: Should be parent
+```
+
+1. **CStoJC:** ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Makes `Parent`'s method `final` ; compilation thus breaks because of `Child` attempt to override a not overridable method of `Parent`.
+2. **CS2J:** ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) _Doesn't_ make `Parent`'s method `final` ; thus allowing `Child`'s definition of the method. Of course, calling `test()` thus results in the following (incorrect) output:
+```
+In Child.Overridable: 100
+In Child.Overridable: Should be child
+In Child.Overridable: Should be child
+In Child.NotOverridable: Should be child
+In Child.NotOverridable: Should be parent
+```
