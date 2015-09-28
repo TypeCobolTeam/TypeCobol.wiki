@@ -93,7 +93,7 @@ class Hello {
 2. **CS2J:**
  * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `goto` as is, although unsupported by Java.
 
-#### Final methods
+#### Override of `final` method
 **Tested with:**
 ```csharp
 public class VirtualTest {
@@ -112,6 +112,7 @@ public class VirtualTest {
 		public override void Overridable(string str){
 			Console.WriteLine("In Child.Overridable: " + str);  
 		}
+		// if 'new' is used, Java is screwed
 		public new void NotOverridable(string str) {
 			Console.WriteLine("In Child.NotOverridable: " + str); 
 		}
