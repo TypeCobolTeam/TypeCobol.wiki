@@ -15,8 +15,9 @@
 #### Comments
 Each comment is rewritten as is by all candidate. It other words: commented code won't be converted at all.
 
-#### Librairies equivalents
+#### Standard librairies equivalents
 `System.Console.WriteLine` converted to `System.out.println`.
+**TODO** Collections and Collection of generics
 
 ### Same but different
 
@@ -56,7 +57,7 @@ class Hello {
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Implicit typing using `var` is not a problem when type is found.
  * ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png) Implicit typing of not found classes gives "UNSUPPORTED" comment.
 
-#### Switch
+#### Switches
 
 1. **CStoJC:**
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on integer as is.
@@ -66,3 +67,9 @@ class Hello {
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on integer as is.
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` with fall-though as is, although unsupported by C#.
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Converts `switch` on string as a sequence of `if ... else` with local variable.
+
+#### Gotos
+1. **CStoJC:**
+ * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `goto` as is, although unsupported by Java. There is a TODO comment indicating goto does not exist.
+2. **CS2J:**
+ * ![KO](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ko-red.png) Converts `goto` as is, although unsupported by Java.
