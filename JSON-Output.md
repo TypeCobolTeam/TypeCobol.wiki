@@ -51,6 +51,7 @@ Proposal of JSON dump to be produced by our paser, feel free to comment! ٩(•�
             // 'legacy' diagnostics can be linked to the whole document instead of a specific Token ;
             // in this case, you could use the Diagnostic's "OffendingSymbol" to locate the error.
             // Not an ideal solution, I know   ⊙︿⊙
+            // We'll get rid of this "document wide" diagnostics ... someday
             "Diagnostics": [] 
         }
     ]
