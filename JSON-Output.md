@@ -35,11 +35,9 @@ Proposal of JSON dump to be produced by our paser, feel free to comment! ٩(•�
                             "ColumnStart": 4, // (int >0) character where the red waves underlining should begin
                             "ColumnEnd": 15,  // (int >0) character where the red waves underlining should end
                             "Message": "<description of the problem>", // (string) error message -english only for now
-                            "Info": {
-                                "Code": 28, // (int) error code
-                                "Severity": "error", // "error" | "warning" | "info"
-                                "Category": "Syntax" // "TextFormat" | "Tokens" | "Directives" | "Syntax" | "Semantics"
-                            },
+                            "Code": 28, // (int) error code
+                            "Severity": "error", // "error" | "warning" | "info"
+                            "Category": "Syntax" // "TextFormat" | "Tokens" | "Directives" | "Syntax" | "Semantics"
                             "OffendingSymbol": {
                                 // this is one of the Tokens of the "ConsumedTokens" list
                             },
