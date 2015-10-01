@@ -76,6 +76,30 @@ class Hello {
  * ![OK](http://iconizer.net/files/Sketchdock_Ecommerce_Icons/orig/ok-green.png) Implicit typing using `var` is not a problem when type is found.
  * ![WARNING](http://findicons.com/files/icons/2015/24x24_free_application/24/warning.png)![EDIT](http://findicons.com/files/icons/1726/jini_icon_theme/24/stock_edit.png) Implicit typing of not found classes gives "UNSUPPORTED" comment.
 
+#### Nullable types
+
+Nullable types are converted in Java to boxed types ; as class instances, boxed types can be `null`.
+However, reading such null values will throw exceptions rather than preserving `null`.
+
+So:
+```csharp
+public static long? GetIntegerLiteral(X x) {
+    if (x != null) {
+        // return long
+    }
+    return null
+}
+```
+Gives:
+```java
+public static Long GetIntegerLiteral(X x) {
+    if (x != null) {
+        // return Long
+    }
+    return null
+}
+```
+
 #### Switches
 
 1. **CStoJC:**
