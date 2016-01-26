@@ -1,8 +1,7 @@
-# Open Source License
-
 The code of this repository is published under the CeCILL-C v1 Open Source Licence, which is very similar to the **LGPL** but was adapted to be compatible with the french law.
 
-http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html
+* [full text](https://github.com/TypeCobolTeam/TypeCobol/blob/master/LICENSE.md)
+* [original source](http://www.cecill.info/licences/Licence_CeCILL-C_V1-en.html)
 
 Summary :
 
