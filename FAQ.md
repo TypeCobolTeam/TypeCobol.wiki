@@ -16,14 +16,13 @@ However, we want to provide extension points so our parser can delegate some of 
 
 #### If your primary goal is to integrate your parser in Eclipse/RDz, why did you choose C# over Java ?
 
-To be completely honest, we thought about it. [[Here|CSharp2Java]] are some [[proofs|https://github.com/TypeCobolTeam/TypeCobol/issues?q=milestone%3A%22[CANCELED]+C%23+%3E+Java+conversion%22]].
-
-However, we dismissed ths solutions for the following reasons :
-
-1. First, for legacy reasons. The prototype initaly written by @laurentprudhon was full C#, and we did stick with it.
-2. Second, for pragmatic reasons: as we wanted to clearly separate our parser from GUI-specific concerns, it has to be able to live as a server.
+1. First, for pragmatic reasons: as we wanted to clearly separate our parser from GUI-specific concerns, it has to be able to live as a server.
    So, why chose a language only suited for one of its purposes ?
+2. Second, for legacy reasons. The prototype initaly written by @laurentprudhon was full C#, and we did stick with it.
 3. Third, because our organization is more used to work in C# than in Java.
+
+To be completely honest, we thought about converting from C# to Java. [[Here|CSharp2Java]] are some [[proofs|https://github.com/TypeCobolTeam/TypeCobol/issues?q=milestone%3A%22[CANCELED]+C%23+%3E+Java+conversion%22]].
+However, we dismissed this solution for the reasons listed up there.
 
 #### See, I've got this problem or question, and your FAQ doesn't even talk about it!
 
