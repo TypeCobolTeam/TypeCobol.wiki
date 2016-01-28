@@ -46,7 +46,7 @@
   * [[Program class parser|TypeCobolStepParserProgramClass]]
   * [[Type checker|TypeCobolStepTypeChecker]]
   * [[Error handler|TypeCobolStepErrorHandler]]
-* [[API reference|APIAnalysis]]
+* [[API reference|APILib]]
 
 **Writing extensions**
 * [[Extension model and concepts|ExtensionConcepts]]
