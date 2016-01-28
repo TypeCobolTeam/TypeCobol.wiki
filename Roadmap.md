@@ -1,4 +1,4 @@
-Here is a list of feature we would like to be implemented, grouped by milestone.
+Here is a list of features we would like to be implemented, grouped by milestone.
 
 #### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
 * [x] Integrate [ANTLR](http://www.antlr.org/about.html) *current version:* **4.5** *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/d996c1146acc7a42c40d0e3e6cf30863363bdbf3#diff-9f88ec3e69a2a3e079972ae3a6a48adb)*
@@ -20,6 +20,9 @@ Here is a list of feature we would like to be implemented, grouped by milestone.
 * [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
 * [ ] Optimize data serialization
 * [ ] Define an interface for the server allowing to support all features of a modern IDE
+
+#### Create the TypeCobol language
+_list TypeCobol specific roadmap here_
 
 #### Make all this available to one or more IDE
 _list most-wanted features here_
