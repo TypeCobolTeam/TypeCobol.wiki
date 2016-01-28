@@ -1,0 +1,25 @@
+Here is a list of feature we would like to be implemented, grouped by milestone.
+
+#### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
+* [x] Integrate [ANTLR](http://www.antlr.org/about.html) *current version:* **4.5** *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/d996c1146acc7a42c40d0e3e6cf30863363bdbf3#diff-9f88ec3e69a2a3e079972ae3a6a48adb)*
+
+#### Do syntactic analysis \[[?](https://en.wikipedia.org/wiki/Parsing)\]
+* [x] Write a complete Cobol grammar
+* [x] Build ANTLR tokens into into code elements
+* [ ] Implement 100% of Cobol _syntactic_ errors
+
+#### Do semantic analysis
+* [ ] Build an abstract syntax tree \[[?](https://en.wikipedia.org/wiki/Abstract_syntax_tree)\]
+* [x] Build a symbol table \[[?](https://en.wikipedia.org/wiki/Symbol_table)\] *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/a55e4acdabcc655add76d96ace452a86a35fad5d#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
+* [x] Be able to resolve naming errors *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/eceb424d80fb2f8cff349b487bb7cf482500414f#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
+* [ ] Build a representation for Cobol types
+* [ ] Be able to resolve type errors
+* [ ] Implement 100% of COBOL _semantic_ errors
+
+#### Run as a server to be incremental
+* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
+* [ ] Optimize data serialization
+* [ ] Define an interface for the server allowing to support all features of a modern IDE
+
+#### Make all this available to one or more IDE
+_list most-wanted features here_
