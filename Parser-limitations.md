@@ -1,4 +1,4 @@
-# Current limitations of TypeCobol parsing
+### Cobol parsing known limitations
 
 **The following cases are allowed by Cobol reference but will not be accepted:**
 * Paragraph and variables identifiers which contains only numeric characters. For example, `01.` is a valid data description entry but can also be a paragraph name.
