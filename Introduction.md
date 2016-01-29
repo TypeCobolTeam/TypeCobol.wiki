@@ -4,7 +4,7 @@
 4. [In practice, how does it work ?](#inpractice)
 5. [And ... who are you ?](#aboutus)
 
-## <a name="goals">About the projectWhat is TypeCobol?</a>
+## <a name="goals">What is TypeCobol?</a>
 
 The TypeCobol project goal is twofold:
 * create an [[incremental parser|https://en.wikipedia.org/wiki/Incremental_compiler]] for COBOL
