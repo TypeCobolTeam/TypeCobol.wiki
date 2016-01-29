@@ -1,5 +1,5 @@
 **Introduction**
-* [[TypeCobol Initiative]]
+* [[The TypeCobol Initiative|Introduction]]
 * [[License]]
 * [[Roadmap]]
 * [[FAQ]]
