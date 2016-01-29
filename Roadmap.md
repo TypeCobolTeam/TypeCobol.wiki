@@ -1,5 +1,7 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
+## Incremental parsing
+
 #### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
 * [x] Integrate [ANTLR](http://www.antlr.org/about.html) *current version:* **4.5** *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/d996c1146acc7a42c40d0e3e6cf30863363bdbf3#diff-9f88ec3e69a2a3e079972ae3a6a48adb)*
 
@@ -21,8 +23,20 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Optimize data serialization
 * [ ] Define an interface for the server allowing to support all features of a modern IDE
 
-#### Create the TypeCobol language
-_list TypeCobol specific roadmap here_
+## TypeCobol language
 
-#### Make all this available to one or more IDE
+#### Language specification
+_list features here_
+
+#### Integration to the incremental parser
+* [ ] Write the language grammar as a superset of Cobol grammar
+* [ ] Extend the Cobol AST with TypeCobol CodeElements
+
+#### Code generation
+* [ ] Generate Cobol code from a TypeCobol AST
+* [ ] Make the generated code [[RCS|https://en.wikipedia.org/wiki/Revision_Control_System]] friendly
+* [ ] Make the generated code Cobol debugging friendly
+
+## IDE integration
+
 _list most-wanted features here_
