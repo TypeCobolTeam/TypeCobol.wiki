@@ -54,3 +54,12 @@ And this is how it will look like:
 If your pull request cannot be merged "as is" because of conflicts between our `master`'s HEAD and the code proposed by your pull request, we'll have corrections to do. In many cases, this will mean solve conflicts in a way that prevents your original commits to be kept untouched.
 
 That's why it is always better that you make sure your pull request can be merged in our `master` without any conflict.
+
+## Integration of user-specific features
+
+One of our main goals is to make TypeCobol extensible, so any user can provide its own features or behaviours without the need to modify the core software. However there might be cases when this is not possible. We can then have a discussion about how TypeCobol can solve your problem.
+
+Some leads we can follow:
+* You are visibly missing an extension point. After all, would this extension point implemented, your feature wouldn't be blocked. So, let's think together about what is the best way to provide you the extensibility you need. Once properly specified and implemented, this extension point will benefit everyone.
+* Is your feature as specific as it seems? We'd like to implement as few user specific features as possible. However, maybe what you have in mind can be abstracted/generalized in a way that will profit to as many people as possible, and not only you?
+* We always have the last resort possibility: you have the source code, so you can always clone our repository, patch the source code yourself and roll with your own custom TypeCobol application: our [[License]] allows it!
