@@ -55,7 +55,7 @@ If your pull request cannot be merged "as is" because of conflicts between our `
 
 That's why it is always better that you make sure your pull request can be merged in our `master` without any conflict.
 
-## Integration of user-specific features
+## <a name="specific">Integration of user-specific features</a>
 
 One of our main goals is to make TypeCobol extensible, so any user can provide its own features or behaviours without the need to modify the core software. However there might be cases when this is not possible. We can then have a discussion about how TypeCobol can solve your problem.
 
