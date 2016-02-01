@@ -247,6 +247,10 @@ SymbolReference | Reference to a symbol defined in the Cobol syntax.
 
 **Namespace** : TypeCobol.Compiler.Parser
 
+Class               | Description
+                 ---|---
+ProgramClassBuilder | Builds a Program or Class object (see below) while visiting its parse tree.
+
 *Not yet implemented.*
 
 **Namespace** : TypeCobol.Compiler.CodeModel
@@ -256,9 +260,24 @@ Class | Description
 Program | Object graph (tree) representing a Cobol program.
 Class | Object graph (tree) representing a Cobol class.
 
+
 ### Step 6 : Compiler/TypeChecker - Semantic analysis, Type checking
 
-*Not yet implemented.*
+**Input**: *TODO*
+
+**Output**: *TODO*
+
+**Namespace**: TypeCobol.Compiler.CodeModel
+
+Class         | Description
+           ---|---
+SymbolTable   | Symbols declared in a given scope
+
+**Namespace**: TypeCobol.Compiler.CodeElements.Expressions
+
+Class         | Description
+           ---|---
+QualifiedName | Fully qualified symbol reference
 
 ### Step 7 : Compiler/Generator - Cobol source code generation from TypeCobol extended syntax
 
