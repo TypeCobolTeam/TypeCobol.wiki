@@ -1,5 +1,8 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
+
+# Milestone 1 (planned for end of 2016)
+
 ## Incremental parsing
 
 #### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
@@ -23,17 +26,26 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Optimize data serialization
 * [ ] Define an interface for the server allowing to support all features of a modern IDE
 
+## Cobol 85
+* [ ] Full Cobol 85 support (full grammar is written, but we still need to implement semantic checks)
+
+## Cobol 2002
+* [ ] Type (weaked and strong)
+
 ## TypeCobol language
+* [ ] Intrinsic type based on Cobol 2002 type:
+    * Types Date, bool, amount
+* [ ] "::" operator which is used as the dot operator in modern language
 
-#### Language specification
-_list features here_
 
+## Multiple layer of (Type)Cobol language
 #### Integration to the incremental parser
-* [ ] Write the language grammar as a superset of Cobol grammar
-* [ ] Extend the Cobol AST with TypeCobol CodeElements
+* [ ] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
+* [ ] Extend the Cobol 85 AST with Cobol 2002 and TypeCobol CodeElements
 
 #### Code generation
-* [ ] Generate Cobol code from a TypeCobol AST
+* [ ] Generate Cobol 85 code from a Cobol 2002 AST
+* [ ] Generate Cobol 2002 code from a TypeCobol AST
 * [ ] Make the generated code [[RCS|https://en.wikipedia.org/wiki/Revision_Control_System]] friendly
 * [ ] Make the generated code Cobol debugging friendly
 
