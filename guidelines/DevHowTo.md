@@ -31,7 +31,7 @@ However, due to git inner workings, this can be more tricky than it seems.
 
 ##### Best case scenario
 
-If your PR can be merged with our `master`'s HEAD without conflicts, you will directly appear in the repository commits history. There will be a "merge commit" by the TypeCobolTeam member who analysed your pull request, but the commit(s) grouped in your pull request will be yours.
+If your PR can be merged with our `master`'s HEAD without any conflict, you will directly appear in the repository commits history. There will be a "merge commit" by the TypeCobolTeam member who analysed your pull request, but the commit(s) grouped in your pull request will be yours.
 
 In practice, that's how we do it:
 ```
@@ -44,8 +44,13 @@ git push
 git branch -D <local branch>
 ```
 
+And this is how it will look like:
+<img src="https://raw.githubusercontent.com/wiki/TypeCobolTeam/TypeCobol/guidelines/DevHowToAuthorship.png" 
+ width="900" alt="Easy merge screenshot">
+**laurentprudhon**'s pull request could be merged without any conflict by **wiztigers**.
+
 ##### Worst case scenario
 
 If your pull request cannot be merged "as is" because of conflicts between our `master`'s HEAD and the code proposed by your pull request, we'll have corrections to do. In many cases, this will mean solve conflicts in a way that prevents your original commits to be kept untouched.
 
-That's why it is always better that you make sure your pull request can be merged in our `master` without conflicts.
+That's why it is always better that you make sure your pull request can be merged in our `master` without any conflict.
