@@ -36,6 +36,6 @@ Well, you can always [[create an issue|https://github.com/TypeCobolTeam/TypeCobo
 
 ***
 
-#### Hey, that is avesome ! Can I help?
+#### Hey, that is awesome ! Can I help?
 
 Why, thanks a lot! Of course you can, please [[check out how|DevHowTo]].
