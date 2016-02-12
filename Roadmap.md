@@ -19,12 +19,11 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] Be able to resolve naming errors *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/eceb424d80fb2f8cff349b487bb7cf482500414f#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
 * [ ] Build a representation for Cobol types
 * [ ] Be able to resolve type errors
-* [ ] Implement 100% of COBOL _semantic_ errors
+* [ ] Implement COBOL _semantic_ errors for most common statements
 
-#### Run as a server to be incremental
-* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
-* [ ] Optimize data serialization
-* [ ] Define an interface for the server allowing to support all features of a modern IDE
+#### Propose a Console Interface
+* [ ] Parse a Cobol file to check for errors
+* [ ] Convert a TypeCobol source file to a Cobol 2002 or Cobol 85 file
 
 ## Cobol 85
 * [ ] Full Cobol 85 support (full grammar is written, but we still need to implement semantic checks)
@@ -50,5 +49,20 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
+None
 
-_list most-wanted features here_
+
+# Milestone 2 (planned for end of 2016) - TypeCobolEditor for Eclipse
+
+## Incremental parsing
+#### Do semantic analysis
+* [ ] Implement 100% of COBOL _semantic_ errors
+
+#### Run as a server to be incremental
+* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
+* [ ] Optimize data serialization
+* [ ] Define an interface for the server allowing to support all features of a modern IDE
+
+
+## IDE integration
+* [ ] TypeCobolEditor for Eclipse
