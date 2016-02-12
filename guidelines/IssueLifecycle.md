@@ -3,6 +3,8 @@
 #### To Analyse
 The bug has been reproduced, but we may not know precisely how to reproduce it or why it happens.
 
+Once the issue is commented with an as precise as possible description of the cause of the issue, the **To Analyse** label can be removed, and the **To Test** label must be added.
+
 #### To Fix
 The issue already describes:
 * a step-by-step description (use case) about how to reproduce the bug
@@ -11,11 +13,16 @@ The issue already describes:
 * how to fix the bug
 For the bug to be fixed, source code that solves the issue must now be proposed, either via a team commit or via an external pull request.
 
+Once this is done, the **To Fix** label can be removed.
+If unit tests ar not part of the solving commit, the **To Test** label must be added.
+
 #### To Test
 The source code already contains a bugfix for this issue. Now, we have to make sure the bug never happens anymore. For this:
 * either unit tests must be written
 * or in depth validation must happen
-All methods of reproducing the bug must be covered by test for the corresponding issue to be closed.
+All methods of reproducing the bug must be covered by unit tests.
+
+Once this is done, the **To Test** label can be removed and the corresponding issue can be closed.
 
 #### Closed
 A bug issue can be closed in the following cases:
