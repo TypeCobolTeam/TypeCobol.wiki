@@ -49,7 +49,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
-None
+* [ ] Preprocessor integration for RDZ
 
 
 # Milestone 2 (planned for end of 2016) - TypeCobolEditor for Eclipse
