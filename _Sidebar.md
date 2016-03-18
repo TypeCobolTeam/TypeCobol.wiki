@@ -21,6 +21,7 @@
   * [[Procedures|CobolProcedure]]
  * [[Data model|CobolDataModel]]
  * [[Statements|CobolStatement]]
+  * [[Statements|CobolStatement|move]]
  * [[Expressions|CobolExpression]]
 
 **TypeCobol Editor**
