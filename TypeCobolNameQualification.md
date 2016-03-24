@@ -1,0 +1,184 @@
+# `::` operator
+
+## Format 
+
+```
+<GROUP> :: <ELEMENTARY ITEM>
+```
+
+When using an elementary identifier of a Cobol group,  use of `IN` or `OF` operators could  be needed to specify the parent group or sub-group if the elementary item is used twice in the program.
+
+The Cobol grammar doesn’t allow an efficient content assist. 
+Best possibilities can be offered by using first the high-level group name and then the lower levels.
+
+In Cobol it is not necessary to provide the complete hierarchical path.
+It is only needed to give minimal group names to avoid any ambiguity on elementary items.
+
+In TypeCobol as we are starting from the elementary item we will the complete path from the elementary item.
+
+## Cobol examples 
+
+### WORKING-STORAGE SECTION.
+
+```cobol
+01 GR1.
+   02 GR11.
+      05 ELT11   PIC X.
+   02 GR12.
+      05 ELT11   PIC X.
+   02 GR13.
+      05 ELT12   PIC X.
+01 GR2.
+   02 GR21.
+      05 ELT11   PIC X.
+   02 GR22.
+      05 ELT21   PIC X.
+01  GRX          PIC X(100).
+```
+
+### PROCEDURE DIVISION.
+
+**(1)**
+```cobol
+MOVE ELT11                  TO GRX
+```
+###### COBOL Z/os Error message:
+
+*IGYPS0037-S "ELT11" was not a uniquely defined name.
+The definition to be used could not be determined from the context.
+The reference to the name was discarded.*
+
+**(2)**
+```cobol
+MOVE ELT11 OF GR11          TO GRX
+```
+**(3)**
+```cobol
+MOVE ELT11 OF GR1           TO GRX
+```
+###### COBOL Z/os Error message:
+
+*IGYPS0037-S "ELT11 OF GR1" was not a uniquely defined name.
+The definition to be used could not be determined from the context.
+The reference to the name was discarded.*
+
+**(4)**
+```cobol
+MOVE ELT11 OF GR11 OF GR1   TO GRX
+```
+**(5)**
+```cobol
+MOVE ELT11 OF GR2           TO GRX
+```
+**(6)**
+```cobol
+MOVE ELT11 OF GR21          TO GRX
+```
+**(7)**
+```cobol
+MOVE ELT21 OF GR22 OF GR2   TO GRX
+```
+**(8)**
+```cobol
+MOVE ELT21 OF GR22          TO GRX
+```
+**(9)**
+```cobol
+MOVE ELT21 OF GR2           TO GRX
+```
+**(10)**
+```cobol
+MOVE ELT21                  TO GRX
+```
+
+#### Comments
+
+**(1)**: `ELT11` is an elementary item of groups `GR11`, `GR12` and `GR21`. Then indicate `ELT11` doesn’t allow to distinguish which `ELT11` is to be moved.
+
+**(2)**: With the detail `GR11` we have identified `ELT11` among all the descriptions.
+
+**(3)**: With the detail of the group `GR1` we still have two possibilities : `GR11` and `GR12`.
+
+**(4)**: In this form we specify all hierarchy details; it is not mandatory (as we see in **(2)**) but valid.
+
+**(5)**, **(6)**: With indication of sub-group or group, our item `ELT11` is uniquely defined.
+
+**(7)**, **(8)**, **(9)**, **(10)**: As `ELT21` is only declared once, we can use it with all the hierarchy, part of it, or only the elementary item.
+
+
+## TYPECOBOL to COBOL translation
+
+The following sentence:
+```
+A :: B :: C
+```
+will be translated as:
+```cobol
+C OF B OF A
+```
+
+
+## TYPECOBOL examples 
+
+### WORKING-STORAGE SECTION.
+
+```cobol
+01 GR1.
+   02 GR11.
+      05 ELT11   PIC X.
+   02 GR12.
+      05 ELT11   PIC X.
+   02 GR13.
+      05 ELT12   PIC X.
+
+01 GR2.
+   02 GR21.
+      05 ELT11   PIC X.
+   02 GR22.
+      05 ELT21   PIC X.
+01  GRX          PIC X(100).
+```
+
+### PROCEDURE DIVISION.
+
+```
+MOVE GR1::GR11::ELT11   TO GRX
+MOVE GR2::GR21::ELT11   TO GRX
+```
+We should always provide the complete path from the elementary item.
+
+## Occursed groups 
+
+Examples
+```cobol
+01 A.
+    02 B OCCURS 10.
+      03 C.
+        04 D1 PIC X(10).
+        04 D2 PIC X(10) OCCURS 10.
+
+01 AA.
+    02 B OCCURS 10.
+      03 C.
+        04 D1 PIC X(10).
+        04 D2 PIC X(10) OCCURS 10.
+```
+
+In Cobol to address a `D2` item we could use one of the following syntax:
+```cobol
+D2 OF A (x y)
+```
+```cobol
+D2 OF C OF A (x y)
+```
+```cobol
+D2 OF B OF A (x y)
+```
+```cobol
+D2 OF C OF B OF A (x y)
+```
+
+Suggested syntax in TypeCobol with `::` operator
+```
+A :: B (x) :: C :: D2 (y)
+```
