@@ -145,7 +145,8 @@ C OF B OF A
 MOVE GR1::GR11::ELT11   TO GRX
 MOVE GR2::GR21::ELT11   TO GRX
 ```
-We should always provide the complete path from the elementary item.
+As a rule of thumb, the complete path to the elementary item should always be provided.
+Even if some parts of the path could be made implecit, doing this in the general case improves code readability and sustainibility.
 
 ## Occursed groups 
 
