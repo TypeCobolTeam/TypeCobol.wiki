@@ -6,15 +6,14 @@
 <GROUP> :: <ELEMENTARY ITEM>
 ```
 
-When using an elementary identifier of a Cobol group,  use of `IN` or `OF` operators could  be needed to specify the parent group or sub-group if the elementary item is used twice in the program.
+A given program can two elementary data items declared with the same name but in different group items.
+In COBOL, `IN` or `OF` qualification operators are needed to disambiguate each usage of one of these elementary items.
+This can be problematic for the following reasons:
+* `IN` and `OF` have exactly the same meaning. Why use two keywords when one is sufficient ?
+* Data items must always be qualified from the _lower level_ item to the _higher level_ group item. This is not consistent with more modern programming languages, where variables are qualified from the _higher level_ data structure to the variable of interest. This can thus be considered a backwards practice by younger COBOL programmers.
+* This can make name completion (ie. content assist) less efficient.
 
-The Cobol grammar doesn’t allow an efficient content assist. 
-Best possibilities can be offered by using first the high-level group name and then the lower levels.
-
-In Cobol it is not necessary to provide the complete hierarchical path.
-It is only needed to give minimal group names to avoid any ambiguity on elementary items.
-
-In TypeCobol as we are starting from the elementary item we will the complete path from the elementary item.
+TypeCobol proposes an alternative method to fully qualify data items when they are used.
 
 ## Cobol examples 
 
@@ -145,8 +144,8 @@ C OF B OF A
 MOVE GR1::GR11::ELT11   TO GRX
 MOVE GR2::GR21::ELT11   TO GRX
 ```
-As a rule of thumb, the complete path to the elementary item should always be provided.
-Even if some parts of the path could be made implecit, doing this in the general case improves code readability and sustainibility.
+In COBOL providing the complete hierarchical path is not mandatory: it is only needed to give minimal group names to avoid any ambiguity on elementary items.
+In TypeCobol however, as a rule of thumb, the complete path to the elementary item should always be provided. Even if some parts of the path could be made implicit, in the general case, being explicit improves code readability and sustainibility.
 
 ## Occursed groups 
 
