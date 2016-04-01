@@ -39,7 +39,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 ## Multiple layer of (Type)Cobol language
 #### Integration to the incremental parser
-* [ ] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
+* [x] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
 * [ ] Extend the Cobol 85 AST with Cobol 2002 and TypeCobol CodeElements
 
 #### Code generation
@@ -49,6 +49,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
+* [ ] vscode implementation
 * [ ] Preprocessor integration for RDZ
 
 
