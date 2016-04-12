@@ -1,14 +1,12 @@
-General format
-Format 1 (simple):
+# General format
+##Format 1 (simple):
 
-Format 2 (corresponding):
+##Format 2 (corresponding):
 
 
-Syntax rules
-FORMAT 1
+#Syntax rules
+##FORMAT 1
 1) The class of identifier-1 or identifier-2 shall not be index, object, or pointer.
-2) If identifier-2 references a strongly-typed group item, identifier-1 shall be specified and be described as a group
-item of the same type.
 3) Literal-1 and the data item referenced by identifier-1 are sending operands.
 4) Identifier-2 is a receiving operand.
 5) The figurative constant SPACE shall not be moved to a numeric or numeric-edited item.
@@ -22,7 +20,7 @@ as specified in 8.5.1.9, Variable-length groups.
 10) For all other cases not described in syntax rules 8 and 9, table 17, Validity of types of MOVE statements,
 specifies the validity of the move.
 
-FORMAT 2
+##FORMAT 2
 11) The words CORR and CORRESPONDING are equivalent.
 12) Identifier-3 and identifier-4 shall specify group data items and shall not be reference modified.
 13) The corresponding data items within identifier-3 are sending operands. The corresponding data items within
@@ -191,3 +189,7 @@ identifier-3 or identifier-4, the subscript value used is that resulting from th
 start of the execution of the statement.
 NOTE For purposes of MOVE CORRESPONDING, bit group items and national group items are processed as group
 items, rather than as elementary items.
+
+
+#Cobol 2002 rules
+1) If identifier-2 references a strongly-typed group item, identifier-1 shall be specified and be described as a group-item of the same type.
