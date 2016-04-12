@@ -9,4 +9,11 @@ move corresponding identifier-1 to identifier-2
 
 
 #TypeCobol rules
-none
+## unsafe keyword
+```cobol
+move unsafe identifier-1               to identifier-2
+move unsafe literal-1                  to identifier-2
+```
+The unsafe keyword inhibit the strong type check. 
+* If receiver (identifier-2) of a move references a strongly-typed group item, sender (identifier-1) can be described without a type or with a different type
+* If sender (identifier-1) is described as a group-item of the same type or if receiver (identifier-2) is not described as a strongly-typed group item, then a warning should be issued to specify that in this case the **unsafe** keyword is useless
