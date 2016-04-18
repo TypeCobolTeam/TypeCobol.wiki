@@ -1,4 +1,4 @@
-"bool" will be an intrinsic type of TypeCobol . A boolean will be limited to two values (TRUE and FALSE); this is not possible with current COBOL 85 syntax.
+"bool" is an intrinsic type of TypeCobol . A bool is limited to two values (TRUE and FALSE); this is not possible with current COBOL 85 syntax.
 Format : 	
 ```cobol
 01 Identifier TYPE bool.
@@ -29,7 +29,7 @@ As content of a boolean should be restricted to values ‘TRUE’ and ‘FALSE�
 #Translation
 
 ##Translation in Cobol 85
-It will be translated in COBOL 85 as 
+In Cobol 85, bool is translated to:
 ```cobol
 01 Identifier-value PIC X value low-value.
 88 Identifier value ‘T’.
@@ -42,7 +42,7 @@ SET Identifier to FALSE	will be translated as ‘SET Identifier-false’ to TRUE
 ```
 
 ##Cobol 2002
-Note that in Cobol 2002, you can use "set to false", so type bool will be translated to:
+Note that in Cobol 2002, you can use "set to false", so type bool is translated to:
 ```cobol
 01               pic X value low-value.
   88 Identifier        value 'T' false 'F'.
