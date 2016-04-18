@@ -2,7 +2,7 @@
 
 ## Cobol 2002
 Here is a list of COBOL2002-specific syntaxes, included in TypeCobol:
-* [[TYPEDEF|Cobol02TYPEDEF]]
+* [[TYPEDEF|Cobol02TYPEDEF]] (strong and weak)
 * [[TYPE|Cobol02TYPE]]
 
 ## TypeCobol
