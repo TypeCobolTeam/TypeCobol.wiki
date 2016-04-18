@@ -10,5 +10,5 @@ Here is a list of TypeCobol-specific syntaxes:
 * [[:: operator|TypeCobolNameQualification]]
 * [[bool|TypeCobolBool]]
 * [[date|TypeCobolDate]]
-* [[unsafe|move]] keyword for move statement
+* [[unsafe|CobolStatementMove]] keyword for move statement
 
