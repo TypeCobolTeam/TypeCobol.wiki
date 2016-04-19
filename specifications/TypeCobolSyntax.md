@@ -8,7 +8,8 @@ Here is a list of COBOL2002-specific syntaxes, included in TypeCobol:
 ## TypeCobol
 Here is a list of TypeCobol-specific syntaxes:
 * [[:: operator|TypeCobolNameQualification]]
-* [[bool|TypeCobolBool]]
-* [[date|TypeCobolDate]]
-* [[unsafe|CobolStatementMove]] keyword for move statement
+* custom data types:
+  * [[BOOL|TypeCobolTypeBool]]
+  * [[DATE|TypeCobolTypeDate]]
+* [[UNSAFE|TypeCobolUnsafe]] keyword for move statement
 
