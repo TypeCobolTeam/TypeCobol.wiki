@@ -1,3 +1,13 @@
+## Prerequisites
+
+Our project is [hosted on GitHub](https://github.com/TypeCobolTeam/TypeCobol). [GitHub](https://github.com/) is a glorified front-end to a source control repository called Git. So, there are a few things you should know:
+* [What is a Version Control System?](https://en.wikipedia.org/wiki/Version_control)
+* [What are Git basic premises?](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics)
+* [What are the main commands compared to a more "traditional" VCS?](https://git-scm.com/course/svn.html)
+* [What means "merging" in Git?](http://codicesoftware.blogspot.com/2010/11/live-to-merge-merge-to-live.html)
+
+If you're okay with that, cheers!
+Here, take this [cute cheat sheet](http://rogerdudler.github.io/git-guide/) so we keep everything in mind, and we shall begin!
 
 ## <a name="requests">About pull requests</a>
 
