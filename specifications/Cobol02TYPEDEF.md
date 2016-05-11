@@ -22,16 +22,17 @@ type-name (IS) TYPEDEF (STRONG)
   2. The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
 8. Elementary items cannot be strongly typed.
 
-9. The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
-a conditional variable.
+9. *(source page 807 of ISO Cobol 2014)* The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
+a conditional variable. 
 
-10. Strongly-typed group items and elementary items subordinate to strongly-typed group items cannot be any of
-the following:
+10. *(source page 807 of ISO Cobol 2014)* Strongly-typed group items and elementary items subordinate to strongly-typed group items cannot be any of
+the following: 
   1. implicitly or explicitly redefined
   2. renamed in whole or in part
   3. reference modified, except for elementary items of category alphabetic, alphanumeric, boolean and
-national.
-11. A strongly-typed group item may be referenced as a receiving operand only in one of the following:
+national. 
+  
+11. *(source page 807 of ISO Cobol 2014)* A strongly-typed group item may be referenced as a receiving operand only in one of the following:
   1. a program, function or method activation as a formal parameter or returning item
   2. an INITIALIZE statement
   3. A MOVE statement
@@ -42,6 +43,6 @@ national.
   8. the data item referenced in the DESTINATION clause of an element of the operand of a VALIDATE
 statement
   9. the subject of a data description entry that contains a VALIDATE-STATUS clause that references the
-element of the operand of a VALIDATE statement
+element of the operand of a VALIDATE statement.
   10. a WRITE statement with the FROM phrase.
-12. A strongly-typed group item can be compared only with another strongly-typed group item of the same type.
+12. *(source page 807 of ISO Cobol 2014)* A strongly-typed group item can be compared only with another strongly-typed group item of the same type.
