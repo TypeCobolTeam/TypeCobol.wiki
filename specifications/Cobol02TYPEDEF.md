@@ -12,7 +12,7 @@ type-name (IS) TYPEDEF (STRONG)
 1.  `TYPEDEF` clause must immediately follow type-name
 2. `TYPEDEF` clause can only be used for level `01` entries
 3. Type-name can be an elementary or group item; for group-items all subordinate items of the group are part of the type declaration
-4. `TYPEDEF` clause cannot be specified in the same data description entry as following entries
+4. *(source page 290 of ISO Cobol 2014)*  `TYPEDEF` clause cannot be specified in the same data description entry as following entries
  1. `EXTERNAL`
  2. `REDEFINES`
 5. `TYPEDEF` clause can only be specified in the `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE`, or `FILE` sections of a program.
