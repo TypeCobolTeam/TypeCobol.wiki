@@ -26,7 +26,7 @@ type-name (IS) TYPEDEF (STRONG)
 
 5\. `TYPEDEF` clause can only be specified in the `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE`, or `FILE` sections of a program.
 
-6\. If the `TYPEDEF` clause is specified with the `GLOBAL` clause, the scope of the `GLOBAL` clause applies to the type-name, and to any data items subordinate to the type-name. The `GLOBAL` attribute is not acquired by a data item that is defines using a global type-name within a `TYPE` clause
+6\. If the `TYPEDEF` clause is specified with the `GLOBAL` clause, the scope of the `GLOBAL` clause applies to the type-name, and to any data items subordinate to the type-name. The `GLOBAL` attribute is not acquired by a data item that is defined using a global type-name within a `TYPE` clause
 
 7\. Group items can be strongly or weakly typed. A typed group item is strongly typed in any of the following cases:
   1. The item is described with a `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
