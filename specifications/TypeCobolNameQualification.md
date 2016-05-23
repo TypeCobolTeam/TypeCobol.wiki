@@ -22,9 +22,9 @@ TypeCobol proposes an alternative method to fully qualify data items when they a
 A new operator will be added for qualification of an element in a group.
 
 Instead of saying 
-		‘A of B’ or ‘A in B’ 
-we will use a new syntax based on ‘::’ operator 
-		‘B::A’
+		``‘A of B’`` or ``‘A in B’`` 
+we will use a new syntax based on ``‘::’`` operator 
+		``‘B::A’``
 
 
 ## Cobol examples 
@@ -196,7 +196,7 @@ D2 OF B OF A (x y)
 D2 OF C OF B OF A (x y)
 ```
 
-Suggested syntax in TypeCobol with `::` operator
+Suggested syntax in TypeCobol with ``::`` operator
 ```cobol
 A :: B (x) :: C :: D2 (y)
 ```
@@ -222,7 +222,7 @@ Or
 	ELEMENT-1 OF GROUPE (i j)
 ```
 
-This has an impact on TypeCobol new operator ‘::’ because we should use some subscript without any name :
+This has an impact on TypeCobol new operator ``‘::’`` because we should use some subscript without any name :
 ```cobol
 GROUPE::(i)::(j)::ELEMENT1
 ```
