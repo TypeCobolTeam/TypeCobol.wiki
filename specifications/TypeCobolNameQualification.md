@@ -14,11 +14,18 @@ In COBOL syntax, this qualification is done by using one or more phrases with `I
 
 It is only necessary to specify enough qualification to make the name unique.
 
-Difficulties with IN or OF operators :
+Difficulties with ``IN`` or ``OF`` operators :
 * Data items must always be qualified from the _lower level_ item to the _higher level_ group item. This is not consistent with more modern programming languages, where variables are qualified from the _higher level_ data structure to the variable of interest. This can thus be considered a backwards practice by younger COBOL programmers.
 * This can make name completion (ie. content assist) less efficient.
 
 TypeCobol proposes an alternative method to fully qualify data items when they are used.
+A new operator will be added for qualification of an element in a group.
+
+Instead of saying 
+		‘A of B’ or ‘A in B’ 
+we will use a new syntax based on ‘::’ operator 
+		‘B::A’
+
 
 ## Cobol examples 
 
@@ -187,3 +194,30 @@ Suggested syntax in TypeCobol with `::` operator
 ```
 A :: B (x) :: C :: D2 (y)
 ```
+
+## Specific case : unnamed groups
+
+In Cobol, declaration of elements or groups not used without a name is possible.
+For Cobol syntax there is no impact because if we want to qualify an element of a group it is not necessary to give the complete hierarchy. 
+The Cobol syntax for multi dimensional table is also not impacted by this, i.e. :
+
+```
+01  GROUPE.
+    05            OCCURS 5.
+			10   		OCCURS 5.
+				15 ELEMENT1 PIC X.
+```
+In Cobol syntax we have all subscripts at the end then we address with 
+```
+	ELEMENT-1 (i j)
+```
+Or
+```
+	ELEMENT-1 OF GROUPE (i j)
+```
+
+This has an impact on TypeCobol new operator ‘::’ because we should use some subscript without any name :
+```
+GROUPE::(i)::(j)::ELEMENT1
+```
+It should be considered as a best practice to avoid these groups.
