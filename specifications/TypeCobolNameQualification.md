@@ -5,11 +5,16 @@
 ```
 <GROUP> :: <ELEMENTARY ITEM>
 ```
+>‘A name can be made unique if it exists within a hierarchy of names, and the name
+>can be identified by specifying one or more higher-level names in the hierarchy.
+>The higher-level names are called qualifiers, and the process by which such names
+>are made unique is called qualification.’  	COBOL Language Reference 
 
-A given program can two elementary data items declared with the same name but in different group items.
-In COBOL, `IN` or `OF` qualification operators are needed to disambiguate each usage of one of these elementary items.
-This can be problematic for the following reasons:
-* `IN` and `OF` have exactly the same meaning. Why use two keywords when one is sufficient ?
+In COBOL syntax, this qualification is done by using one or more phrases with `IN` or ``OF`` followed by a qualifier.
+
+It is only necessary to specify enough qualification to make the name unique.
+
+Difficulties with IN or OF operators :
 * Data items must always be qualified from the _lower level_ item to the _higher level_ group item. This is not consistent with more modern programming languages, where variables are qualified from the _higher level_ data structure to the variable of interest. This can thus be considered a backwards practice by younger COBOL programmers.
 * This can make name completion (ie. content assist) less efficient.
 
