@@ -159,8 +159,14 @@ MOVE GR2::GR21::ELT11   TO GRX
 In COBOL providing the complete hierarchical path is not mandatory: it is only needed to give minimal group names to avoid any ambiguity on elementary items.
 In TypeCobol however, as a rule of thumb, the complete path to the elementary item should always be provided. Even if some parts of the path could be made implicit, in the general case, being explicit improves code readability and sustainibility.
 
-## Occursed groups 
+## Multi dimensional tables  
 
+In Cobol language for a multi-dimensional table, all subscripts are specified after the elementary item.
+With TypeCobol and new ``::`` operator, each subscript will be mentioned at the exact level of the occurrence.
+Objective is to improve understanding and readability by using subscript at the level of the occursed element or group.
+
+
+ 
 Examples
 ```cobol
 01 A.
