@@ -191,7 +191,7 @@ D2 OF C OF B OF A (x y)
 ```
 
 Suggested syntax in TypeCobol with `::` operator
-```
+```cobol
 A :: B (x) :: C :: D2 (y)
 ```
 
@@ -201,23 +201,23 @@ In Cobol, declaration of elements or groups not used without a name is possible.
 For Cobol syntax there is no impact because if we want to qualify an element of a group it is not necessary to give the complete hierarchy. 
 The Cobol syntax for multi dimensional table is also not impacted by this, i.e. :
 
-```
+```cobol
 01  GROUPE.
     05            OCCURS 5.
 			10   		OCCURS 5.
 				15 ELEMENT1 PIC X.
 ```
 In Cobol syntax we have all subscripts at the end then we address with 
-```
+```cobol
 	ELEMENT-1 (i j)
 ```
 Or
-```
+```cobol
 	ELEMENT-1 OF GROUPE (i j)
 ```
 
 This has an impact on TypeCobol new operator ‘::’ because we should use some subscript without any name :
-```
+```cobol
 GROUPE::(i)::(j)::ELEMENT1
 ```
 It should be considered as a best practice to avoid these groups.
