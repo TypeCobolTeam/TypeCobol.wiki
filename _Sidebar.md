@@ -63,7 +63,7 @@
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
 * [[Architecture]]
-  * [[Grammars Composition]]
+  * [[Grammars Composition|GrammarComposition]]
 * Challenges and solutions
   * [[Incremental challenges|DevIncremental]]
   * [[Multithreading challenges|DevMultithreading]]
