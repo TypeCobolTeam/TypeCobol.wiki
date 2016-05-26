@@ -110,8 +110,8 @@ OBJECT-COMPUTER. IBM-3090.
 *(source page 132 of ISO Cobol 2014)* 
 
 ```cobol
-   01 NEW-TYPE IS TYPEDEF STRONG PIC X.    >> is not correct as it is an elementary item
-   01 NEW-TYPE TYPEDEF STRONG.             >> is correct
+   01 NEW-TYPE IS TYPEDEF STRONG PIC X.    >> unauthorized as it is an elementary item
+   01 NEW-TYPE TYPEDEF STRONG.             >> correct
       05 NEW-TYPE-PART1 PIC 9.   
 ```
 
@@ -126,7 +126,7 @@ a conditional variable.
 01  TYPE_ELT TYPEDEF PIC X Value 'A'.    
     88 TYPE-ELT-VALB VALUE 'B'.
     88 TYPE-ELT-VALC VALUE 'C'.
-* Non authorized use of Value as we have here a strongly typed group
+* Unauthorized use of Value as we have here a strongly typed group
 01  TYPE-GRP TYPEDEF.
     05  TYPE-GRP-1 PIC X VALUE 'A'.
     05  TYPE-GRP-2 PIC X VALUE 1. 
@@ -143,7 +143,7 @@ national.
   *(source page 807 of ISO Cobol 2014)* 
 
 ```cobol
-* Not possible to use redefines , renames : TYPE-GRP-STRONG is invalid
+* Unauthorized use of redefines , renames for strong typed groups
 01  TYPE-GRP-STRONG TYPEDEF STRONG.    
     10  TYPE-GRP-STRONG-PART1 PIC X(10).
     10  TYPE-GRP-STRONG-PART2 PIC X(05).
@@ -154,13 +154,15 @@ national.
         15 USE-TYPE-GRP-STRONG-RED-PART1 PIC 9 Comp.
 66  TYPE-GRP-STRONG-REN RENAMES TYPE-GRP-STRONG-PART1 OF USE-TYPE-GRP-STRONG
                            THRU TYPE-GRP-STRONG-PART2 OF USE-TYPE-GRP-STRONG
- * Not possible to use reference modification 
+ * Unauthorized use of reference modification for strong typed groups
 01  TYPE-GRP-STRONG TYPEDEF STRONG.    
     10  TYPE-GRP-STRONG-PART1 PIC X(10).
     10  TYPE-GRP-STRONG-PART2 PIC 9(04).
+01 USE-TYPE-GRP-STRONG TYPE TYPE-GRP-STRONG.
 ...
 PROCEDURE DIVISION
-    MOVE TYPE-GRP- 
+    MOVE 'xxx'       TO USE-TYPE-GRP-STRONG (2:5)
+     
 
 ```
 
