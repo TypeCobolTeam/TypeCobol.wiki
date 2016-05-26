@@ -11,6 +11,7 @@
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
       * [[Dates|TypeCobolTypeDate]]
+    * [[Functions|TypeCobolFunctions]]
     * [[Interfaces|TypeCobolInterfaces]] 
   * [[Syntax reference|TypeCobolSyntax]]
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
