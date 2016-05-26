@@ -12,10 +12,32 @@ type-name (IS) TYPEDEF (STRONG)
 1\.  `TYPEDEF` clause must immediately follow type-name.
 *(source page 290 of ISO Cobol 2014)*  
 
+i.e.
+```cobol
+   01 NEW-TYPE TYPEDEF PIC 9(2).  >> is correct
+   01 NEW-TYPE PIC 9(2) TYPEDEF.  >> is incorrect 
+```
+
+
 2\. `TYPEDEF` clause can only be used for level `01` entries
 *(source page 290 of ISO Cobol 2014)* 
 
+```cobol
+   01 NEW-TYPE TYPEDEF.                  >> is correct
+       05 NEW-TYPE-PART1 PIC 9.   
+   01 NEW-TYPE.                          >> is incorrect because TYPDEF is at level 05 
+       05  NEW-TYPE-PART1 TYPEDEF PIC 9
+```
+
+
 3\. Type-name can be an elementary or group item; for group-items all subordinate items of the group are part of the type declaration
+
+```cobol
+   01 NEW-TYPE TYPEDEF.                  >> is correct
+       05 NEW-TYPE-PART1 PIC 9.   
+   01 NEW-TYPE TYPEDEF PIC 9.            >> is also correct
+```
+
 
 4\. `TYPEDEF` clause cannot be specified in the same data description entry as following entries
  1. `EXTERNAL`
@@ -23,21 +45,93 @@ type-name (IS) TYPEDEF (STRONG)
 
 *(source page 289-290 of ISO Cobol 2014)* 
 
+```cobol
+   01 NEW-TYPE TYPEDEF.                   >> is incorrect because EXTERNAL clause forbidden at other level GT 01
+       05 NEW-TYPE-PART1 PIC 9 EXTERNAL.  >>
+
+   01 NEW-TYPE TYPEDEF PIC 9 EXTERNAL     >> is incorrect as EXTERNAL should not be used with TYPEDEF
+
+   01 NEW-TYPE TYPEDEF EXTERNAL           >> is incorrect as EXTERNAL should not be used with TYPEDEF
+       05 NEW-TYPE-PART1 PIC 9.           >>
+
+```
+
 
 5\. `TYPEDEF` clause can only be specified in the `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE`, or `FILE` sections of a program.
 
 6\. If the `TYPEDEF` clause is specified with the `GLOBAL` clause, the scope of the `GLOBAL` clause applies to the type-name, and to any data items subordinate to the type-name. The `GLOBAL` attribute is not acquired by a data item that is defined using a global type-name within a `TYPE` clause
 
-7\. Group items can be strongly or weakly typed. A typed group item is strongly typed in any of the following cases:
+```cobol
+ ID Division.                   
+ Program-ID. PR.          
+ENVIRONMENT      DIVISION.      
+CONFIGURATION    SECTION.       
+SOURCE-COMPUTER. IBM-3090.      
+OBJECT-COMPUTER. IBM-3090.      
+ Data Division.                 
+ Working-Storage Section.       
+ 01  NEW-TYPE TYPEDEF PIC X GLOBAL.
+..
+ ID Division.                          
+ Program-ID. SEC1 Is Common.          
+ Data Division.                        
+ Working-Storage Section.
+ 01  WS-NEW   TYPE NEW-TYPE.  
+ 01  WS-NEW-1 TYPE NEW-TYPE.  
+..
+  End Program SEC1. 
+ Program-ID. SEC2 Is Common.          
+ Data Division.                        
+ Working-Storage Section.
+ 01  WS-NEW   TYPE NEW-TYPE.  
+ 01  WS-NEW-2 TYPE NEW-TYPE.  
+..
+  End Program SEC2. 
+  End Program PR.
+```
+  7\. Group items can be strongly or weakly typed. A typed group item is strongly typed in any of the following cases:
   1. The item is described with a `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
   2. The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
+*(source page 132 of ISO Cobol 2014)* 
+
+```cobol
+ 01 TYPE-1 TYPEDEF.
+    05 TYPE-1-1 PIC X.
+ 01 TYPE-2 TYPEDEF STRONG.
+    05  TYPE-2-1 PIC X.
+    05  TYPE-1-1 TYPE TYPE-1.
+
+ 01 TYPE-USE TYPE TYPE-2.  --> Group item TYPE-USE-2 is Strong because TYPE-2 is Strong, TYPE-1 of TYPE-USE is  
+                               also strongly typed as subordinate of a strong group item.
+```
 
 8\. Elementary items cannot be strongly typed.
+
+*(source page 132 of ISO Cobol 2014)* 
+
+```cobol
+   01 NEW-TYPE IS TYPEDEF STRONG PIC X.    >> is not correct as it is an elementary item
+   01 NEW-TYPE TYPEDEF STRONG.             >> is correct
+      05 NEW-TYPE-PART1 PIC 9.   
+```
+
 
 9\. The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
 a conditional variable. 
 
 *(source page 807 of ISO Cobol 2014)* 
+
+```cobol
+* Authorized use of Values with Elementary items
+01  TYPE_ELT TYPEDEF PIC X Value 'A'.    
+    88 TYPE-ELT-VALB VALUE 'B'.
+    88 TYPE-ELT-VALC VALUE 'C'.
+* Non authorized use of Value as we have here a strongly typed group
+01  TYPE-GRP TYPEDEF.
+    05  TYPE-GRP-1 PIC X VALUE 'A'.
+    05  TYPE-GRP-2 PIC X VALUE 1. 
+```
+
 
 10\. Strongly-typed group items and elementary items subordinate to strongly-typed group items cannot be any of
 the following: 
@@ -47,6 +141,30 @@ the following:
 national. 
 
   *(source page 807 of ISO Cobol 2014)* 
+
+```cobol
+* Not possible to use redefines , renames : TYPE-GRP-STRONG is invalid
+01  TYPE-GRP-STRONG TYPEDEF STRONG.    
+    10  TYPE-GRP-STRONG-PART1 PIC X(10).
+    10  TYPE-GRP-STRONG-PART2 PIC X(05).
+    10  TYPE-GRP-STRONG-PART3 PIC X(05).
+01  USE-TYPE-GRP.
+    10  USE-TYPE-GRP-STRONG TYPE TYPE-GRP-STRONG.
+    10  USE-TYPE-GRP-STRONG-RED REDEFINES USE-TYPE-GRP-STRONG.
+        15 USE-TYPE-GRP-STRONG-RED-PART1 PIC 9 Comp.
+66  TYPE-GRP-STRONG-REN RENAMES TYPE-GRP-STRONG-PART1 OF USE-TYPE-GRP-STRONG
+                           THRU TYPE-GRP-STRONG-PART2 OF USE-TYPE-GRP-STRONG
+ * Not possible to use reference modification 
+01  TYPE-GRP-STRONG TYPEDEF STRONG.    
+    10  TYPE-GRP-STRONG-PART1 PIC X(10).
+    10  TYPE-GRP-STRONG-PART2 PIC 9(04).
+...
+PROCEDURE DIVISION
+    MOVE TYPE-GRP- 
+
+```
+
+
 
 11\. A strongly-typed group item may be referenced as a receiving operand only in one of the following:
   1. a program, function or method activation as a formal parameter or returning item
