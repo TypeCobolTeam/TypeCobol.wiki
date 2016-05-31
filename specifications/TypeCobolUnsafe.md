@@ -10,7 +10,7 @@ move corresponding identifier-1 to identifier-2
 As a consequence of the Strong property of a receiver group (identifier-2), all sender items needs to be declared as a group-item of the same type as identifier-2. 
 In some case it is however necessary to initialize a group item, to do this a new option of the 'MOVE' statement' will be introduced in TypeCobol to authorize the MOVE. This should be used in limited stattements (otherwise it is better to declare identifier-2 without the Strong property).
 
-#TypeCobol rules
+
 ## unsafe keyword
 ```cobol
 move unsafe identifier-1               to identifier-2
