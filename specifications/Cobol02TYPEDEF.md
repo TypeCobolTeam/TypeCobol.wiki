@@ -26,16 +26,16 @@ Example of TYPEDEF and TYPE use :
         
 
 01  GROUPE-WS1.
-    05 ITEM-WS1 PIC X(10)
-    05 GROUPE-WS2 TYPE TO GROUP-TYPE.
+    05  ITEM-WS1 PIC X(10)
+    05  GROUPE-WS2 TYPE TO GROUP-TYPE.
 
 * will be interpreted as 
 *
-* 01  GROUPE-WS1.
-*    05 ITEM-WS1 PIC X(10)
-*    05 GROUPE-WS2.
-*       06 ITEM-1 PIC X.
-*       06 ITEM-2 PIC 9.
+        01  GROUPE-WS1.
+            05  ITEM-WS1 PIC X(10)
+            05  GROUPE-WS2.
+                06  ITEM-1 PIC X.
+                06  ITEM-2 PIC 9.
 *
 ```
 
