@@ -1,4 +1,4 @@
-# `TYPEDEF` clause (from Cobol 2002)
+# `TYPEDEF` & `TYPE` clauses (from Cobol 2002)
 
 `TYPEDEF` can be used to create user-defined data types.
 User-defined data types are elementary or group items defined in `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE` or `FILE` sections.
@@ -8,6 +8,39 @@ __Format : `TYPEDEF` clause__
 ```cobol
 type-name (IS) TYPEDEF (STRONG)
 ```
+
+Use of the defined user types is done with TYPE clause.
+This statement can be used at any level of data entries. If the TYPDEF is a group description, all level numbers of subordinate items are adjusted. 
+
+__Format : `TYPE` clause__
+```cobol
+TYPE (TO) type-name 
+```
+
+Example of TYPEDEF and TYPE use :
+
+```cobol
+01  GROUPE-TYPE TYPEDEF.
+    03  ITEM-1 PIC X.
+    03  ITEM-2 PIC 9.
+        
+
+01  GROUPE-WS1.
+    05 ITEM-WS1 PIC X(10)
+    05 GROUPE-WS2 TYPE TO GROUP-TYPE.
+
+* will be interpreted as 
+*
+* 01  GROUPE-WS1.
+*    05 ITEM-WS1 PIC X(10)
+*    05 GROUPE-WS2.
+*       06 ITEM-1 PIC X.
+*       06 ITEM-2 PIC 9.
+*
+```
+
+ 
+
 
 1\.  `TYPEDEF` clause must immediately follow type-name.
 *(source page 290 of ISO Cobol 2014)*  
