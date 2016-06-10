@@ -27,7 +27,7 @@ Example of TYPEDEF and TYPE use :
 
 01  GROUPE-WS1.
     05  ITEM-WS1 PIC X(10)
-    05  GROUPE-WS2 TYPE TO GROUP-TYPE.
+    05  GROUPE-WS2 TYPE GROUP-TYPE.
 
 * will be interpreted as 
 *
