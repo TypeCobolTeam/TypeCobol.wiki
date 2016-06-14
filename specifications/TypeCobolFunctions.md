@@ -24,9 +24,7 @@ A parameter can be either:
 * an **output** parameter: it is written by the callee
 
 ##### Return code
-Each function has at least one output parameter: its return code.
-Any function should have a return code of **0** if the function call was a success (ie. the functions has filled all the mandatory terms of its interface contract).
-The return code should be greater than **0** to indicate errors.
+Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 
 ##### « Intrinsic » custom functions
 To be used exactly the same way as intrinsic COBOL functions, a method must limit itself to only **one output parameter** in addition to its return code. In can however take any number of input parameters.
