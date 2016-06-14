@@ -26,45 +26,13 @@ A parameter can be either:
 ##### Return code
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 
-##### « Intrinsic » custom functions
-To be used exactly the same way as intrinsic COBOL functions, a method must limit itself to only **one output parameter** in addition to its return code. In can however take any number of input parameters.
+##### « Intrinsic » functions
+TypeCobol will provide native functions included directly in our Library. These are called "TypeCobol intrinsic fucnctions".
 
 ### Libraries
 Functions are grouped in libraries.
-In the context of functions, a library is defined by:
-* a copy file containing the pointers to each function of the library
-* a program file containing the function implementation
 
-### For example
-Say you want to define two functions, `SOFUN` and `ITSFUN2`. You want these two functions to belong to the same library `MYLIB`.
 
-Taking advantage of function pointers and programs stacking you'd write the following file:
-```cobol
-...
-LINKAGE SECTION.
-01 MYLIB-POINTER-TABLE.
-  05 SOFUN ...
-  05 ITSFUN2 ...
-  ...
-
-PROCEDURE DIVISION USING MYLIB.
-  SET SOFUN TO 'FCT01'
-  SET ITSFUN2 TO 'FCT02'
-  GOBACK.
-
-PROGRAM-ID. FCT01.
-  ... SOFUN implementation
-
-PROGRAM-ID. FCT02.
-  ... ITSFUN2 implementation
-```
-
-The TypeCobol code generator would generate the following copy, corresponding to your program:
-```cobol
-01 MYLIB-POINTER-TABLE.
-  05 SOFUN USAGE PROCEDURE-POINTER.
-  05 ITSFUN2 USAGE PROCEDURE-POINTER.
-```
 
 ## Usage
 
@@ -88,7 +56,7 @@ FUNCTION fun2(param1, , )
 FUNCTION fun2(param1, )
 ```
 
-#### « Intrinsic » custom functions
+#### « Intrinsic » functions
 Once defined, a custom function which has only one output parameter (in addition to its return code) can be used the same way a COBOL intrinsic function would be.
 For example, the following would be perfectly valid:
 ```cobol
