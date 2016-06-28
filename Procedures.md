@@ -14,7 +14,7 @@ A procedure is defined by:
 * its list of input parameters, each parameter being defined by:
   * its type or format
   * its **input** or **output** state
-
+A procedure doesn't have a return parameter.
 
 ### Parameters
 A procedure can have any number of parameters.
@@ -23,11 +23,11 @@ A parameter can be either:
 * an **input** parameter: it is written by the caller but read-only for the callee
 * an **output** parameter: it is written by the callee
 
-##### Return code
-Each procedure should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
+##### Return code for error management
+Each procedure should have one output parameter that is used as return code. Note that TypeCobol doesn't enforce that.
 
 ##### « Intrinsic » procedures
-TypeCobol will provide native procédures included directly in our Library. These are called "TypeCobol intrinsic procedures".
+TypeCobol will provide native procedures included directly in our Library. These are called "TypeCobol intrinsic procedures".
 
 ### Libraries
 Procédures are grouped in libraries.
@@ -35,13 +35,9 @@ Procédures are grouped in libraries.
 
 
 ## Usage
-
 You can pass any data to a procedure, provided each data is of the type expected by the proceduredefinition.
 You can pass identifiers or directly literals with no particular concern.
-If a procedureneeds more than one parameter, you need to separate parameters with commas (`,`).
-
-
-#### « Intrinsic » procedure
+If a procedure needs more than one parameter, you need to separate parameters with commas (`,`).
 
 
 #### Other custom procedure
