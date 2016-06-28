@@ -13,16 +13,13 @@ A function is defined by:
 * its library
 * its list of input parameters, each parameter being defined by:
   * its type or format
-  * its **input** or **output** state
 * One returning parameter, being defined by:
   * its type or format
 
 ### Parameters
 A function can have any number of parameters.
 Each parameter can be of any type (either from COBOL or a [[custom defined type|TypeCobolTypes]]).
-A parameter can be either:
-* an **input** parameter: it is written by the caller but read-only for the callee
-* an **output** parameter: it is written by the callee
+A parameter is always an **input** parameter: it is written by the caller but read-only for the callee
 
 ##### Return code
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
