@@ -1,4 +1,4 @@
-# Procédures (not implemented yet)
+# Procedures (not implemented yet)
 
 __Format : procedure__
 ```cobol
@@ -30,7 +30,7 @@ Each procedure should have one output parameter that is used as return code. Not
 TypeCobol will provide native procedures included directly in our Library. These are called "TypeCobol intrinsic procedures".
 
 ### Libraries
-Procédures are grouped in libraries.
+Procedures are grouped in libraries.
 
 
 
