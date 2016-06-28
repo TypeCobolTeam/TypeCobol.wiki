@@ -12,4 +12,6 @@ Here is a list of TypeCobol-specific syntaxes:
   * [[BOOL|TypeCobolTypeBool]]
   * [[DATE|TypeCobolTypeDate]]
 * [[UNSAFE|TypeCobolUnsafe]] keyword for move statement
+* [[Function|TypeCobolFunction]] Function usage and declaration
+* [[Procedure|TypeCobolProcedure]] Procedure usage and declaration
 
