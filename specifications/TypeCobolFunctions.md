@@ -11,10 +11,11 @@ This syntax is the same as the syntax for COBOL intrinsic functions and can be u
 A function is defined by:
 * its function name
 * its library
-* its list of parameters, each parameter being defined by:
-  * its type
-  * its size
+* its list of input parameters, each parameter being defined by:
+  * its type or format
   * its **input** or **output** state
+* One returning parameter, being defined by:
+  * its type or format
 
 ### Parameters
 A function can have any number of parameters.
