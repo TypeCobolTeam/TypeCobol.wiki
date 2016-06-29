@@ -68,3 +68,51 @@ TODO
 ## Code generation
 
 TODO
+
+## How to declare a function
+```Cobol
+declare function FUNCTION_NAME
+ data division.
+  working storage section. equivalent to Cobol 85 program
+  local-storage section. equivalent to Cobol 85 program
+  linkage section with restricted data declaration
+    RestrictedDataDescriptionEntry
+procedure division input parameter1
+                         parameter2
+		   returning ReturnParameter
+end-declare
+```
+
+Rules:
+* No identification division
+* No environment division
+* Inside Data division:
+ * No File section
+ * restricted linkage section:
+   - No redefines
+    - No renames
+    - No filler or unnamed variables
+    - No global or external  
+* List of input parameters can be empty
+* *ReturnParameter* is mandatory
+* Procedure division itself is equivalent to Cobol 85 program
+
+
+What dataDescriptionEntry may look like:
+dataDescriptionEntry:
+	( { CurrentToken.Text != "66" && CurrentToken.Text != "88" }? 
+	
+	levelNumber dataNameDefinition
+	( pictureClause
+	| blankWhenZeroClause
+	| justifiedClause
+	| groupUsageClause
+	| occursClause
+	| signClause
+	| synchronizedClause
+	| usageClause
+	| valueClause
+	)* PeriodSeparator
+	
+	)
+	| dataConditionEntry;
