@@ -71,7 +71,7 @@ TODO
 
 ## How to declare a function
 ```Cobol
-declare function FUNCTION_NAME
+declare function FUNCTION_NAME [IS] (public | private)
  data division.
   working storage section. equivalent to Cobol 85 program
   local-storage section. equivalent to Cobol 85 program
