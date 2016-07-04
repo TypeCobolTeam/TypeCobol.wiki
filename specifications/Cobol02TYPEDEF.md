@@ -228,7 +228,10 @@ element of the operand of a VALIDATE statement.
       01 MyDate1             TYPE DateJulian.
       01 MyDate2             TYPE DateJulian.
       01 NonTypedDateJulian  pic 9(07).
+    ```
 
-     move MyDate1             to MyDate2   *> It's allowed because MyDate1 is of the same type as MyDate2
-     move NonTypedDateJulian  to MyDate2   *> Not allowed because NonTypedDateJulian is not of type DateJulian
-```
+     `move MyDate1             to MyDate2`  It's allowed because MyDate1 is of the same type as MyDate2
+
+     ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
+
+~~Test~~
