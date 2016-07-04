@@ -59,7 +59,31 @@ It depends on the function visibility: *private* or *public*
  * public
 
 #### Private functions
-You can declare private functions inside procedure division in any section or paragraph.
+Private functions declaration must be put outside paragraph and section declaration.
+
+```Cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TypeCobol.
+PROCEDURE DIVISION.
+   move a to b
+   perform MyParagraph
+.
+MyParagraph.
+   move c to d
+   
+.
+declare function MyFunction private
+ data division.
+  linkage section.
+    01 param1 pic 9(04).
+    01 returnParam pic 9(04).
+procedure division input param1
+		   returning returnParam.
+   move param1 to returnParam
+end-declare
+.
+ END PROGRAM.
+```
 
 #### Public functions
 If you want to declare at least one public function, then you can't write section or paragraph inside procedure division.
