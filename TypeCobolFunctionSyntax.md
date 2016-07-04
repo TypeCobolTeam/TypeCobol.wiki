@@ -42,12 +42,6 @@ If a function needs more than one parameter, you need to separate parameters wit
 
 
 ## How to declare a function
-There are 2 types of functions:
- * private
- * public
-
-### Private functions
-Inside a procedure division in any section or paragraph, you can declare private functions.
 ```Cobol
 declare function FUNCTION_NAME [IS] (public | private)
  data division.
@@ -60,9 +54,15 @@ procedure division input parameter1
 		   returning ReturnParameter
 end-declare
 ```
+Where to put this declaration?
+It depends on the function visibility: *private* or *public*
+ * public
 
-### Public functions
-If there is at least one public function, then you can't write section or paragraph.
+#### Private functions
+You can declare private functions inside procedure division in any section or paragraph.
+
+#### Public functions
+If you want to declare at least one public function, then you can't write section or paragraph inside procedure division.
 All code inside procedure division must be put inside functions or procedures declaration.
 The only way to call your program is through a public function or procedure.
 
