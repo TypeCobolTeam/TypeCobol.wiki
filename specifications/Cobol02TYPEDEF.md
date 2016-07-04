@@ -220,3 +220,15 @@ element of the operand of a VALIDATE statement.
 
 12\. A strongly-typed group item can be compared only with another strongly-typed group item of the same type. 
 *(source page 807 of ISO Cobol 2014)* 
+ 1. A strongly typed receiving variable of a move statement can only receive value from a variable of the same type.
+    ```cobol
+       01 DateJulian    TYPEDEF STRONG.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+      01 MyDate1             TYPE DateJulian.
+      01 MyDate2             TYPE DateJulian.
+      01 NonTypedDateJulian  pic 9(07).
+
+     move MyDate1             to MyDate2   *> It's allowed because MyDate1 is of the same type as MyDate2
+     move NonTypedDateJulian  to MyDate2   *> Not allowed because NonTypedDateJulian is not of type DateJulian
+```
