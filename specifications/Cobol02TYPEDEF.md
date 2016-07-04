@@ -233,5 +233,3 @@ element of the operand of a VALIDATE statement.
      `move MyDate1             to MyDate2`  It's allowed because MyDate1 is of the same type as MyDate2
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
-
-~~Test~~
