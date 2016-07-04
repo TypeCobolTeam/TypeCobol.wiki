@@ -72,11 +72,12 @@ MyParagraph.
 .
 declare function MyFunction private
  data division.
-  working-storage section.                       
   linkage section.
     01 param1 pic 9(04).
+    01 param2 pic 9(04).
     01 returnParam pic 9(04).
 procedure division input param1
+                         param2
 		   returning returnParam.
    if param1 = 0
       goback returning 2
