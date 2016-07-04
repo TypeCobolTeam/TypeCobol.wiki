@@ -164,5 +164,30 @@ dataDescriptionEntry:
 
 
 ## Code generation
+Function are translated into sub-programs.
+Each input parameters and the returning parameter will be standard pamareters.
 
-TODO
+As the returning parameter is expected as a parameter by function, it must be passed as a parameter Inside the call.
+
+
+```Cobol
+declare function MyFunction private
+ data division. 
+  linkage section.
+    01 param1 pic 9(04).
+    01 returnParam pic 9(04).
+procedure division input param1
+		   returning returnParam.
+```
+Translated into:
+```Cobol
+PROGRAM-ID. MyFunction .
+data division.
+  linkage section.
+    01 param1 pic 9(04).
+    01 returnParam pic 9(04).
+procedure division using param1
+		   returning returnParam.
+.
+```
+TODO finish this
