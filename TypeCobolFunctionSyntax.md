@@ -2,9 +2,10 @@
 
 __Format : function__
 ```cobol
-FUNCTION function-name (parameters)
+FUNCTION function-name (param1, param2, param3, xxx, paramN)
 ```
 This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts (in particular as part of any statement where an intrinsic function would be acceptable).
+*TODO: see if we can allow intrinsic functions in more contexts than Cobol 85.*
 
 ## Definition
 
@@ -23,51 +24,22 @@ A parameter is always an **input** parameter: it is written by the caller but re
 
 ##### Return code
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
+*TODO: need to clarify. Technically we could allow one special output parameter for return code.
+This could be the only output parameter.*
 
 ##### « Intrinsic » functions
 TypeCobol will provide native functions included directly in our Library. These are called "TypeCobol intrinsic fucnctions".
 
 ### Libraries
 Functions are grouped in libraries.
-
+*TODO: Need to specify what libraries are and how namespace works.*
 
 
 ## Usage
-
 You can pass any data to a function, provided each data is of the type expected by the function definition.
 You can pass identifiers or directly literals with no particular concern.
 If a function needs more than one parameter, you need to separate parameters with commas (`,`).
 
-#### Implied parameters
-If the method implementation allows it, you can imply some parameters you don't want to bother with.
-To do this, you just have to put nothing between the parameters separators.
-
-##### Examples
-To imply the third parameter of a call to `fun`, a four-parameters function:
-```cobol
-FUNCTION fun(param1, param2, , param4)
-```
-To imply the second and third parameters of a call to `fun2`, a three-parameters function, you could write any of the following:
-```cobol
-FUNCTION fun2(param1)
-FUNCTION fun2(param1, , )
-FUNCTION fun2(param1, )
-```
-
-#### « Intrinsic » functions
-Once defined, a custom function which has only one output parameter (in addition to its return code) can be used the same way a COBOL intrinsic function would be.
-For example, the following would be perfectly valid:
-```cobol
-MOVE FUNCTION SOFUN(myVar1, 'literal', , myVar4) TO myResultVar.
-```
-
-#### Other custom functions
-
-TODO
-
-## Code generation
-
-TODO
 
 ## How to declare a function
 There are 2 types of functions:
@@ -130,3 +102,8 @@ dataDescriptionEntry:
 	
 	)
 	| dataConditionEntry;
+
+
+## Code generation
+
+TODO
