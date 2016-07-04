@@ -56,7 +56,6 @@ end-declare
 ```
 Where to put this declaration?
 It depends on the function visibility: *private* or *public*
- * public
 
 #### Private functions
 Private functions declaration must be put outside paragraph and section declaration.
@@ -69,18 +68,23 @@ PROCEDURE DIVISION.
    perform MyParagraph
 .
 MyParagraph.
-   move c to d
-   
+   move MyFunction(c) to e
 .
 declare function MyFunction private
  data division.
+  working-storage section.                       
   linkage section.
     01 param1 pic 9(04).
     01 returnParam pic 9(04).
 procedure division input param1
 		   returning returnParam.
-   move param1 to returnParam
-end-declare
+   if param1 = 0
+      goback returning 2
+   else
+      goback returning param1
+   end-if
+   .
+end-declare.
 .
  END PROGRAM.
 ```
@@ -90,7 +94,38 @@ If you want to declare at least one public function, then you can't write sectio
 All code inside procedure division must be put inside functions or procedures declaration.
 The only way to call your program is through a public function or procedure.
 
-Technically all functions and procedure will be generated into a sub-programs and your procedure division will contains code to call thèses sub-programs.
+Technically all functions and procedure will be generated into a sub-programs and your procedure division will contains code to call theses sub-programs.
+
+```Cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TypeCobol.
+PROCEDURE DIVISION.
+declare function MyFunction private
+ data division.                       
+  linkage section.
+    01 param1 pic 9(04).
+    01 returnParam pic 9(04).
+procedure division input param1
+		   returning returnParam.
+   if param1 = 0
+      goback returning 2
+   else
+      goback returning param1
+   end-if
+   .
+end-declare.
+declare function MyPublicFunction public
+ data division.
+  linkage section.
+    01 returnParam pic 9(04).
+ procedure division returning returnParam.
+   goback returning 3
+   .
+end-declare.
+.
+END PROGRAM.
+```
+
 
 ### Common rules for all types of function declaration
 Rules:
