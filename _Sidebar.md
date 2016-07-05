@@ -35,8 +35,6 @@
 
 **TypeCobol Editor**
 * [[TypeCobol Editor|EditorIntro]]
-  * [[Installation|EditorInstall]]
-  * [[User manual|EditorManual]]
 * [[RDZ minimal integration|RDZPreprocessor]]
 
 
