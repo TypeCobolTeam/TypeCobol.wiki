@@ -12,5 +12,9 @@ You must add a new (or modify an existing) property group.
 On the property group, you a tab "Cobol" and then you choose "Local preprocessor".
 Just click on "New" and configure the TypeCobol preprocessor
 
-TODO: finish this page
 
+
+CLI command line is:
+TypeCobol.CLI.exe -1 -i INPUT_FILE -g -o OUTPUT_FILE -d DIAGNOSTIC_FILE -s SKELETON -e rdz -y INTRINSIC_TYPES
+
+TODO: finish this page
