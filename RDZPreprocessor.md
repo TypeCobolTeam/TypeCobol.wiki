@@ -17,6 +17,7 @@ Just click on "New" and configure the TypeCobol preprocessor
 CLI command line is:
 TypeCobol.CLI.exe -1 -i INPUT_FILE -g -o OUTPUT_FILE -d DIAGNOSTIC_FILE -s SKELETON -e rdz -y INTRINSIC_TYPES
 
+[[images/RDZPreprocessor.PNG]
 ![](https://raw.githubusercontent.com/wiki/TypeCobolTeam/TypeCobol/images/RDZPreprocessor.png)
 
 
