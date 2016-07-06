@@ -20,6 +20,7 @@
     * [[:: operator|TypeCobolNameQualification]]
     * [[Function|TypeCobolFunctionSyntax]]
     * [[Procedure|TypeCobolProcedureSyntax]]
+    * [[Procedures & Functions syntax reference|TypeCobolProcedureFunctionSyntax]]
     * [[Interface|TypeCobolInterfaceSyntax]] 
 
 * [[Cobol concepts|CobolConcepts]]
