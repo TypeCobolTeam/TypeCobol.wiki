@@ -1,5 +1,5 @@
 #RDZ Minimal integration
-RDZ allow to have a Cobol file which contains proprietary code.
+RDZ allows to have a Cobol file which contains proprietary code.
 Based on this, we can add TypeCobol syntax to any Cobol 85 file.
 TypeCobol lines will be treated as regular text by RDZ. Cobol 85 lines will be treated as ... Cobol 85.  
 
