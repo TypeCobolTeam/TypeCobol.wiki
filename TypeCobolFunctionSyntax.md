@@ -80,9 +80,9 @@ procedure division input param1
                          param2
 		   returning returnParam.
    if param1 = 0
-      goback returning 2
+      move 2      to returnParam
    else
-      goback returning param1
+      move param1 to returnParam
    end-if
    .
 end-declare.
@@ -109,9 +109,9 @@ declare function MyFunction private
 procedure division input param1
 		   returning returnParam.
    if param1 = 0
-      goback returning 2
+      move 2      to returnParam
    else
-      goback returning param1
+      move param1 to returnParam
    end-if
    .
 end-declare.
