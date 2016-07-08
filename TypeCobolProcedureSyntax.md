@@ -124,39 +124,7 @@ END PROGRAM.
 
 
 ### Common rules for all types of procedure declaration
-Rules:
-* No identification division
-* No environment division
-* Inside Data division:
- * No File section
- * restricted linkage section:
-   - No redefines
-    - No renames
-    - No filler or unnamed variables
-    - No global or external  
-* List of input parameters can be empty
-* *ReturnParameter* is mandatory. It can be omitted.
-* Procedure division itself is equivalent to Cobol 85 program
-
-
-What dataDescriptionEntry may look like:
-dataDescriptionEntry:
-	( { CurrentToken.Text != "66" && CurrentToken.Text != "88" }? 
-	
-	levelNumber dataNameDefinition
-	( pictureClause
-	| blankWhenZeroClause
-	| justifiedClause
-	| groupUsageClause
-	| occursClause
-	| signClause
-	| synchronizedClause
-	| usageClause
-	| valueClause
-	)* PeriodSeparator
-	
-	)
-	| dataConditionEntry;
+See [https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
 
 
 ## Code generation
