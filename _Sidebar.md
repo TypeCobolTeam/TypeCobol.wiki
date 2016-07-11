@@ -3,6 +3,7 @@
 * [[License]]
 * [[Roadmap]]
 * [[FAQ]]
+* [[Limitations of our Cobol parser|Limitations]]
 
 **TypeCobol language**
 * TypeCobol developer guide
