@@ -49,12 +49,15 @@ A **function** or **procedure** can have any number of data parameters.
 When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.
 Each parameter can be of any COBOL format or of any TypeCobol [[custom type|TypeCobolTypes]].
 
-#### Input parameter
+#### INPUT parameter
 An input parameter is read-only for the **callee**.
-It must be written by the **caller** prior to the **function/procedure** call.
-#### Output parameter
-An output parameter is read-only for the **caller**.
-It must be written by the **callee** before the end of the **function/procedure** call.
+It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call.
+#### OUTPUT parameter
+An output parameter should be written by the **callee** before the end of the **function/procedure** call.
+#### INOUT parameter
+An inout parameter is defined as input *and* output.
+It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
+
 #### Return code
 A **function/procedure** call always returns from the **callee** to the **caller** at least one alphanumeric value.
 This value is called the return code.
