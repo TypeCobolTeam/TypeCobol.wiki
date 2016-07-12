@@ -20,6 +20,13 @@ A procedure is defined by:
 
 ### Library
 The program containing a given **function/procedure** definition.
+#### Namespaces
+TypeCobol [[namespaces|TypeCobolNamespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
+They group **functions/procedures** around a particular functionality and avoid name collisions.
+#### Standard library
+TypeCobol provides out-of-the box, ready for production functions and procedures via it standard library.
+These are called TypeCobol « Intrinsic » functions.
+The TypeCobol standard libray namespace is __TODO__.
 
 ### Parameter
 A **function** or **procedure** can have any number of data parameters.
