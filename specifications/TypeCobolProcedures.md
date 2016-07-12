@@ -1,5 +1,21 @@
+#### Table of Contents
+* [Motivation](#introduction)
+* [Terms & definitions](#terms)
+* [Syntax](#syntax)
+* [COBOL equivalent](#codegen)
+
+
+
+<a name="introduction"/>
+## Introduction and motivation
+
 TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.
 
+__TODO__ _explain why it's neat_
+
+
+
+<a name="terms"/>
 ## Terms and definitions
 
 ### Function
@@ -52,3 +68,15 @@ The program containing a given **function/procedure** call.
 
 ### Callee 
 The program containing a given **function/procedure** definition.
+
+
+
+<a name="syntax"/>
+## Syntax
+__TODO__
+
+
+
+<a name="codegen"/>
+## COBOL equivalent
+__TODO__
