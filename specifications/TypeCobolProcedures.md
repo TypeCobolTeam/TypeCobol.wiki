@@ -72,6 +72,10 @@ The program containing a given **function/procedure** call.
 ### Callee 
 The program containing a given **function/procedure** definition.
 
+### Access modifier
+A **function/procedure** has exactly one of the two following access modifiers: *private* or *public*.
+* *public* makes the **function/procedure** visible to every program which has also access to its namespace.
+* *private* maks the **function/procedure** visible inside its own library.
 
 
 <a name="syntax"/>
@@ -100,50 +104,52 @@ END-DECLARE.
 
 ### Rules
 Here follow all the rules governing procedure or function declaration:
-* **P01** There is no `IDENTIFICATION DIVISION`
-* **P02** There is no `ENVIRONMENT DIVISION`
-* Inside the `DATA DIVISION`:
-  * **P03** There is no `FILE SECTION`
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-**P04** There can be only zero or one `WORKING-STORAGE SECTION`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-**P05** If present, the `WORKING-STORAGE SECTION` must be declared before the `LOCAL-STORAGE SECTION` and the `LINKAGE SECTION`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-**P06** There can be only zero or one `LOCAL-STORAGE SECTION`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-**P07** If present, the `WORKING-STORAGE SECTION` must be declared before the `LINKAGE SECTION`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-**P08** The `LINKAGE SECTION` can be omitted ; in this case, the function/procedure doesn't take any input or output parameter.
-  * Inside the `LINKAGE SECTION`:
-    * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **P09** Each data declared in the `LINKAGE SECTION` must be an input or output parameter, or have each of its direct or indirect subordinates be an input or output parameter.
-    * **P10** `REDEFINES` are not allowed
-    * **P11** `RENAMES` are not allowed
-    * **P12** `FILLER` are not allowed
-    * **P13** Unnamed variables are not allowed
-    * **P14** `GLOBAL` are not allowed
-    * **P15** `EXTERNAL` are not allowed
-* Inside the `PROCEDURE DIVISION`:
-  * **P16** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-`DECLARATIVES` are not allowed.
-  * **P17** All input or output parameters must be fully qualified, either via the `IN|OF` phrases or via the `::` operator.
-  * **P18** The `INPUT` clause must declare at least one parameter.
-  * **P19** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
-  * **P20** Input parameters can be received `BY REFERENCE` or `BY VALUE`.
-  * **P21** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-The `USING` phrase is synonymous with `INPUT`.
-  * **P22** The `OUTPUT` clause must declare at least one parameter.
-  * **P23** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
-  * **P24** Output parameters are always received `BY REFERENCE`.
-  * **P25** The `RETURNING` phrase is synonymous with `OUTPUT`.
-  * **P26** A function can have zero output parameter or at most one output parameter.
-  * **P27** A procedure can have zero or more output parameters.
-  * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
-what about the return parameter?
-* **P28** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-Is the `PRIVATE|PUBLIC` phrase mandatory? What is the default visibility if this phrase is omitted?
+* **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+There must be exactly one of the `PRIVATE` or `PUBLIC` phrases.
+  * The `PUBLIC` phrases gives a public visibility to the procedure or function.
+  * The `PRIVATE` phrases gives a private visibility to the procedure or function.
 * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 Please confirm there is a `.` after `PRIVATE|PUBLIC`
-* **P29** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+* **F02** There is no `IDENTIFICATION DIVISION`
+* **F03** There is no `ENVIRONMENT DIVISION`
+* Inside the `DATA DIVISION`:
+  * **F04** There is no `FILE SECTION`
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+**F05** There can be only zero or one `WORKING-STORAGE SECTION`.
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+**F06** If present, the `WORKING-STORAGE SECTION` must be declared before the `LOCAL-STORAGE SECTION` and the `LINKAGE SECTION`.
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+**F07** There can be only zero or one `LOCAL-STORAGE SECTION`.
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+**F08** If present, the `WORKING-STORAGE SECTION` must be declared before the `LINKAGE SECTION`.
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+**F09** The `LINKAGE SECTION` can be omitted ; in this case, the function/procedure doesn't take any input or output parameter.
+  * Inside the `LINKAGE SECTION`:
+    * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **F10** Each data declared in the `LINKAGE SECTION` must be an input or output parameter, or have each of its direct or indirect subordinates be an input or output parameter.
+    * **F11** `REDEFINES` are not allowed
+    * **F12** `RENAMES` are not allowed
+    * **F13** `FILLER` are not allowed
+    * **F14** Unnamed variables are not allowed
+    * **F15** `GLOBAL` are not allowed
+    * **F16** `EXTERNAL` are not allowed
+* Inside the `PROCEDURE DIVISION`:
+  * **F17** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+`DECLARATIVES` are not allowed.
+  * **F18** All input or output parameters must be fully qualified, either via the `IN|OF` phrases or via the `::` operator.
+  * **F19** The `INPUT` clause must declare at least one parameter.
+  * **F20** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
+  * **F21** Input parameters can be received `BY REFERENCE` or `BY VALUE`.
+  * **F22** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+The `USING` phrase is synonymous with `INPUT`.
+  * **F23** The `OUTPUT` clause must declare at least one parameter.
+  * **F24** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
+  * **F25** Output parameters are always received `BY REFERENCE`.
+  * **F26** The `RETURNING` phrase is synonymous with `OUTPUT`.
+  * **F27** A function can have zero output parameter or at most one output parameter.
+  * **F28** A procedure can have zero or more output parameters.
+  * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
+what about the return parameter?
+* **F29** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 The `END-DECLARE.` phrase is mandatory.
 
 
