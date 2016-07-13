@@ -82,18 +82,20 @@ and it has all it needs to fill its interface contract.
 
 ### Grammar
 ```cobol
-DECLARE FUNCTION function-name [PRIVATE|PUBLIC].
+DECLARE FUNCTION function-name PRIVATE|PUBLIC.
 DATA DIVISION.
-   [WORKING-STORAGE SECTION.
-        data-item-description-entry*]
-   [LINKAGE SECTION.
-        data-item-description-entry*]
+    WORKING-STORAGE SECTION.
+        data-item-description-entry*
+    LOCAL-STORAGE SECTION.
+        data-item-description-entry*
+    LINKAGE SECTION.
+        data-item-description-entry*
     PROCEDURE DIVISION
-       [INPUT parameter-name+]
-       [OUTPUT|RETURNING parameter-name+]
+       INPUT|USING parameter-name+
+       OUTPUT|RETURNING parameter-name+
     .
         sentence*
-[END-DECLARE.]
+END-DECLARE.
 ```
 
 ### Rules
