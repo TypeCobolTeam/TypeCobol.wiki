@@ -1,9 +1,18 @@
 # `TYPEDEF` & `TYPE` clauses (from Cobol 2002)
 
+#### Table of Contents
+* [Introduction](#introduction)
+* [Syntax](#syntax)
+* [Code generation](#codegen)
+
+<a name="introduction"/>
+## Introduction
 `TYPEDEF` can be used to create user-defined data types.
 User-defined data types are elementary or group items defined in `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE` or `FILE` sections.
 These type definitions act like templates that can be used, using the `TYPE` clause, to define new data items. 
 
+<a name="syntax"/>
+## Syntax
 __Format : `TYPEDEF` clause__
 ```cobol
 type-name (IS) TYPEDEF (STRONG)
@@ -233,3 +242,7 @@ element of the operand of a VALIDATE statement.
      `move MyDate1             to MyDate2`  It's allowed because MyDate1 is of the same type as MyDate2
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
+
+<a name="codegen"/>
+## Code generation
+__TODO__
