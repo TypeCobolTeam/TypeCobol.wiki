@@ -108,7 +108,7 @@ END-DECLARE.
 ### Rules
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following exceptions:
 * **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-There must be exactly one of the `PRIVATE` or `PUBLIC` phrases.
+There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
     * **F02** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
   * The `PRIVATE` phrases gives a private visibility to the procedure or function.
@@ -117,35 +117,35 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases.
 * **F05** There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
   * **F06** There is no `FILE SECTION`
-**F11** The `LINKAGE SECTION` can be omitted ; in this case, the function/procedure doesn't take any input or output parameter.
+  * **F07** The `LINKAGE SECTION` can be omitted ; in this case, the function/procedure doesn't take any input or output parameter.
   * Inside the `LINKAGE SECTION`:
-    * **F13** `REDEFINES` are not allowed
-    * **F14** `RENAMES` are not allowed
-    * **F15** `FILLER` are not allowed
-    * **F16** Unnamed variables are not allowed
-    * **F17** `GLOBAL` are not allowed
-    * **F18** `EXTERNAL` are not allowed
+    * **F08** `REDEFINES` are not allowed
+    * **F09** `RENAMES` are not allowed
+    * **F10** `FILLER` are not allowed
+    * **F11** Unnamed variables are not allowed
+    * **F12** `GLOBAL` are not allowed
+    * **F13** `EXTERNAL` are not allowed
 * Inside the `PROCEDURE DIVISION`:
-  * **F19** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+  * **F14** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
   * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F20** All input or output parameters must be fully qualified, either via the `IN|OF` phrases or via the `::` operator.
-  * **F21** The `INPUT` clause must declare at least one parameter.
-  * **F22** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
-  * **F23** Input parameters can be received `BY REFERENCE` or `BY VALUE`.
-  * **F24** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+ **F15** All input or output parameters must be fully qualified, either via the `IN|OF` phrases or via the `::` operator.
+  * **F16** The `INPUT` clause must declare at least one parameter.
+  * **F17** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
+  * **F18** Input parameters can be received `BY REFERENCE` or `BY VALUE`.
+  * **F19** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 The `USING` phrase is synonymous with `INPUT`.
-  * **F25** The `OUTPUT` clause must declare at least one parameter.
-  * **F26** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
-  * **F27** Output parameters are always received `BY REFERENCE`.
+  * **F20** The `OUTPUT` clause must declare at least one parameter.
+  * **F21** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
+  * **F22** Output parameters are always received `BY REFERENCE`.
   * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F28** The `RETURNING` phrase is synonymous with `OUTPUT`.
+ **F23** The `RETURNING` phrase is synonymous with `OUTPUT`.
   * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F29** A function can have zero output parameter or at most one output parameter.
-  * **F30** A procedure can have zero or more output parameters.
+ **F24** A function can have zero output parameter or at most one output parameter.
+  * **F25** A procedure can have zero or more output parameters.
   * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
 what about the return parameter?
-* **F31** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+* **F26** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 The `END-DECLARE.` phrase is mandatory.
 
 
@@ -174,12 +174,9 @@ PROCEDURE DIVISION
 END PROGRAM.
 ```
 ### Rules
-* **Fxx** The procedure or function declaration header becomes a program identification header with neither `INITIAL`, `RECURSIVE` or `COMMON` phrase, nor authoring properties. The information regarding the procedure or function access modifier is not translatable and is therefore lost.
-* **Fxx** Each section of the `DATA DIVISION` will only be present in the generated code if it was present in the original code.
-* **Fxx** Each section of the `DATA DIVISION` is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF).
-* **Fxx** Input parameters will be translated using the `USING` phrase. All original input parameters will be present in the generated code.
-* Regarding output parameters:
-  * **Fxx** A function output parameter, if present, will be translated using the `RETURNING` phrase.
-  * **Fxx** A procedure output parameter, if there is only one, will be translated using the `RETURNING` phrase.
-  * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
-**Fxx** A procedure output parameters, if there are more than one, are not translatable and are therefore lost.
+* **F27** The procedure or function declaration header becomes a program identification header with neither `INITIAL`, `RECURSIVE` or `COMMON` phrase, nor authoring properties. The information regarding the procedure or function access modifier is not translatable and is therefore lost.
+* **F28** Each section of the `DATA DIVISION` will only be present in the generated code if it was present in the original code.
+* **F29** Each section of the `DATA DIVISION` is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF#codegen).
+* **F30** All `INPUT` and `output` parameters are be translated using the `USING` phrase, in the following order: `USING input-parameter* output-parameter*`
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]]
+ **F31** The return code is translated using the `RETURNING` phrase.
