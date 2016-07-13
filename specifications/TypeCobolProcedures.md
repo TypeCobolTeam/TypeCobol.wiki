@@ -11,7 +11,7 @@
 
 TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.
 
-__TODO__ _explain why it's neat_
+__TODO__ _explain why it's neat (⌒▽⌒)☆_
 
 
 
@@ -22,17 +22,19 @@ __TODO__ _explain why it's neat_
 A function is defined by:
 * a name
 * a **library**
+* an **access modifier**
 * a list of **0..n** **input parameters**
 * **0..1** **output parameter**
-* a **return code**
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] a **return code**
 
 ### Procedure
 A procedure is defined by:
 * a name
 * a **library**
+* an **access modifier**
 * a list of **0..n** **input parameters**
 * a list of **0..n** **output parameters**
-* a **return code**
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] a **return code**
 
 ### Library
 The program containing a given **function/procedure** definition.
@@ -42,7 +44,7 @@ They group **functions/procedures** around a particular functionality and avoid 
 #### Standard library
 TypeCobol provides out-of-the box, ready for production functions and procedures via it standard library.
 These are called TypeCobol « Intrinsic » functions.
-The TypeCobol standard libray namespace is __TODO__.
+The TypeCobol standard libray namespace is [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] *TCSL* (TypeCobol Standard Library).
 
 ### Parameter
 A **function** or **procedure** can have any number of data parameters.
