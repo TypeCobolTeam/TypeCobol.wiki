@@ -2,7 +2,7 @@
 * [Motivation](#introduction)
 * [Terms & definitions](#terms)
 * [Syntax](#syntax)
-* [COBOL equivalent](#codegen)
+* [Code generation](#codegen)
 
 
 
@@ -87,6 +87,7 @@ it must indicate the procedure input and output parameters,
 and it has all it needs to fill its interface contract.
 
 ### Grammar
+<a name="procfun-grammar"/>
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC.
 DATA DIVISION.
@@ -96,9 +97,9 @@ DATA DIVISION.
         data-item-description-entry*
     LINKAGE SECTION.
         data-item-description-entry*
-    PROCEDURE DIVISION
-       INPUT|USING parameter-name+
-       OUTPUT|RETURNING parameter-name+
+PROCEDURE DIVISION
+    INPUT|USING parameter-name+
+    OUTPUT|RETURNING parameter-name+
     .
         sentence*
 END-DECLARE.
@@ -109,7 +110,7 @@ Here follow all the rules governing procedure or function declaration:
 * **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 There must be exactly one of the `PRIVATE` or `PUBLIC` phrases.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * **F02** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function.
+    * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **F02** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function.
   * The `PRIVATE` phrases gives a private visibility to the procedure or function.
     * **F03** A `PRIVATE` procedure or function must be declared outside of any paragraph or section.
 * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
@@ -159,5 +160,35 @@ The `END-DECLARE.` phrase is mandatory.
 
 
 <a name="codegen"/>
-## COBOL equivalent
-__TODO__
+## Code generation
+Each TypeCobol function or procedure translate in COBOL 85 into a program.
+This program is nested in the same `PROCEDURE DIVISION` as the original function or procedure.
+
+### Example
+The [above declaration](#procfun-grammar) translates as the following:
+```cobol
+PROGRAM-ID. function-name.
+DATA DIVISION.
+    WORKING-STORAGE SECTION.
+        data-item-description-entry*
+    LOCAL-STORAGE SECTION.
+        data-item-description-entry*
+    LINKAGE SECTION.
+        data-item-description-entry*
+PROCEDURE DIVISION
+    USING parameter-name+
+    RETURNING parameter-name
+    .
+        sentence*
+END PROGRAM.
+```
+### Rules
+* **Fxx** The procedure or function declaration header becomes a program identification header with neither `INITIAL`, `RECURSIVE` or `COMMON` phrase, nor authoring properties. The information regarding the procedure or function access modifier is not translatable and is therefore lost.
+* **Fxx** Each section of the `DATA DIVISION` will only be present in the generated code if it was present in the original code.
+* **Fxx** Each section of the `DATA DIVISION` is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF).
+* **Fxx** Input parameters will be translated using the `USING` phrase. All original input parameters will be present in the generated code.
+* Regarding output parameters:
+  * **Fxx** A function output parameter, if present, will be translated using the `RETURNING` phrase.
+  * **Fxx** A procedure output parameter, if there is only one, will be translated using the `RETURNING` phrase.
+  * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
+**Fxx** A procedure output parameters, if there are more than one, are not translatable and are therefore lost.
