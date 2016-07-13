@@ -14,6 +14,7 @@
       * [[Dates|TypeCobolTypeDate]]
     * [[Function|TypeCobolFunction]]
     * [[Procedure|TypeCobolProcedure]]
+    * [[Namespaces|TypeCobolNamespaces]]
     * [[Interface|TypeCobolInterface]] 
   * [[Syntax reference|TypeCobolSyntax]]
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
