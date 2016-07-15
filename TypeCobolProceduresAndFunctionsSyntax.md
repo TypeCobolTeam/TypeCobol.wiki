@@ -155,27 +155,6 @@ DECLARE FUNCTION function-name PRIVATE
 `DECLARATIVES` are not allowed.
 * **TC_PF_R45**  The `END-DECLARE.` phrase is mandatory.
 
-####Data description inside procedures and functions
-Data description inside `working-storage`, `local-storage` and `linkage section` have the following grammar:
-dataDescriptionEntry:
-	( { CurrentToken.Text != "66" && CurrentToken.Text != "88" }? 
-	
-	levelNumber dataNameDefinition
-	( pictureClause
-	| blankWhenZeroClause
-	| justifiedClause
-	| groupUsageClause
-	| occursClause
-	| signClause
-	| synchronizedClause
-	| usageClause
-	| valueClause
-	)* PeriodSeparator
-	
-	)
-	| dataConditionEntry;
-
-
 
 ##Where to put this declaration?
 It depends on the procedure visibility: *private* or *public*
@@ -186,29 +165,26 @@ Private procedure declaration must be put outside paragraph and section declarat
 ```Cobol
 IDENTIFICATION DIVISION.
 PROGRAM-ID. TypeCobol.
+data division.
+working-storage section.
+01 a pic 9(04).
+01 b pic 9(04).
+01 c pic 9(04).
 PROCEDURE DIVISION.
-   move a to b
+   move 1 to a
+   move 2 to b
    perform MyParagraph
 .
 MyParagraph.
-   CALL MyProcedure(a, b, output: c)
+   CALL MyProcedure input(a, b)
+                    output(c)
 .
 declare procedure MyProcedure private
- data division.
-  linkage section.
-    01 param1 pic 9(04).
-    01 param2 pic 9(04).
-    01 outParam1 pic 9(04).
-    01 outParam2 pic 9(04).
-    01 outParam3 pic 9(04).
-procedure division input  param1
-                          param2
-		   output outParam1 
-                          outParam2 
-                          outParam3.
-   move 1 to outParam1
-   move 2 to outParam2
-   move 3 to outParam2
+  input  param1 pic 9(04)
+         param2 pic 9(04)
+  output outParam1 pic 9(04).
+procedure division.
+   compute outParam1 = param1 + param2 
    .
 end-declare.
 .
@@ -227,20 +203,15 @@ IDENTIFICATION DIVISION.
 PROGRAM-ID. TypeCobol.
 PROCEDURE DIVISION.
 declare procedure MyProcedure private
- data division.                       
-  linkage section.
-    01 param1    pic 9(04).
-    01 outParam1 pic 9(04).
-procedure division input  param1
-		   output outParam1.
+ input  param1    pic 9(04).
+ output outParam1 pic 9(04).
+procedure division.
    ...
    .
 end-declare.
 declare function MyPublic Procedure public
- data division.
-  linkage section.
-    01 param1pic 9(04).
- procedure division input param1.
+ input param1 9(04).
+ procedure division.
    ...
    .
 end-declare.
