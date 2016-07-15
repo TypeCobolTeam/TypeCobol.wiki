@@ -69,6 +69,48 @@ END-DECLARE.
 See detailled syntax rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
 
 
+## Common rules for all types of function and procedure declaration
+Rules:
+* No identification division
+* No environment division
+* Inside Data division:
+ * No File section
+ * Restricted linkage section:
+   - No redefines
+    - No renames
+    - No filler or unnamed variables
+    - No global or external  
+* List of input parameters can be empty.
+* Input parameters can be received `by reference` or `by value`.
+* A function have exactly one *ReturnParameter*. The declaration of return parameter is mandatory, but it can be omitted.
+* A procedure can't have a return parameter.
+* A function can't have any output parameters.
+* A procedure can have a list of output parameters. This list can be empty
+* return parameter and output parameters are always received `by reference`.
+* Procedure division itself is equivalent to Cobol 85 program
+
+
+What dataDescriptionEntry may look like:
+dataDescriptionEntry:
+	( { CurrentToken.Text != "66" && CurrentToken.Text != "88" }? 
+	
+	levelNumber dataNameDefinition
+	( pictureClause
+	| blankWhenZeroClause
+	| justifiedClause
+	| groupUsageClause
+	| occursClause
+	| signClause
+	| synchronizedClause
+	| usageClause
+	| valueClause
+	)* PeriodSeparator
+	
+	)
+	| dataConditionEntry;
+
+
+
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following exceptions:
 * **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
