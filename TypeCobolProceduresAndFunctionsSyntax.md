@@ -52,6 +52,7 @@ Each function should have the return code as an output parameter. Note that Type
 
 <a name="declaration"/>
 #How to declare a function or procedure
+**TC_PF_R01** A procedure or a function is declared like a nested program. The declaration is inside the `procedure division` and outside of any `section`or `paragraph`
 
 ##Procedure declaration
 ```cobol
@@ -83,6 +84,12 @@ END-DECLARE.
 ```
 
 ## Common rules for procedure and function declaration
+The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following differences:
+
+* **TC_PF_R02** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
+  * The `PUBLIC` phrases gives a public visibility to the procedure or function.
+    * **TC_PF_R03** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
+  * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 ### Parameters description (input, output and returning):
 A parameter description must contains the following:
@@ -95,8 +102,8 @@ A parameter description must contains the following:
     - No filler or unnamed variables
     - No global or external  
 
-* List of input parameters can be empty.
-* Input parameters can be received `by reference` or `by value`.
+* **TC_PF_Rxx** List of input parameters can be empty.
+* **TC_PF_Rxx** Input parameters can be received `by reference` or `by value`.
 * A function have exactly one *ReturnParameter*. The declaration of return parameter is mandatory, but it can be omitted.
 * A procedure can't have a return parameter.
 * A function can't have any output parameters.
@@ -119,16 +126,27 @@ DECLARE FUNCTION function-name PRIVATE
 ``` 
 
 ### Other Rules:
-* No identification division
-* No environment division
-* Inside Data division:
- * No File section
+* **F04** There is no `IDENTIFICATION DIVISION`
+* **F05** There is no `ENVIRONMENT DIVISION`
+* Inside the `DATA DIVISION`:
+  * **F06** There is no `FILE SECTION`
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] :
+    * **F08** `REDEFINES` are not allowed
+    * **F09** `RENAMES` are not allowed
+    * **F10** `FILLER` are not allowed
+    * **F11** Unnamed variables are not allowed
+    * **F12** `GLOBAL` are not allowed
+    * **F13** `EXTERNAL` are not allowed
  * Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
    - No redefines
     - No renames
     - No filler or unnamed variables
     - No global or external  
-* Procedure division itself is equivalent to Cobol 85 program, except you can't use `using` phrase.
+* `Procedure division` is equivalent to Cobol 85 program, except:
+ * you can't use `using` phrase.
+ * **F14** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+`DECLARATIVES` are not allowed.
+ * **F30** The `END-DECLARE.` phrase is mandatory.
 
 ####Data description inside procedures and functions
 Data description inside `working-storage`, `local-storage` and `linkage section` have the following grammar:
@@ -152,27 +170,10 @@ dataDescriptionEntry:
 
 
 
-The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following exceptions:
-* **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
-  * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * **F02** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
-  * The `PRIVATE` phrases gives a private visibility to the procedure or function.
-    * **F03** A `PRIVATE` procedure or function must be declared outside of any paragraph or section.
-* **F04** There is no `IDENTIFICATION DIVISION`
-* **F05** There is no `ENVIRONMENT DIVISION`
-* Inside the `DATA DIVISION`:
-  * **F06** There is no `FILE SECTION`
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] :
-    * **F08** `REDEFINES` are not allowed
-    * **F09** `RENAMES` are not allowed
-    * **F10** `FILLER` are not allowed
-    * **F11** Unnamed variables are not allowed
-    * **F12** `GLOBAL` are not allowed
-    * **F13** `EXTERNAL` are not allowed
+
+
+
 * Inside the `PROCEDURE DIVISION`:
-  * **F14** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-`DECLARATIVES` are not allowed.
   * **F16** If declared, the `INPUT` clause must declare at least one parameter.
   * **F17** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
   * **F18** Input parameters are always received `BY REFERENCE`.
@@ -183,7 +184,7 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « d
   * **F25** A procedure can have zero to N output parameters.
   * **F26** A function can have 0 to 1 return parameter.
   * **F27** A procedure can't have a return parameter.
- * **F30** The `END-DECLARE.` phrase is mandatory.
+
 
 
 ##Where to put this declaration?
