@@ -1,3 +1,5 @@
+**NOTE: this page is a work in progress. The content can still change entirely at any time **
+
 #### Table of Contents
 * [Motivation](#introduction)
 * [Terms & definitions](#terms)
@@ -46,6 +48,7 @@ The program containing a given **function/procedure** definition.
 #### Namespaces
 TypeCobol [[namespaces|TypeCobolNamespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
 They group **functions/procedures** around a particular functionality and avoid name collisions.
+*TODO: Need to specify what libraries are and how namespace works.*
 #### Standard library
 TypeCobol provides out-of-the box, ready for production functions and procedures via it standard library.
 These are called TypeCobol « Intrinsic » functions.
