@@ -66,13 +66,13 @@ An output parameter should be written by the **callee** before the end of the **
 An inout parameter is defined as input *and* output.
 It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
 
-#### Return-code parameter
+#### Return-code parameter (*TODO: Need to clarify this*)
 The return-code parameter is mandatory special output parameter used by **function/procedure** to specify if it has encountered an error during its treatment.
 To be clearly identified from output parameters, the return-code is specified with its own keyword.
 The return code is an alphanumeric parameter of length 4 (`pic X(04)`).
 The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
 The meaning of each values depend on the interface contract of the **function/procedure**.
-####Expected return codes
+####Expected return codes (*TODO: Need to clarify this*)
 Expected return codes are values of *return-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
 Note that not all causes of errors need to specified as expected return codes, only the most commun.  
 A callee can ignore expected return codes, but must at least test the if the return-code parameter is OK (`value = "0000"`).
