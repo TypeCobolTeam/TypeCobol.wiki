@@ -12,8 +12,6 @@
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
       * [[Dates|TypeCobolTypeDate]]
-    * [[Function (obsolete)|TypeCobolFunction]]
-    * [[Procedure (obsolete)|TypeCobolProcedure]]
     * [[Procedures & Functions|TypeCobolFunctionsAndProcedures]]
     * [[Namespaces|TypeCobolNamespaces]]
     * [[Interface|TypeCobolInterface]] 
