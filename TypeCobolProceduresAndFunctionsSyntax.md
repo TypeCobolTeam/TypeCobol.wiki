@@ -225,3 +225,34 @@ end-declare.
 .
 END PROGRAM.
 ```
+
+
+
+
+<a name="codegen"/>
+#Code generation
+Each TypeCobol function or procedure translate in COBOL 85 into a program.
+This program is nested in the same `PROCEDURE DIVISION` as the original function or procedure.
+
+### Example
+The [above declaration](#procfun-grammar) translates as the following:
+```cobol
+PROGRAM-ID. function-name.
+DATA DIVISION.
+    WORKING-STORAGE SECTION.
+        your data.
+PROCEDURE DIVISION
+    USING **list of parameter-name**
+    RETURNING parameter-name
+    .
+         (type)cobol statements*
+END PROGRAM.
+```
+
+
+* **F27** The procedure or function declaration header becomes a program identification header with neither `INITIAL`, `RECURSIVE` or `COMMON` phrase, nor authoring properties. The information regarding the procedure or function access modifier is not translatable and is therefore lost.
+* **F28** Each section of the `DATA DIVISION` will only be present in the generated code if it was present in the original code.
+* **F29** Each section of the `DATA DIVISION` is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF#codegen).
+* **F30** All `INPUT` and `output` parameters are be translated using the `USING` phrase, in the following order: `USING input-parameter* output-parameter*`
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]]
+ **F31** The return code is translated using the `RETURNING` phrase.
