@@ -40,6 +40,7 @@ This syntax is the same as the syntax for COBOL intrinsic functions and can be u
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 *TODO: see if we can enforce that.*
 
+
 ## Common rules for all types of function and procedure call
 * input parameters can passed `by reference`, or `by content`.
  * `By value` can't be used.
@@ -93,6 +94,9 @@ Rules:
 * return parameter and output parameters are always received `by reference`.
 * Procedure division itself is equivalent to Cobol 85 program
 
+Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
+*TODO: need to clarify. Technically we could allow one special output parameter for return code.
+This could be the only output parameter.*
 
 What dataDescriptionEntry may look like:
 dataDescriptionEntry:
