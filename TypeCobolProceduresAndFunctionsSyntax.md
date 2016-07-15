@@ -90,19 +90,22 @@ END-DECLARE.
 ## Common rules for procedure and function declaration
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following differences:
 
-*  [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R02** a `REPLACE OFF` is inserted before each function or procedure declaration.
+* **TC_PF_R02** In fixed column format, a procedure or a function declaration must begin in column 8.
+*  [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R03** a `REPLACE OFF` is inserted before each function or procedure declaration.
 
-* **TC_PF_R03** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
+* **TC_PF_R04** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * **TC_PF_R04** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
+    * **TC_PF_R05** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
-* **TC_PF_R05** A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **(TODO: need to check if we need `.` everywhere because of Cobol 85 grammar)**
+* **TC_PF_R06** A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **(TODO: need to check if we need `.` everywhere because of Cobol 85 grammar)**
+
 
 ### Parameters description (input, inout, output and returning):
 **TC_PF_R10** Parameters are always declared in this order: input, inout, output, returning
+**TC_PF_R11** In fixed column format, these declaration must begin in column 8
 
-**TC_PF_R11** A parameter description must contains the following:
+**TC_PF_R12** A parameter description must contains the following:
 * a parameter name (ex: `dateToConvert`)
 * a picture description (ex: `pic X`, `pic 9(05)`)
 * Restrictions:
@@ -114,22 +117,22 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
     - No `by reference` or `by value` clause
        * `by reference` is implied for all parameters. (*Note that the caller can use `by content`*)
 
-* **TC_PF_R12** List of input, inout and output parameters can contains 0 to N parameters.
-* **TC_PF_R13** A function can't have inout or output parameters.
-* **TC_PF_R14** A procedure can't have a returning parameter.
+* **TC_PF_R13** List of input, inout and output parameters can contains 0 to N parameters.
+* **TC_PF_R14** A function can't have inout or output parameters.
+* **TC_PF_R15** A procedure can't have a returning parameter.
 
-* **TC_PF_R15** List of input parameters can be empty. In this case the function/procedure takes no input parameters and the `input` keyword can be omitted.
-* **TC_PF_R16** List of inout parameters can be empty. In this case the procedure takes no inout parameters and `inout` keyword can be omitted.
-* **TC_PF_R17** List of output parameters can be empty. In this case the procedure takes no output parameters and `output` keyword can be omitted.
+* **TC_PF_R16** List of input parameters can be empty. In this case the function/procedure takes no input parameters and the `input` keyword can be omitted.
+* **TC_PF_R17** List of inout parameters can be empty. In this case the procedure takes no inout parameters and `inout` keyword can be omitted.
+* **TC_PF_R18** List of output parameters can be empty. In this case the procedure takes no output parameters and `output` keyword can be omitted.
 
-* **TC_PF_R18** A function have exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
+* **TC_PF_R19** A function have exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
 
-* **TC_PF_R19** COPY keyword is forbidden inside parameters declaration
+* **TC_PF_R20** COPY keyword is forbidden inside parameters declaration
 
 
 
 #### Level 88 parameter description
-**TC_PF_R20** Level 88 parameters are declared like a standard Cobol 85 parameters:
+**TC_PF_R25** Level 88 parameters are declared like a standard Cobol 85 parameters:
 **TODO: see if we can provide enum grammar, instead of levels 88 **
 ```cobol
 DECLARE FUNCTION function-name PRIVATE
@@ -139,31 +142,31 @@ DECLARE FUNCTION function-name PRIVATE
 ``` 
 
 ###return code
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R25**  Return codes are treated as a special output parameter.
-* **TC_PF_R26**  return codes are always declared after input, inout, output and returning parameters.
-* **TC_PF_R27** This is mandatory for procedure.
-* **TC_PF_R28** A function can have return codes?
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R30**  Return codes are treated as a special output parameter.
+* **TC_PF_R31**  return codes are always declared after input, inout, output and returning parameters.
+* **TC_PF_R32** This is mandatory for procedure.
+* **TC_PF_R33** A function can have return codes?
 
 *TODO: need to clarify how return codes works.*
 
 ### Other Rules:
-* **TC_PF_R30** There is no `IDENTIFICATION DIVISION`
-* **TC_PF_R31** There is no `ENVIRONMENT DIVISION`
+* **TC_PF_R40** There is no `IDENTIFICATION DIVISION`
+* **TC_PF_R41** There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
-  * **TC_PF_R32**  There is no `FILE SECTION`
+  * **TC_PF_R42**  There is no `FILE SECTION`
   * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
-    * **TC_PF_R33**  `REDEFINES` are not allowed
-    * **TC_PF_R34**  `RENAMES` are not allowed
-    * **TC_PF_R35**  `FILLER` are not allowed
-    * **TC_PF_R36**  Unnamed variables are not allowed
-    * **TC_PF_R37**  `GLOBAL` are not allowed
-    * **TC_PF_R38**  `EXTERNAL` are not allowed 
-    * **TC_PF_R39**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
+    * **TC_PF_R43**  `REDEFINES` are not allowed
+    * **TC_PF_R44**  `RENAMES` are not allowed
+    * **TC_PF_R45**  `FILLER` are not allowed
+    * **TC_PF_R46**  Unnamed variables are not allowed
+    * **TC_PF_R47**  `GLOBAL` are not allowed
+    * **TC_PF_R48**  `EXTERNAL` are not allowed 
+    * **TC_PF_R49**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
 * `Procedure division` is equivalent to Cobol 85 program, except:
-    * **TC_PF_R41**  you can't use `using` phrase.
-    * **TC_PF_R42**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+    * **TC_PF_R60**  you can't use `using` phrase.
+    * **TC_PF_R61**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
-* **TC_PF_R45**  The `END-DECLARE.` phrase is mandatory.
+* **TC_PF_R62**  The `END-DECLARE.` phrase is mandatory.
 
 
 ##Where to put this declaration?
