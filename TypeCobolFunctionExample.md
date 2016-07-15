@@ -1,14 +1,3 @@
-##### Return code
-Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
-*TODO: need to clarify. Technically we could allow one special output parameter for return code.
-This could be the only output parameter.*
-
-
-
-
-Where to put this declaration?
-It depends on the function visibility: *private* or *public*
-
 #### Private functions
 Private functions declaration must be put outside paragraph and section declaration.
 
