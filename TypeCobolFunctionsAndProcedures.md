@@ -4,7 +4,7 @@
 * [Motivation](#introduction)
 * [Terms & definitions](#terms)
 * [Syntax](#syntax)
-* [Example](#examples)
+* [Examples](#examples)
 * [Code generation](#codegen)
 
 
