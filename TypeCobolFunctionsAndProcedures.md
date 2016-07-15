@@ -4,6 +4,7 @@
 * [Motivation](#introduction)
 * [Terms & definitions](#terms)
 * [Syntax](#syntax)
+* [Example](#examples)
 * [Code generation](#codegen)
 
 
@@ -144,6 +145,10 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « d
  * **F30** The `END-DECLARE.` phrase is mandatory.
 
 
+<a name="examples"/>
+## examples
+See complete functions examples here: [TypeCobolFunctionExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionExamples)
+See complete procedure examples here: [TypeCobolProcedureExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureExamples)
 
 <a name="codegen"/>
 ## Code generation
