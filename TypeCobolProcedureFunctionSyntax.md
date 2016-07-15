@@ -40,7 +40,7 @@ dataDescriptionEntry:
 
 
 ## Common rules for all types of function and procedure call
-* input parameters can passed `by reference`, `by value` or `by content`.
- * `By value` can only be used to call private functions or procedure.
- * These *by phrases* are transitive across the parameters
+* input parameters can passed `by reference`, or `by content`.
+ * `By value` can't be used.
+ * These *by phrases* are transitive across the parameters like standard Cobol 85.
 * output parameters can only be passed by reference. `By reference` can't be specified, it's implied.
