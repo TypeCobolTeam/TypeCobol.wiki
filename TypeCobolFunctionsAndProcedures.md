@@ -120,7 +120,7 @@ END-DECLARE.
 ```
 
 ### Rules
-See detailled syntax rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
+See detailled syntax rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsSyntax)
 
 
 <a name="examples"/>
@@ -148,4 +148,4 @@ PROCEDURE DIVISION
 END PROGRAM.
 ```
 ### Rules
-See detailled codegen rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax#codegen)
+See detailled codegen rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsSyntax#codegen)
