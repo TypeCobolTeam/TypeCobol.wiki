@@ -90,7 +90,7 @@ END-DECLARE.
 ## Common rules for procedure and function declaration
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following differences:
 
-* **TC_PF_R02** In fixed column format, a procedure or a function declaration can start at any column.
+* **TC_PF_R02** In fixed column format, all keywords related to function or procedure, can start at any column.
 *  [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R03** a `REPLACE OFF` is inserted before each function or procedure declaration.
 
 * **TC_PF_R04** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
@@ -103,7 +103,6 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 ### Parameters description (input, inout, output and returning):
 **TC_PF_R10** Parameters are always declared in this order: input, inout, output, returning
-**TC_PF_R11** In fixed column format, these declaration can start at any column.
 
 **TC_PF_R12** A parameter description must contains the following:
 * a parameter name (ex: `dateToConvert`)
