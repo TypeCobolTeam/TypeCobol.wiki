@@ -24,9 +24,10 @@ Procedures and functions are defined by:
 |a library|   	|   	|   	|
 |an **access modifier**|`private` or `public`   	|   	|   	|
 |input parameters|   	|0 to n	|0 to n	|
+|inout parameters|   	|0 to n	|0 to n	|
 |output parameters|   	|0	|0 to n	|
-|return parameter|same behavior as returning in Cobol85   	|0 to 1	|0	|
-|return code parameter|Name of the parameter used to pass return code  |0 to 1	|0 to 1	|
+|returning parameter|same behavior as returning in Cobol85   	|0 to 1	|0	|
+|return-code parameter|Name of the parameter used to pass return code  |0 to 1	|0 to 1	|
 |expected return codes|list of return codes value that the caller should test after the procedure or function call  |0 to n|0 to n	|
 
 ### Caller
@@ -65,10 +66,10 @@ An output parameter should be written by the **callee** before the end of the **
 An inout parameter is defined as input *and* output.
 It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
 
-#### Return code
-The return code is mandatory special output parameter used by **function/procedure** to specify if there've been an error during its treatment. (TODO: only for procedure?)
+#### Return-code parameter
+The return-code parameter is mandatory special output parameter used by **function/procedure** to specify if it has encountered an error during its treatment. (TODO: only for procedure?)
 To be clearly identified from output parameters, the return-code is specified with its own keyword.
-The return code is an alphanumeric parameter of length 4 (`pic X(04)`). 
+The return code is an alphanumeric parameter of length 4 (`pic X(04)`).
 The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
 The meaning of each values depend on the interface contract of the **function/procedure**.
 
@@ -81,7 +82,7 @@ Receiving mode are transitive across the parameters like standard Cobol 85. It m
 <a name="syntax"/>
 ## Syntax
 A function or procedure declaration section looks a bit like a nested program:
-it must indicate the procedure input and output parameters,
+it must indicate input, inout, output, returning and return and return-codes parameters,
 and it has all it needs to fill its interface contract.
 
 ### Grammar
@@ -90,6 +91,21 @@ and it has all it needs to fill its interface contract.
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
   input     **list of parameter-name**
   returning **parameter-name**.
+
+DATA DIVISION.
+    working-storage section.
+        your data.
+PROCEDURE DIVISION.
+        (type)cobol statements*
+END-DECLARE.
+```
+
+```cobol
+DECLARE FUNCTION procedure-name PRIVATE|PUBLIC
+  input       **list of parameter-name**
+  inout       **list of parameter-name**
+  output      **list of parameter-name**
+  return-code     
 
 DATA DIVISION.
     working-storage section.
