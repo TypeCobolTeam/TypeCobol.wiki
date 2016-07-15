@@ -1,59 +1,11 @@
-# Functions
-
-__Format : function__
-```cobol
-FUNCTION function-name (param1, param2, param3, xxx, paramN)
-```
-This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts (in particular as part of any statement where an intrinsic function would be acceptable).
-*TODO: see if we can allow intrinsic functions in more contexts than Cobol 85.*
-
-## Definition
-
-A function is defined by:
-* its function name
-* its library
-* its list of input parameters, each parameter being defined by:
-  * its type or format
-* One returning parameter, being defined by:
-  * its type or format
-
-### Parameters
-A function can have any number of parameters.
-Each parameter can be of any type (either from COBOL or a [[custom defined type|TypeCobolTypes]]).
-A parameter is always an **input** parameter: it is written by the caller but read-only for the callee
-
 ##### Return code
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 *TODO: need to clarify. Technically we could allow one special output parameter for return code.
 This could be the only output parameter.*
 
-##### « Intrinsic » functions
-TypeCobol will provide native functions included directly in our Library. These are called "TypeCobol intrinsic fucnctions".
-
-### Libraries
-Functions are grouped in libraries.
-*TODO: Need to specify what libraries are and how namespace works.*
 
 
-## Usage
-You can pass any data to a function, provided each data is of the type expected by the function definition.
-You can pass identifiers or directly literals with no particular concern.
-If a function needs more than one parameter, you need to separate parameters with commas (`,`).
 
-
-## How to declare a function
-```Cobol
-declare function FUNCTION_NAME [IS] (public | private)
- data division.
-  working storage section. equivalent to Cobol 85 program
-  local-storage section. equivalent to Cobol 85 program
-  linkage section with restricted data declaration
-    RestrictedDataDescriptionEntry
-procedure division input parameter1
-                         parameter2
-		   returning ReturnParameter
-end-declare
-```
 Where to put this declaration?
 It depends on the function visibility: *private* or *public*
 
@@ -128,34 +80,8 @@ END PROGRAM.
 ```
 
 
-### Common rules for all types of function declaration
-See [https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
-
 ## Code generation
 Function are translated into sub-programs.
 Each input parameters and the returning parameter will be standard pamareters.
 
 As the returning parameter is expected as a parameter by function, it must be passed as a parameter Inside the call.
-
-
-```Cobol
-declare function MyFunction private
- data division. 
-  linkage section.
-    01 param1 pic 9(04).
-    01 returnParam pic 9(04).
-procedure division input param1
-		   returning returnParam.
-```
-Translated into:
-```Cobol
-PROGRAM-ID. MyFunction .
-data division.
-  linkage section.
-    01 param1 pic 9(04).
-    01 returnParam pic 9(04).
-procedure division using param1
-		   returning returnParam.
-.
-```
-TODO finish this
