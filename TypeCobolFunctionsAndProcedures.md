@@ -147,8 +147,8 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « d
 
 <a name="examples"/>
 ## examples
-See complete functions examples here: [TypeCobolFunctionExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionExamples)
-See complete procedure examples here: [TypeCobolProcedureExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureExamples)
+**TODO make simple examples **
+See complete examples here: [TypeCobolProceduresAndFunctionsExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsExamples)
 
 <a name="codegen"/>
 ## Code generation
