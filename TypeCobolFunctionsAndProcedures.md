@@ -9,10 +9,8 @@
 
 <a name="introduction"/>
 ## Introduction and motivation
-
-TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.
-As Cobol 85 only have intrinsic functions you must rely on custom strategy to encapsulate portion of reusable code into yours programs.
-
+As Cobol 85 only have intrinsic functions you must rely on custom strategy to encapsulate portion of reusable code into yours programs.  
+TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.  
 
 
 <a name="terms"/>
@@ -37,12 +35,11 @@ The program containing a given **function/procedure** call.
 ### Callee 
 The program containing a given **function/procedure** definition.
 
-### Library
+### Library (*TODO: Need to specify what libraries are and how namespace works.*)
 The program containing a given **function/procedure** definition.
 #### Namespaces
 TypeCobol [[namespaces|TypeCobolNamespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
 They group **functions/procedures** around a particular functionality and avoid name collisions.
-*TODO: Need to specify what libraries are and how namespace works.*
 #### Standard library
 TypeCobol provides out-of-the box, ready for production functions and procedures via it standard library.
 These are called TypeCobol « Intrinsic » functions.
@@ -55,9 +52,9 @@ A **function/procedure** has exactly one of the two following access modifiers: 
 
 ### Parameters
 A **function** or **procedure** can have any number of data parameters.
-When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.
+When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. 
 Each parameter can be of any COBOL format or of any TypeCobol [[custom type|TypeCobolTypes]].
-Parameters can be passed **by reference** or **by content*.
+If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.  
 
 #### INPUT parameter
 An input parameter is read-only for the **callee**.
@@ -69,15 +66,17 @@ An inout parameter is defined as input *and* output.
 It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
 
 #### Return code
-A **function/procedure** call always returns from the **callee** to the **caller** at least one alphanumeric value of length 4.
-This value is called the return code.
-The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled.
+The return code is mandatory special output parameter used by **function/procedure** to specify if there've been an error during its treatment. (TODO: only for procedure?)
+To be clearly identified from output parameters, the return-code is specified with its own keyword.
+The return code is an alphanumeric parameter of length 4 (`pic X(04)`). 
+The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
+The meaning of each values depend on the interface contract of the **function/procedure**.
 
 #### Receiving mode
 Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
 Output parameters are always passed by reference from the **callee** to the **caller**.
 You can't use **by value** with functions or procedures.
-
+Receiving mode are transitive across the parameters like standard Cobol 85. It means, that if you specify "by content" for one parameter, it applies to all following parameters that don't specify a receiving mode.
 
 <a name="syntax"/>
 ## Syntax
