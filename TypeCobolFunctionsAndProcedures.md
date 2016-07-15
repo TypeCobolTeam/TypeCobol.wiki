@@ -10,8 +10,7 @@
 ## Introduction and motivation
 
 TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.
-
-__TODO__ _explain why it's neat (⌒▽⌒)☆_
+As Cobol 85 only have intrinsic functions you must rely on custom strategy to encapsulate portion of reusable code into yours programs.
 
 
 
@@ -24,7 +23,7 @@ A function is defined by:
 * a **library**
 * an **access modifier**
 * a list of **0..n** **input parameters**
-* **0..1** **output parameter**
+* 1 return parameter
 * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] a **return code**
 
 ### Procedure
@@ -34,7 +33,13 @@ A procedure is defined by:
 * an **access modifier**
 * a list of **0..n** **input parameters**
 * a list of **0..n** **output parameters**
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] a **return code**
+* a list of **0..n** **return code**
+
+### Caller
+The program containing a given **function/procedure** call.
+
+### Callee 
+The program containing a given **function/procedure** definition.
 
 ### Library
 The program containing a given **function/procedure** definition.
@@ -50,6 +55,7 @@ The TypeCobol standard libray namespace is [[http://www.teamtown.com/happinesslo
 A **function** or **procedure** can have any number of data parameters.
 When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.
 Each parameter can be of any COBOL format or of any TypeCobol [[custom type|TypeCobolTypes]].
+Parameters can be passed **by reference** or **by content*.
 
 #### INPUT parameter
 An input parameter is read-only for the **callee**.
@@ -61,18 +67,14 @@ An inout parameter is defined as input *and* output.
 It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
 
 #### Return code
-A **function/procedure** call always returns from the **callee** to the **caller** at least one alphanumeric value.
+A **function/procedure** call always returns from the **callee** to the **caller** at least one alphanumeric value of length 4.
 This value is called the return code.
-The return code should be equal to `ZERO` if all the mandatory terms of the interface contract are filled.
+The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled.
+
 #### Receiving mode
-Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by value.
+Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
 Output parameters are always passed by reference from the **callee** to the **caller**.
-
-### Caller
-The program containing a given **function/procedure** call.
-
-### Callee 
-The program containing a given **function/procedure** definition.
+You can't use **by value** with functions or procedures.
 
 ### Access modifier
 A **function/procedure** has exactly one of the two following access modifiers: *private* or *public*.
@@ -82,26 +84,22 @@ A **function/procedure** has exactly one of the two following access modifiers: 
 
 <a name="syntax"/>
 ## Syntax
-A procedure declaration section looks a bit like a nested program:
+A function or procedure declaration section looks a bit like a nested program:
 it must indicate the procedure input and output parameters,
 and it has all it needs to fill its interface contract.
 
 ### Grammar
 <a name="procfun-grammar"/>
 ```cobol
-DECLARE FUNCTION function-name PRIVATE|PUBLIC.
+DECLARE FUNCTION function-name PRIVATE|PUBLIC
+  input     **list of parameter-name**
+  returning **parameter-name**.
+
 DATA DIVISION.
-    WORKING-STORAGE SECTION.
-        data-item-description-entry*
-    LOCAL-STORAGE SECTION.
-        data-item-description-entry*
-    LINKAGE SECTION.
-        data-item-description-entry*
-PROCEDURE DIVISION
-    INPUT|USING parameter-name+
-    OUTPUT|RETURNING parameter-name+
-    .
-        sentence*
+    working-storage section.
+        your data.
+PROCEDURE DIVISION.
+        (type)cobol statements*
 END-DECLARE.
 ```
 
@@ -117,8 +115,7 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « d
 * **F05** There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
   * **F06** There is no `FILE SECTION`
-  * **F07** The `LINKAGE SECTION` can be omitted ; in this case, the function/procedure doesn't take any input or output parameter.
-  * Inside the `LINKAGE SECTION`:
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] :
     * **F08** `REDEFINES` are not allowed
     * **F09** `RENAMES` are not allowed
     * **F10** `FILLER` are not allowed
@@ -128,25 +125,17 @@ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « d
 * Inside the `PROCEDURE DIVISION`:
   * **F14** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F15** All input or output parameters must be fully qualified, either via the `IN|OF` phrases or via the `::` operator.
-  * **F16** The `INPUT` clause must declare at least one parameter.
+  * **F16** If declared, the `INPUT` clause must declare at least one parameter.
   * **F17** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
-  * **F18** Input parameters can be received `BY REFERENCE` or `BY VALUE`.
-  * **F19** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-The `USING` phrase is synonymous with `INPUT`.
-  * **F20** The `OUTPUT` clause must declare at least one parameter.
+  * **F18** Input parameters are always received `BY REFERENCE`.
+  * **F20** If declared, the `OUTPUT` clause must declare at least one parameter.
   * **F21** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
   * **F22** Output parameters are always received `BY REFERENCE`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F23** The `RETURNING` phrase is synonymous with `OUTPUT`.
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
- **F24** A function can have zero output parameter or at most one output parameter.
-  * **F25** A procedure can have zero or more output parameters.
-  * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] 
-what about the return parameter?
-* **F26** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-The `END-DECLARE.` phrase is mandatory.
+  * **F24** A function can't have output parameters.
+  * **F25** A procedure can have zero to N output parameters.
+  * **F26** A function can have 0 to 1 return parameter.
+  * **F27** A procedure can't have a return parameter.
+ * **F30** The `END-DECLARE.` phrase is mandatory.
 
 
 
@@ -161,16 +150,12 @@ The [above declaration](#procfun-grammar) translates as the following:
 PROGRAM-ID. function-name.
 DATA DIVISION.
     WORKING-STORAGE SECTION.
-        data-item-description-entry*
-    LOCAL-STORAGE SECTION.
-        data-item-description-entry*
-    LINKAGE SECTION.
-        data-item-description-entry*
+        your data.
 PROCEDURE DIVISION
-    USING parameter-name+
+    USING **list of parameter-name**
     RETURNING parameter-name
     .
-        sentence*
+         (type)cobol statements*
 END PROGRAM.
 ```
 ### Rules
