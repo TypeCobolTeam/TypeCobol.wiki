@@ -1,5 +1,8 @@
 **NOTE: this page is a work in progress. The content can still change entirely at any time **
 
+# Detailled rules of procedures and functions syntax 
+
+
 #### Table of Contents
 * [How to call a function or procedure](#call)
 * [How to declare a function or procedure](#declaration)
