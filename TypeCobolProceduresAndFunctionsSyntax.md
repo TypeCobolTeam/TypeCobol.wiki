@@ -58,6 +58,7 @@ Each function should have the return code as an output parameter. Note that Type
 ```cobol
 DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   input       **list of parameter description**
+  intout      **list of parameter description**
   output      **list of parameter description**
   return-code **list of return-code**.
 
@@ -91,8 +92,10 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
     * **TC_PF_R03** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
-### Parameters description (input, output and returning):
-A parameter description must contains the following:
+### Parameters description (input, inout, output and returning):
+**TC_PF_R05** Parameters are always declared in this order: input, inout, output, returning
+
+**TC_PF_R06** A parameter description must contains the following:
 * a parameter name (ex: `dateToConvert`)
 * a picture description (ex: `pic X`, `pic 9(05)`)
 * Restrictions:
@@ -100,23 +103,24 @@ A parameter description must contains the following:
     - No redefines
     - No renames
     - No filler or unnamed variables
-    - No global or external  
+    - No global or external 
+    - No `by reference` or `by value` clause
+       * `by reference` is implied for all parameters. (*Note that the caller can use `by content`*)
 
-* **TC_PF_Rxx** List of input parameters can be empty.
-* **TC_PF_Rxx** Input parameters can be received `by reference` or `by value`.
-* A function have exactly one *ReturnParameter*. The declaration of return parameter is mandatory, but it can be omitted.
-* A procedure can't have a return parameter.
-* A function can't have any output parameters.
-* A procedure can have a list of output parameters. This list can be empty
-* return parameter and output parameters are always received `by reference`.
+* **TC_PF_R07** List of input, inout and output parameters can contains 0 to N parameters.
+* **TC_PF_R08** A function can't have inout or output parameters.
+* **TC_PF_R09** A procedure can't have a returning parameter.
 
-Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
-*TODO: need to clarify. Technically we could allow one special output parameter for return code.
-This could be the only output parameter.*
+* **TC_PF_R10** List of input parameters can be empty. In this case the function/procedure takes no input parameters and the `input` keyword can be omitted.
+* **TC_PF_R11** List of inout parameters can be empty. In this case the procedure takes no inout parameters and `inout` keyword can be omitted.
+* **TC_PF_R12** List of output parameters can be empty. In this case the procedure takes no output parameters and `output` keyword can be omitted.
+
+* **TC_PF_R13** A function have exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
+
 
 
 #### Level 88 parameter description
-Level 88 parameters are declared like a standard Cobol 85 parameters:
+**TC_PF_R14** Level 88 parameters are declared like a standard Cobol 85 parameters:
 **TODO: see if we can provide enum grammar, instead of levels 88 **
 ```cobol
 DECLARE FUNCTION function-name PRIVATE
@@ -125,28 +129,31 @@ DECLARE FUNCTION function-name PRIVATE
               88 typeOfTransport-Bike value 'B'.
 ``` 
 
+###return code
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R20**  Return codes are treated as a special output parameter.
+* **TC_PF_R21**  return codes are always declared after input, inout, output and returning parameters.
+* **TC_PF_R22** This is mandatory for procedure.
+* **TC_PF_R23** A function can have return codes?
+
+*TODO: need to clarify of return codes works.*
+
 ### Other Rules:
-* **F04** There is no `IDENTIFICATION DIVISION`
-* **F05** There is no `ENVIRONMENT DIVISION`
+* **TC_PF_R30** There is no `IDENTIFICATION DIVISION`
+* **TC_PF_R31** There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
-  * **F06** There is no `FILE SECTION`
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] :
-    * **F08** `REDEFINES` are not allowed
-    * **F09** `RENAMES` are not allowed
-    * **F10** `FILLER` are not allowed
-    * **F11** Unnamed variables are not allowed
-    * **F12** `GLOBAL` are not allowed
-    * **F13** `EXTERNAL` are not allowed
- * Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
-   - No redefines
-    - No renames
-    - No filler or unnamed variables
-    - No global or external  
+  * **TC_PF_R32**  There is no `FILE SECTION`
+  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
+    * **TC_PF_R33**  `REDEFINES` are not allowed
+    * **TC_PF_R34**  `RENAMES` are not allowed
+    * **TC_PF_R35**  `FILLER` are not allowed
+    * **TC_PF_R36**  Unnamed variables are not allowed
+    * **TC_PF_R37**  `GLOBAL` are not allowed
+    * **TC_PF_R38**  `EXTERNAL` are not allowed 
 * `Procedure division` is equivalent to Cobol 85 program, except:
- * you can't use `using` phrase.
- * **F14** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+    * **TC_PF_R41**  you can't use `using` phrase.
+    * **TC_PF_R42**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
- * **F30** The `END-DECLARE.` phrase is mandatory.
+* **TC_PF_R45**  The `END-DECLARE.` phrase is mandatory.
 
 ####Data description inside procedures and functions
 Data description inside `working-storage`, `local-storage` and `linkage section` have the following grammar:
@@ -167,23 +174,6 @@ dataDescriptionEntry:
 	
 	)
 	| dataConditionEntry;
-
-
-
-
-
-
-* Inside the `PROCEDURE DIVISION`:
-  * **F16** If declared, the `INPUT` clause must declare at least one parameter.
-  * **F17** The `INPUT` clause can be omitted ; in this case, the function/procedure takes no input parameter.
-  * **F18** Input parameters are always received `BY REFERENCE`.
-  * **F20** If declared, the `OUTPUT` clause must declare at least one parameter.
-  * **F21** The `OUTPUT` clause can be omitted ; in this case, the function/procedure returns no parameter.
-  * **F22** Output parameters are always received `BY REFERENCE`.
-  * **F24** A function can't have output parameters.
-  * **F25** A procedure can have zero to N output parameters.
-  * **F26** A function can have 0 to 1 return parameter.
-  * **F27** A procedure can't have a return parameter.
 
 
 
