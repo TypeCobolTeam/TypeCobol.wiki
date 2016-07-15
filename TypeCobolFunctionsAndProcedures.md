@@ -7,8 +7,6 @@
 * [Examples](#examples)
 * [Code generation](#codegen)
 
-
-
 <a name="introduction"/>
 ## Introduction and motivation
 
@@ -20,23 +18,18 @@ As Cobol 85 only have intrinsic functions you must rely on custom strategy to en
 <a name="terms"/>
 ## Terms and definitions
 
-### Function
-A function is defined by:
-* a name
-* a **library**
-* an **access modifier**
-* a list of **0..n** **input parameters**
-* 1 return parameter
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] a **return code**
+Procedures and functions are defined by:
 
-### Procedure
-A procedure is defined by:
-* a name
-* a **library**
-* an **access modifier**
-* a list of **0..n** **input parameters**
-* a list of **0..n** **output parameters**
-* a list of **0..n** **return code**
+|Term   |Description| Function|Procedure|
+|---	|---	|---	|---	|
+|a name  |   	|   	|   	|
+|a library|   	|   	|   	|
+|an **access modifier**|`private` or `public`   	|   	|   	|
+|input parameters|   	|0 to n	|0 to n	|
+|output parameters|   	|0	|0 to n	|
+|return parameter|same behavior as returning in Cobol85   	|0 to 1	|0	|
+|return code parameter|Name of the parameter used to pass return code  |0 to 1	|0 to 1	|
+|expected return codes|list of return codes value that the caller should test after the procedure or function call  |0 to n|0 to n	|
 
 ### Caller
 The program containing a given **function/procedure** call.
