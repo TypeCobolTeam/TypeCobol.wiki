@@ -158,6 +158,7 @@ DECLARE FUNCTION function-name PRIVATE
     * **TC_PF_R36**  Unnamed variables are not allowed
     * **TC_PF_R37**  `GLOBAL` are not allowed
     * **TC_PF_R38**  `EXTERNAL` are not allowed 
+    * **TC_PF_R39**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
 * `Procedure division` is equivalent to Cobol 85 program, except:
     * **TC_PF_R41**  you can't use `using` phrase.
     * **TC_PF_R42**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
@@ -218,8 +219,9 @@ procedure division.
    ...
    .
 end-declare.
-declare function MyPublic Procedure public
- input param1 9(04).
+declare function MyPublic public
+ input     param1 9(04)
+ returning result type bool.
  procedure division.
    ...
    .
@@ -237,17 +239,43 @@ Each TypeCobol function or procedure translate in COBOL 85 into a program.
 This program is nested in the same `PROCEDURE DIVISION` as the original function or procedure.
 
 ### Example
-**TODO**
 ```cobol
+declare procedure MyProcedure private
+ input  param1    pic 9(04).
+ output outParam1 pic 9(04).
+procedure division.
+   ...
+   .
+end-declare.
+declare function MyPublic public
+ input param1 9(04)
+ returning result type bool.
+ procedure division.
+   ...
+   .
+end-declare.
+```
+is translated into this Cobol 85 code:
+```cobol
+PROGRAM-ID. MyProcedure.
+DATA DIVISION.
+  linkage section.
+    01 param1    pic 9(04).
+    01 outParam1 pic 9(04).
+PROCEDURE DIVISION using param1 outParam1.
+   ...
+END PROGRAM.
 PROGRAM-ID. function-name.
 DATA DIVISION.
-    WORKING-STORAGE SECTION.
-        your data.
+   linkage section.
+    01  param1 9(04).
+    01 result-value PIC X value low-value.
+       88 result          value 'T'.
+       88 result-false    value 'F'.
 PROCEDURE DIVISION
-    USING **list of parameter-name**
-    RETURNING parameter-name
-    .
-         (type)cobol statements*
+    USING param1
+    RETURNING result-value.
+    ...
 END PROGRAM.
 ```
 
