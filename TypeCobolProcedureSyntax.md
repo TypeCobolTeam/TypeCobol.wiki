@@ -1,11 +1,40 @@
-# Procedure
+#### Table of Contents
+* [How to call a function or procedure](#call)
+* [How to declare a function or procedure](#declaration)
+* [Code generation](#codegen)
 
-__Format : procedure__
+<a name="call"/>
+#How to call a function or procedure
+
+## Procedure
+[[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TODO need to decide between:**
 ```cobol
-CALL procedure-name(param1, param2, param3, xxx, paramN) output(outParam1, outParam2, outParam3, outXxx, outParamN)
+CALL procedure-name input (input-param1, input-param2, input-paramN)
+                    inout (inoutParam1, inoutParam2, inoutParamN)
+                    output(outParam1, outParam2, outParamN)
 ```
 
-##### Return code
+```cobol
+CALL procedure-name(input: input-param1, input-param2, input-paramN, inout: inoutParam1, inoutParam2, inoutParamN,
+                    output: outParam1, outParam2, outParamN)
+```
+
+```cobol
+CALL procedure-name(input-param1, input-param2, input-paramN, inout: inoutParam1, inout: inoutParam2, inout: inoutParamN,
+                    output: outParam1, output: outParam2, output: outParamN)
+```
+
+## Functions
+```cobol
+FUNCTION function-name (param1, param2, param3, xxx, paramN)
+```
+Note that `FUNCTION` if optional. **TODO: we first need to clarify how namespaces and imports works**
+This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts (in particular as part of any statement where an intrinsic function would be acceptable).
+**TODO: see if we can allow intrinsic functions in more contexts than Cobol 85.**
+
+
+##Common rules for functions and procedures calls
+### Return code
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 *TODO: see if we can enforce that.*
 
