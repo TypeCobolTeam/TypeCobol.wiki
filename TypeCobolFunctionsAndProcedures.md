@@ -125,7 +125,43 @@ See detailled syntax rules here: [TypeCobolProceduresAndFunctionsSyntax](https:/
 
 <a name="examples"/>
 ## examples
-**TODO make simple examples **
+###Function currentDate 
+```cobol
+declare function currentDate private
+returning result type Date.
+
+data division.
+procedure division.
+    accept result from DATE YYYYMMDD.
+end-declare.
+```
+You can then call this function like this:
+```cobol
+move function currentDate() to myDate
+```
+
+###Procedure readCustomer
+```cobol
+declare procedure readCustomer public
+input     customedId pic 9(04)
+output    customer   type Customer.
+
+data division.
+procedure division.
+    ...
+    move xxxx to customer::name
+    move xxxx to customer::surname
+    ...
+end-declare.
+```
+You can then call this procedure like this:
+```cobol
+call readCustomer input('0001')
+                  output(myCust)
+end-call
+```
+*TODO: check errors*
+
 See complete examples here: [TypeCobolProceduresAndFunctionsExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsExamples)
 
 <a name="codegen"/>
