@@ -15,7 +15,7 @@ These type definitions act like templates that can be used, using the `TYPE` cla
 ## Syntax
 __Format : `TYPEDEF` clause__
 ```cobol
-type-name (IS) TYPEDEF (STRONG)
+type-name TYPEDEF (STRONG)
 ```
 
 Use of the defined user types is done with TYPE clause.
@@ -23,7 +23,7 @@ This statement can be used at any level of data entries. If the TYPDEF is a grou
 
 __Format : `TYPE` clause__
 ```cobol
-TYPE (TO) type-name 
+TYPE type-name 
 ```
 
 Example of TYPEDEF and TYPE use :
