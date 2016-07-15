@@ -87,9 +87,11 @@ END-DECLARE.
 ## Common rules for procedure and function declaration
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following differences:
 
-* **TC_PF_R02** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
+*  [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R02** a `REPLACE OFF` is inserted before each function or procedure declaration.
+
+* **TC_PF_R03** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * **TC_PF_R03** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
+    * **TC_PF_R04** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 ### Parameters description (input, inout, output and returning):
@@ -117,10 +119,12 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 * **TC_PF_R13** A function have exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
 
+* **TC_PF_R14** COPY keyword is forbidden inside parameters declaration
+
 
 
 #### Level 88 parameter description
-**TC_PF_R14** Level 88 parameters are declared like a standard Cobol 85 parameters:
+**TC_PF_R15** Level 88 parameters are declared like a standard Cobol 85 parameters:
 **TODO: see if we can provide enum grammar, instead of levels 88 **
 ```cobol
 DECLARE FUNCTION function-name PRIVATE
