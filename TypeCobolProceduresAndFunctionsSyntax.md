@@ -139,10 +139,10 @@ DECLARE FUNCTION function-name PRIVATE
 ``` 
 
 ###return code
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R20**  Return codes are treated as a special output parameter.
-* **TC_PF_R25**  return codes are always declared after input, inout, output and returning parameters.
-* **TC_PF_R26** This is mandatory for procedure.
-* **TC_PF_R27** A function can have return codes?
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R25**  Return codes are treated as a special output parameter.
+* **TC_PF_R26**  return codes are always declared after input, inout, output and returning parameters.
+* **TC_PF_R27** This is mandatory for procedure.
+* **TC_PF_R28** A function can have return codes?
 
 *TODO: need to clarify of return codes works.*
 
