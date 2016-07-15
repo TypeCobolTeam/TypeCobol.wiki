@@ -48,7 +48,12 @@ TypeCobol provides out-of-the box, ready for production functions and procedures
 These are called TypeCobol « Intrinsic » functions.
 The TypeCobol standard libray namespace is [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] *TCSL* (TypeCobol Standard Library).
 
-### Parameter
+### Access modifier
+A **function/procedure** has exactly one of the two following access modifiers: *private* or *public*.
+* *public* makes the **function/procedure** visible to every program which has also access to its namespace.
+* *private* maks the **function/procedure** visible only inside in the enclosing program.
+
+### Parameters
 A **function** or **procedure** can have any number of data parameters.
 When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.
 Each parameter can be of any COBOL format or of any TypeCobol [[custom type|TypeCobolTypes]].
@@ -72,11 +77,6 @@ The return code should be equal to `"0000"` if all the mandatory terms of the in
 Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
 Output parameters are always passed by reference from the **callee** to the **caller**.
 You can't use **by value** with functions or procedures.
-
-### Access modifier
-A **function/procedure** has exactly one of the two following access modifiers: *private* or *public*.
-* *public* makes the **function/procedure** visible to every program which has also access to its namespace.
-* *private* maks the **function/procedure** visible inside its own library.
 
 
 <a name="syntax"/>
