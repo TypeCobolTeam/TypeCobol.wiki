@@ -41,25 +41,37 @@ Each function should have the return code as an output parameter. Note that Type
 *TODO: see if we can enforce that.*
 
 
-## Common rules for all types of function and procedure call
+##Parameters
+* You need to separate parameters with commas (`,`).
 * input parameters can passed `by reference`, or `by content`.
  * `By value` can't be used.
  * These *by phrases* are transitive across the parameters like standard Cobol 85.
 * output parameters can only be passed by reference. `By reference` can't be specified, it's implied.
 
 
- you need to separate parameters with commas (`,`).
 
-
-<a name="call"/>
+<a name="declaration"/>
 #How to declare a function or procedure
 
 ##Procedure declaration
+```cobol
+DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
+  input       **list of parameter description**
+  output      **list of parameter description**
+  return-code **list of return-code**.
+
+DATA DIVISION.
+    working-storage section.
+        your data.
+PROCEDURE DIVISION.
+        (type)cobol statements*
+END-DECLARE.
+```
 
 ##Function declaration
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
-  input     **list of parameter-name**
+  input     **list of parameter descriptione**
   returning **parameter-name**.
 
 DATA DIVISION.
@@ -70,21 +82,19 @@ PROCEDURE DIVISION.
 END-DECLARE.
 ```
 
-### Common rules for procedure and function declaration
-See detailled syntax rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
+## Common rules for procedure and function declaration
 
-
-## Common rules for all types of function and procedure declaration
-Rules:
-* No identification division
-* No environment division
-* Inside Data division:
- * No File section
- * Restricted linkage section:
-   - No redefines
+### Parameters description (input, output and returning):
+A parameter description must contains the following:
+* a parameter name (ex: `dateToConvert`)
+* a picture description (ex: `pic X`, `pic 9(05)`)
+* Restrictions:
+   - No level descriptor, except for level 88.
+    - No redefines
     - No renames
     - No filler or unnamed variables
     - No global or external  
+
 * List of input parameters can be empty.
 * Input parameters can be received `by reference` or `by value`.
 * A function have exactly one *ReturnParameter*. The declaration of return parameter is mandatory, but it can be omitted.
@@ -92,13 +102,36 @@ Rules:
 * A function can't have any output parameters.
 * A procedure can have a list of output parameters. This list can be empty
 * return parameter and output parameters are always received `by reference`.
-* Procedure division itself is equivalent to Cobol 85 program
 
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 *TODO: need to clarify. Technically we could allow one special output parameter for return code.
 This could be the only output parameter.*
 
-What dataDescriptionEntry may look like:
+
+#### Level 88 parameter description
+Level 88 parameters are declared like a standard Cobol 85 parameters:
+**TODO: see if we can provide enum grammar, instead of levels 88 **
+```cobol
+DECLARE FUNCTION function-name PRIVATE
+  input     typeOfTransportpic X.
+              88 typeOfTransport-Car  value 'C'.
+              88 typeOfTransport-Bike value 'B'.
+``` 
+
+### Other Rules:
+* No identification division
+* No environment division
+* Inside Data division:
+ * No File section
+ * Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
+   - No redefines
+    - No renames
+    - No filler or unnamed variables
+    - No global or external  
+* Procedure division itself is equivalent to Cobol 85 program, except you can't use `using` phrase.
+
+####Data description inside procedures and functions
+Data description inside `working-storage`, `local-storage` and `linkage section` have the following grammar:
 dataDescriptionEntry:
 	( { CurrentToken.Text != "66" && CurrentToken.Text != "88" }? 
 	
