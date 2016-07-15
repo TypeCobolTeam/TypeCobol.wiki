@@ -40,7 +40,11 @@ This syntax is the same as the syntax for COBOL intrinsic functions and can be u
 Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
 *TODO: see if we can enforce that.*
 
-
+## Common rules for all types of function and procedure call
+* input parameters can passed `by reference`, or `by content`.
+ * `By value` can't be used.
+ * These *by phrases* are transitive across the parameters like standard Cobol 85.
+* output parameters can only be passed by reference. `By reference` can't be specified, it's implied.
 
 
  you need to separate parameters with commas (`,`).
