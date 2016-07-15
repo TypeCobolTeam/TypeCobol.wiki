@@ -24,7 +24,7 @@ Procedures and functions are defined by:
 |a library|   	|   	|   	|
 |an **access modifier**|`private` or `public`   	|   	|   	|
 |input parameters|   	|0 to n	|0 to n	|
-|inout parameters|   	|0 to n	|0 to n	|
+|inout parameters|   	|0	|0 to n	|
 |output parameters|   	|0	|0 to n	|
 |returning parameter|same behavior as returning in Cobol85   	|0 to 1	|0	|
 |return-code parameter|Name of the parameter used to pass return code  |0 to 1	|0 to 1	|
