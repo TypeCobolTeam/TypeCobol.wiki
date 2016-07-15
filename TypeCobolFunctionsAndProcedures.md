@@ -107,6 +107,9 @@ END-DECLARE.
 ```
 
 ### Rules
+See detailled syntax rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
+
+
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following exceptions:
 * **F01** [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
@@ -162,6 +165,8 @@ PROCEDURE DIVISION
 END PROGRAM.
 ```
 ### Rules
+See detailled codegen rules here: [TypeCobolProcedureFunctionSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProcedureFunctionSyntax)
+
 * **F27** The procedure or function declaration header becomes a program identification header with neither `INITIAL`, `RECURSIVE` or `COMMON` phrase, nor authoring properties. The information regarding the procedure or function access modifier is not translatable and is therefore lost.
 * **F28** Each section of the `DATA DIVISION` will only be present in the generated code if it was present in the original code.
 * **F29** Each section of the `DATA DIVISION` is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF#codegen).
