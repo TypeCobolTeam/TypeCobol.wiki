@@ -144,7 +144,7 @@ DECLARE FUNCTION function-name PRIVATE
 * **TC_PF_R27** This is mandatory for procedure.
 * **TC_PF_R28** A function can have return codes?
 
-*TODO: need to clarify of return codes works.*
+*TODO: need to clarify how return codes works.*
 
 ### Other Rules:
 * **TC_PF_R30** There is no `IDENTIFICATION DIVISION`
