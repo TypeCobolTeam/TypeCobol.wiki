@@ -20,15 +20,15 @@ Procedures and functions are defined by:
 
 |Term   |Description| Function|Procedure|
 |---	|---	|---	|---	|
-|a name  |   	|   	|   	|
-|a library|   	|   	|   	|
-|an **access modifier**|`private` or `public`   	|   	|   	|
-|input parameters|   	|0 to n	|0 to n	|
-|inout parameters|   	|0	|0 to n	|
-|output parameters|   	|0	|0 to n	|
-|returning parameter|same behavior as returning in Cobol85   	|0 to 1	|0	|
-|return-code parameter|Name of the parameter used to pass return code  |1	|1	|
-|expected return codes|list of return codes value that the caller should test after the procedure or function call  |0 to n|0 to n	|
+|name  |A function must have a name to be callable. Two functions or procedures of the same namespace can have the same name, provided they have different input parameters (see [[disambiguation|TypeCobolFunctionsDisambiguation]]). Two functions or procedure can have the same name as long as the same input parameters only if they belong to different namespaces.|1|1|
+|library|The program defining a given function or procedure. A library can define any number of functions or procedures.|1|1|
+|access modifier|`PUBLIC` makes the function or procedure visible to every program which has also access to its namespace. `PRIVATE` makes the function or procedure visible only inside in the enclosing program.|1|1|
+|input parameters|An `INPUT` parameter is read-only for the callee. It must be set by the caller to a value expected by the calee prior to a given function or procedure call.|0..N|0..N|
+|inout parameters|An `INOUT` parameter is defined as both `INPUT` and `OUTPUT`. It is readable and writable by the calee.|0|0..N|
+|output parameters|An `OUTPUT` parameter should be written by the callee before the end of a given function or procedure call.|0|0..N|
+|returning parameter|Same behavior as the COBOL85 `RETURNING` phrase|0..1|0|
+|return-code parameter|Name of the parameter used to pass return code  |1|1|
+|expected return codes|list of return codes value that the caller should test after the procedure or function call  |0..N|0..N|
 
 ### Caller
 The program containing a given **function/procedure** call.
@@ -36,8 +36,6 @@ The program containing a given **function/procedure** call.
 ### Callee 
 The program containing a given **function/procedure** definition.
 
-### Library (*TODO: Need to specify what libraries are and how namespace works.*)
-The program containing a given **function/procedure** definition.
 #### Namespaces
 TypeCobol [[namespaces|TypeCobolNamespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
 They group **functions/procedures** around a particular functionality and avoid name collisions.
@@ -46,25 +44,13 @@ TypeCobol provides out-of-the box, ready for production functions and procedures
 These are called TypeCobol « Intrinsic » functions.
 The TypeCobol standard libray namespace is [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] *TCSL* (TypeCobol Standard Library).
 
-### Access modifier
-A **function/procedure** has exactly one of the two following access modifiers: *private* or *public*.
-* *public* makes the **function/procedure** visible to every program which has also access to its namespace.
-* *private* maks the **function/procedure** visible only inside in the enclosing program.
-
 ### Parameters
 A **function** or **procedure** can have any number of data parameters.
 When you call a **function/procedure**, you can pass any data to it, provided each data is of the type defined in the **function/procedure** interface contract. You can pass identifiers or directly literals with no particular concern. 
 Each parameter can be of any COBOL format or of any TypeCobol [[custom type|TypeCobolTypes]].
 If a **function/procedure** needs more than one parameter, you need to use the proper parameter separator.  
 
-#### INPUT parameter
-An input parameter is read-only for the **callee**.
-It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call.
-#### OUTPUT parameter
-An output parameter should be written by the **callee** before the end of the **function/procedure** call.
-#### INOUT parameter
-An inout parameter is defined as input *and* output.
-It must be set by the **caller** to a value expected by the **calee** prior to the **function/procedure** call, and should be written by the **callee** before the end of the **function/procedure** call.
+
 
 #### Return-code parameter (*TODO: Need to clarify this*)
 The return-code parameter is mandatory special output parameter used by **function/procedure** to specify if it has encountered an error during its treatment.
