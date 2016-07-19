@@ -12,7 +12,6 @@
 #How to call a function or procedure
 
 ## Procedure
-[[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TODO need to decide between:**
 ```cobol
 CALL procedure-name input   by reference input-param1, by content input-param2, input-param3, by reference input-paramN
                     inout   inoutParam1, inoutParam2, inoutParamN
@@ -90,6 +89,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 * **TC_PF_R06** A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **(TODO: need to check if we need `.` everywhere because of Cobol 85 grammar)**
 
+* **TC_PF_R07** A function or procedure can't call a paragraph or section of the enclosing program.
 
 ### Parameters description (input, inout, output and returning):
 **TC_PF_R10** Parameters are always declared in this order: input, inout, output, returning
