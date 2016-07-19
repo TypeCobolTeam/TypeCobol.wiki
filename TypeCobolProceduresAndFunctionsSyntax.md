@@ -14,19 +14,9 @@
 ## Procedure
 [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TODO need to decide between:**
 ```cobol
-CALL procedure-name input (input-param1, input-param2, input-paramN)
-                    inout (inoutParam1, inoutParam2, inoutParamN)
-                    output(outParam1, outParam2, outParamN)
-```
-
-```cobol
-CALL procedure-name(input: input-param1, input-param2, input-paramN, inout: inoutParam1, inoutParam2, inoutParamN,
-                    output: outParam1, outParam2, outParamN)
-```
-
-```cobol
-CALL procedure-name(input-param1, input-param2, input-paramN, inout: inoutParam1, inout: inoutParam2, inout: inoutParamN,
-                    output: outParam1, output: outParam2, output: outParamN)
+CALL procedure-name input   by reference input-param1, by content input-param2, input-param3, by reference input-paramN
+                    inout   inoutParam1, inoutParam2, inoutParamN
+                    output  outParam1, outParam2, outParamN
 ```
 
 ## Functions
