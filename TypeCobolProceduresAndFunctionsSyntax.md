@@ -96,7 +96,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 **TC_PF_R12** A parameter description must contains the following:
 * a parameter name (ex: `dateToConvert`)
-* a picture description (ex: `pic X`, `pic 9(05)`)
+* a PICTURE description (ex: `pic X`, `pic 9(05)`) or a TYPE
 * Restrictions:
    - No level descriptor, except for level 88.
     - No redefines
@@ -114,7 +114,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 * **TC_PF_R17** List of inout parameters can be empty. In this case the procedure takes no inout parameters and `inout` keyword can be omitted.
 * **TC_PF_R18** List of output parameters can be empty. In this case the procedure takes no output parameters and `output` keyword can be omitted.
 
-* **TC_PF_R19** A function have exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
+* **TC_PF_R19** A function has exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
 
 * **TC_PF_R20** COPY keyword is forbidden inside parameters declaration
 
