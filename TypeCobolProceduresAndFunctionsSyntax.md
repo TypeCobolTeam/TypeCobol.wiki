@@ -2,7 +2,6 @@
 
 # Detailled rules of procedures and functions syntax 
 
-
 #### Table of Contents
 * [How to call a function or procedure](#call)
 * [How to declare a function or procedure](#declaration)
@@ -144,10 +143,10 @@ DECLARE FUNCTION function-name PRIVATE
 * Inside the `DATA DIVISION`:
   * **TC_PF_R42**  There is no `FILE SECTION`
   * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
-    * **TC_PF_R43**  `REDEFINES` are not allowed
-    * **TC_PF_R44**  `RENAMES` are not allowed
-    * **TC_PF_R45**  `FILLER` are not allowed
-    * **TC_PF_R46**  Unnamed variables are not allowed
+    * ~~**TC_PF_R43**  `REDEFINES` are not allowed~~
+    * ~~**TC_PF_R44**  `RENAMES` are not allowed~~
+    * ~~**TC_PF_R45**  `FILLER` are not allowed~~
+    * ~~**TC_PF_R46**  Unnamed variables are not allowed~~
     * **TC_PF_R47**  `GLOBAL` are not allowed
     * **TC_PF_R48**  `EXTERNAL` are not allowed 
     * **TC_PF_R49**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
