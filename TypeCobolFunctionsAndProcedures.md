@@ -28,7 +28,7 @@ Procedures and functions are defined by:
 |output parameters|An `OUTPUT` parameter should be written by the callee before the end of a given function or procedure call.|0|0..N|
 |returning parameter|Same behavior as the COBOL85 `RETURNING` phrase|0..1|0|
 |return-code parameter|Name of the parameter used to pass return code  |1|1|
-|expected return codes|list of return codes value that the caller should test after the procedure or function call  |0..N|0..N|
+|expected return-code values|list of return-codes values that the caller should test after the procedure or function call  |0..N|0..N|
 
 ### Caller
 The program containing a given **function/procedure** call.
