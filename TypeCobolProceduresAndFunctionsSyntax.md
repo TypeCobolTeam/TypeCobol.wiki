@@ -141,7 +141,7 @@ DECLARE FUNCTION function-name PRIVATE
 * **TC_PF_R41** There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
   * **TC_PF_R42**  There is no `FILE SECTION`
-  * [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]] Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
+  * Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
     * ~~**TC_PF_R43**  `REDEFINES` are not allowed~~
     * ~~**TC_PF_R44**  `RENAMES` are not allowed~~
     * ~~**TC_PF_R45**  `FILLER` are not allowed~~
