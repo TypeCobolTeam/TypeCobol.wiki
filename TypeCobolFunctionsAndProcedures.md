@@ -53,15 +53,16 @@ If a **function/procedure** needs more than one parameter, you need to use the p
 
 
 #### Return-code parameter (*TODO: Need to clarify this*)
-The return-code parameter is mandatory special output parameter used by **function/procedure** to specify if it has encountered an error during its treatment.
+The return-code parameter is mandatory and used by **function/procedure** to specify if it has encountered an error during its treatment.
+The return-code act as an output parameter but need to be clearly separated.
 To be clearly identified from output parameters, the return-code is specified with its own keyword.
-The return code is an alphanumeric parameter of length 4 (`pic X(04)`).
-The return code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
+The return-code is an alphanumeric parameter of length 4 (`pic X(04)`).
+The return-code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
 The meaning of each values depend on the interface contract of the **function/procedure**.
-####Expected return codes (*TODO: Need to clarify this*)
-Expected return codes are values of *return-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
-Note that not all causes of errors need to specified as expected return codes, only the most commun.  
-A callee can ignore expected return codes, but must at least test the if the return-code parameter is OK (`value = "0000"`).
+####Expected return-code values (*TODO: Need to clarify this*)
+Expected return-code are values of *return-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
+Note that not all causes of errors need to specified as expected return-code values, only the most commun.  
+A callee can ignore expected return-code values, but must at least test the if the return-code parameter is OK (`value = "0000"`).
 
 #### Receiving mode
 Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
@@ -72,7 +73,7 @@ Receiving mode are transitive across the parameters like standard Cobol 85. It m
 <a name="syntax"/>
 ## Syntax
 A function or procedure declaration section looks a bit like a nested program:
-it must indicate input, inout, output, returning and return and return-codes parameters,
+it must indicate input, inout, output, returning and return and return-code parameters,
 and it has all it needs to fill its interface contract.
 
 ### Grammar
