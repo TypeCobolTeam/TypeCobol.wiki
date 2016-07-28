@@ -14,46 +14,48 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Implement 100% of Cobol _syntactic_ errors
 
 #### Do semantic analysis
-* [ ] Build an abstract syntax tree \[[?](https://en.wikipedia.org/wiki/Abstract_syntax_tree)\]
+* [x] Build an abstract syntax tree \[[?](https://en.wikipedia.org/wiki/Abstract_syntax_tree)\]
 * [x] Build a symbol table \[[?](https://en.wikipedia.org/wiki/Symbol_table)\] *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/a55e4acdabcc655add76d96ace452a86a35fad5d#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
 * [x] Be able to resolve naming errors *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/eceb424d80fb2f8cff349b487bb7cf482500414f#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
-* [ ] Build a representation for Cobol types
-* [ ] Be able to resolve type errors
+* [x] Build a representation for Cobol types
+* [x] Be able to resolve type errors
 * [ ] Implement COBOL _semantic_ errors for most common statements
 
 #### Propose a Console Interface
-* [ ] Parse a Cobol file to check for errors
+* [x] Parse a Cobol file to check for errors
+* [x] Convert a TypeCobol source file to a Cobol 85 file
 * [ ] Convert a TypeCobol source file to a Cobol 2002 or Cobol 85 file
 
 ## Cobol 85
 * [ ] Full Cobol 85 support (full grammar is written, but we still need to implement semantic checks)
 
 ## Cobol 2002
-* [ ] Type (weaked and strong)
+* [x] Type (weaked and strong)
 
 ## TypeCobol language
-* [ ] Intrinsic type based on Cobol 2002 type:
+* [x] Intrinsic type based on Cobol 2002 type:
     * Types Date, bool, amount
 * [ ] "::" operator which is used as the dot operator in modern language
+* [ ] Functions and Procedures
 
 
 ## Multiple layer of (Type)Cobol language
 #### Integration to the incremental parser
 * [x] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
-* [ ] Extend the Cobol 85 AST with Cobol 2002 and TypeCobol CodeElements
+* [x] Extend the Cobol 85 AST with Cobol 2002 and TypeCobol CodeElements
 
 #### Code generation
-* [ ] Generate Cobol 85 code from a Cobol 2002 AST
+* [x] Generate Cobol 85 code from a Cobol 2002 AST
 * [ ] Generate Cobol 2002 code from a TypeCobol AST
 * [ ] Make the generated code [[RCS|https://en.wikipedia.org/wiki/Revision_Control_System]] friendly
 * [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
+* [x] Preprocessor integration for RDz
 * [ ] vscode implementation
-* [ ] Preprocessor integration for RDZ
 
 
-# Milestone 2 (planned for end of 2016) - TypeCobolEditor for Eclipse
+# Milestone 2 (planned for ..when it's done) - TypeCobolEditor for Eclipse
 
 ## Incremental parsing
 #### Do semantic analysis
