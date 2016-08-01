@@ -22,9 +22,9 @@ CALL procedure-name INPUT   BY REFERENCE input-param1, BY CONTENT input-param2, 
 FUNCTION function-name (param1, param2, param3, ... paramN)
 ```
 This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts. In particular:
-  * a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. *TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
+  * a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. **TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
   * the `FUNCTION` keyword is optional
-However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [Namespaces and imports](TypeCobolNamespaces).
+However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
 
 
 ##Common rules for functions and procedures calls
