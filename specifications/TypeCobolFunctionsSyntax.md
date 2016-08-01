@@ -45,8 +45,6 @@ Each function should have the return code as an output parameter. Note that Type
 
 <a name="declaration"/>
 #How to declare a function or procedure
-<a name="TCRFUN_DECLARATION_AS_NESTED_PROGRAM"/>
-__TCRFUN_DECLARATION_AS_NESTED_PROGRAM__ A procedure or a function is declared like a nested program. The declaration is inside the procedure division and outside of any section or paragraph.
 
 ##Procedure declaration
 ```cobol
@@ -85,7 +83,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 * __TCRFUN_NO_DEFAULT_ACCESS_MODIFIER__ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * __TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY__** If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why**
+    * __TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY__ If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why**
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 * __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **TODO: need to check if we need `.` everywhere because of COBOL 85 grammar**
@@ -129,32 +127,35 @@ DECLARE FUNCTION function-name PRIVATE
               88 typeOfTransport-Bike value 'B'.
 ``` 
 
-###return code
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] **TC_PF_R30**  Return codes are treated as a special output parameter.
-* **TC_PF_R31**  return codes are always declared after input, inout, output and returning parameters.
-* **TC_PF_R32** This is mandatory for procedure.
-* **TC_PF_R33** A function can have return codes?
+### Expected return values
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_DECLARATION_ORDER__ return codes are always declared after input, inout, output and returning parameters.
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_MANDATORY_FOR_PROCEDURES__ These are mandatory for procedure.
+* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_OPTIONAL_FOR_FUNCTIONS__ A function can have expected return codes.
 
-*TODO: need to clarify how return codes works.*
+**TODO: clarify how return codes works.**
 
 ### Other Rules:
-* **TC_PF_R40** There is no `IDENTIFICATION DIVISION`
-* **TC_PF_R41** There is no `ENVIRONMENT DIVISION`
+<a name="TCRFUN_DECLARATION_AS_NESTED_PROGRAM"/>
+__TCRFUN_DECLARATION_AS_NESTED_PROGRAM__ A procedure or a function is declared like a nested program. The declaration is inside the procedure division and outside of any section or paragraph.
+
+Compared to a nested program declaration, a procedure or function declaration has the following exceptions:
+* __TCRFUN_DECLARATION_NO_IDENTIFICATION_DIVISION__ There is no `IDENTIFICATION DIVISION`
+* __TCRFUN_DECLARATION_NO_ENVIRONMENT_DIVISION__ There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
-  * **TC_PF_R42**  There is no `FILE SECTION`
-  * Restricted data declaration inside `working-storage`, `local-storage` and `linkage section`:
-    * ~~**TC_PF_R43**  `REDEFINES` are not allowed~~
-    * ~~**TC_PF_R44**  `RENAMES` are not allowed~~
-    * ~~**TC_PF_R45**  `FILLER` are not allowed~~
-    * ~~**TC_PF_R46**  Unnamed variables are not allowed~~
-    * **TC_PF_R47**  `GLOBAL` are not allowed
-    * **TC_PF_R48**  `EXTERNAL` are not allowed 
-    * **TC_PF_R49**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
-* `Procedure division` is equivalent to COBOL 85 program, except:
-    * **TC_PF_R60**  you can't use `using` phrase.
-    * **TC_PF_R61**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
+  * __TCRFUN_DECLARATION_NO_FILE_SECTION__  There is no `FILE SECTION`
+  * Restricted data declaration inside `WORKING-STORAGE`, `LOCAL-STORAGE` and `LINKAGE` sections:
+    * ~~__TCRFUN_DECLARATION_NO_REDEFINES__  `REDEFINES` are not allowed~~
+    * ~~__TCRFUN_DECLARATION_NO_RENAMES__ `RENAMES` are not allowed~~
+    * ~~__TCRFUN_DECLARATION_NO_FILLER__ `FILLER` are not allowed~~
+    * ~~__TCRFUN_DECLARATION_NO_ANONYMOUS_VARIABLES__ Unnamed variables are not allowed~~
+    * __TCRFUN_DECLARATION_NO_GLOBAL__ `GLOBAL` are not allowed
+    * __TCRFUN_DECLARATION_NO_EXTERNAL__ `EXTERNAL` are not allowed 
+    * __TCRFUN_DECLARATION_LEVEL_01__ Level 01 data inside linkage section cannot have the same name as a parameter declared as `INPUT`, `OUTPUT`, `INOUT` or `RETURNING`.
+* `PROCEDURE DIVISION` is equivalent to COBOL 85 program, with the following exceptions:
+    * __TCRFUN_DECLARATION_NO_USING__ The `USING` phrase is not allowed.
+    * __TCRFUN_DECLARATION_NO_DECLARATIVES_ [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
-* **TC_PF_R62**  The `END-DECLARE.` phrase is mandatory.
+* __TCRFUN_MANDATORY_END_DECLARE__ The `END-DECLARE.` phrase is mandatory.
 
 
 ##Where to put this declaration?
