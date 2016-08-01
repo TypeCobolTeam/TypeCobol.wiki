@@ -12,89 +12,92 @@
 
 ## Procedure
 ```cobol
-CALL procedure-name input   by reference input-param1, by content input-param2, input-param3, by reference input-paramN
-                    inout   inoutParam1, inoutParam2, inoutParamN
-                    output  outParam1, outParam2, outParamN
+CALL procedure-name INPUT   BY REFERENCE input-param1, BY CONTENT input-param2, ... input-paramN
+                    INOUT   inoutParam1, ... inoutParamN
+                    OUTPUT  outParam1, ... outParamN
 ```
 
 ## Functions
 ```cobol
-FUNCTION function-name (param1, param2, param3, xxx, paramN)
+FUNCTION function-name (param1, param2, param3, ... paramN)
 ```
-Note that `FUNCTION` if optional. **TODO: we first need to clarify how namespaces and imports works**
-This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts (in particular as part of any statement where an intrinsic function would be acceptable).
-**TODO: see if we can allow intrinsic functions in more contexts than Cobol 85.**
+This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts. In particular:
+  * a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. *TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
+  * the `FUNCTION` keyword is optional
+However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [Namespaces and imports](TypeCobolNamespaces).
 
 
 ##Common rules for functions and procedures calls
 ### Return code
-Each function should have the return code as an output parameter. Note that TypeCobol doesn't enforce that.
-*TODO: see if we can enforce that.*
+Each function should have the return code as an output parameter. Note that TypeCobol does not enforce that.
+**TODO: see if we can enforce that.**
 
 
 ##Parameters
 * You need to separate parameters with commas (`,`).
-* input parameters can passed `by reference`, or `by content`.
- * `By value` can't be used.
- * These *by phrases* are transitive across the parameters like standard Cobol 85.
-* output parameters can only be passed by reference. `By reference` can't be specified, it's implied.
+* input parameters can passed `BY REFERENCE`, or `BY CONTENT`.
+ * `BY VALUE` cannot be used.
+ * These `BY` phrases are transitive across the parameters like in standard COBOL 85.
+* output parameters can only be passed by reference. `BY REFERENCE` cannot be specified, it is implied.
+* inout parameters can only be passed by reference. `BY REFERENCE` cannot be specified, it is implied.
 
 
 
 <a name="declaration"/>
 #How to declare a function or procedure
-**TC_PF_R01** A procedure or a function is declared like a nested program. The declaration is inside the `procedure division` and outside of any `section`or `paragraph`
+<a name="TCRFUN_DECLARATION_AS_NESTED_PROGRAM"/>
+__TCRFUN_DECLARATION_AS_NESTED_PROGRAM__ A procedure or a function is declared like a nested program. The declaration is inside the procedure division and outside of any section or paragraph.
 
 ##Procedure declaration
 ```cobol
 DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
-  input       **list of parameter description**
-  intout      **list of parameter description**
-  output      **list of parameter description**
-  return-code **list of return-code**.
+  INPUT       <parameter descriptions>
+  INOUT       <parameter descriptions>
+  OUTPUT      <parameter descriptions>
+  RETURN-CODE <return-codes>.
 
 DATA DIVISION.
-    working-storage section.
-        your data.
+    WORKING-STORAGE SECTION.
+        <data declaration(s)>
 PROCEDURE DIVISION.
-        (type)cobol statements*
+        <COBOL and/or TypeCobol statement(s)>
 END-DECLARE.
 ```
 
 ##Function declaration
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
-  input     **list of parameter descriptione**
-  returning **parameter-name**.
+  INPUT       <parameter descriptions>
+  RETURNING   parameter-name.
 
 DATA DIVISION.
-    working-storage section.
-        your data.
+    WORKING-STORAGE SECTION.
+        <data declaration(s)>
 PROCEDURE DIVISION.
-        (type)cobol statements*
+        <COBOL and/or TypeCobol statement(s)>
 END-DECLARE.
 ```
 
 ## Common rules for procedure and function declaration
-The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in Cobol 85, with the following differences:
+The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in COBOL 85, with the following differences:
 
-* **TC_PF_R02** In fixed column format, all keywords related to function or procedure, can start at any column.
+* __TCRFUN_FIXED_FORMAT__ In fixed column format, all keywords related to function or procedure, can start at any column between columns 8 and 72 included.
 
-* **TC_PF_R04** There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
+* __TCRFUN_NO_DEFAULT_ACCESS_MODIFIER__ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * **TC_PF_R05** If you declare a `PUBLIC` procedure or function, then you can't write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why** 
+    * __TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY__** If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why**
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
-* **TC_PF_R06** A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **(TODO: need to check if we need `.` everywhere because of Cobol 85 grammar)**
+* __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **TODO: need to check if we need `.` everywhere because of COBOL 85 grammar**
 
-* **TC_PF_R07** A function or procedure can't call a paragraph or section of the enclosing program.
+* __TCRFUN_NO_CALL_TO_ENCLOSING_PROGRAM__ A function or procedure cannot call a paragraph or section of the enclosing program.
 
 ### Parameters description (input, inout, output and returning):
-**TC_PF_R10** Parameters are always declared in this order: input, inout, output, returning
+__TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, inout, output, returning.
 
-**TC_PF_R12** A parameter description must contains the following:
+__TCRFUN_PARAMETER_DESCRIPTION__ A parameter description must contains the following:
 * a parameter name (ex: `dateToConvert`)
-* a PICTURE description (ex: `pic X`, `pic 9(05)`) or a TYPE
+* either one `PICTURE` clause or one `TYPE` clause
 * Restrictions:
    - No level descriptor, except for level 88.
     - No redefines
@@ -104,22 +107,20 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
     - No `by reference` or `by value` clause
        * `by reference` is implied for all parameters. (*Note that the caller can use `by content`*)
 
-* **TC_PF_R13** List of input, inout and output parameters can contains 0 to N parameters.
-* **TC_PF_R14** A function can't have inout or output parameters.
-* **TC_PF_R15** A procedure can't have a returning parameter.
+* __TCRFUN_0_TO_N_PARAMETERS__ Lists of `INPUT`, `INOUT` and `OUTPUT` parameters can contains 0 to N parameters.
+  * The list of input parameters can be empty. In this case, the function/procedure takes no input parameters and the `INPUT` keyword can be omitted.
+  * The list of inout parameters can be empty. In this case, the procedure takes no inout parameters and `INOUT` keyword can be omitted.
+  * The list of output parameters can be empty. In this case, the procedure takes no output parameters and `OUTPUT` keyword can be omitted.
+* __TCRFUN_NO_INOUT_OR_INPUT_FOR_FUNCTIONS__ A function cannot have inout or output parameters.
+* __TCRFUN_NO_RETURNING_FOR_PROCEDURES__ A procedure cannot have a returning parameter.
+* __TCRFUN_0_TO_1_RETURNING_PARAMETER__ A function has exactly one returning parameter. The declaration of returning parameter is mandatory, but it can be omitted (`RETURNING OMITTED`).
 
-* **TC_PF_R16** List of input parameters can be empty. In this case the function/procedure takes no input parameters and the `input` keyword can be omitted.
-* **TC_PF_R17** List of inout parameters can be empty. In this case the procedure takes no inout parameters and `inout` keyword can be omitted.
-* **TC_PF_R18** List of output parameters can be empty. In this case the procedure takes no output parameters and `output` keyword can be omitted.
-
-* **TC_PF_R19** A function has exactly one *returning parameter*. The declaration of returning parameter is mandatory, but it can be omitted (`returning omitted`)
-
-* **TC_PF_R20** COPY keyword is forbidden inside parameters declaration
+* __TCRFUN_NO_COPY_IN_PARAMETERS__ The `COPY` keyword is forbidden inside parameters declaration.
 
 
 
 #### Level 88 parameter description
-**TC_PF_R25** Level 88 parameters are declared like a standard Cobol 85 parameters:
+__TCRFUN_LEVEL_88_PARAMETERS__ Level 88 parameters are declared like a standard COBOL 85 parameters:
 **TODO: see if we can provide enum grammar, instead of levels 88 **
 ```cobol
 DECLARE FUNCTION function-name PRIVATE
@@ -149,7 +150,7 @@ DECLARE FUNCTION function-name PRIVATE
     * **TC_PF_R47**  `GLOBAL` are not allowed
     * **TC_PF_R48**  `EXTERNAL` are not allowed 
     * **TC_PF_R49**  level 01 data inside linkage section can't have the same name of a parameters declared as input, inout, output or returning.
-* `Procedure division` is equivalent to Cobol 85 program, except:
+* `Procedure division` is equivalent to COBOL 85 program, except:
     * **TC_PF_R60**  you can't use `using` phrase.
     * **TC_PF_R61**  [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
 `DECLARATIVES` are not allowed.
@@ -245,7 +246,7 @@ declare function MyPublic public
    .
 end-declare.
 ```
-is translated into this Cobol 85 code:
+is translated into this COBOL 85 code:
 ```cobol
 PROGRAM-ID. MyProcedure.
 DATA DIVISION.
