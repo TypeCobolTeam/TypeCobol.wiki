@@ -107,7 +107,7 @@ END-DECLARE.
 ```
 
 ### Rules
-See detailled syntax rules here: [TypeCobolProceduresAndFunctionsSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsSyntax)
+See detailled syntax rules here: [TypeCobolFunctionsSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsSyntax)
 
 
 <a name="examples"/>
@@ -149,7 +149,7 @@ end-call
 ```
 *TODO: check errors*
 
-See complete examples here: [TypeCobolProceduresAndFunctionsExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsExamples)
+See complete examples here: [TypeCobolFunctionsExamples](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsExamples)
 
 <a name="codegen"/>
 ## Code generation
@@ -171,4 +171,4 @@ PROCEDURE DIVISION
 END PROGRAM.
 ```
 ### Rules
-See detailled codegen rules here: [TypeCobolProceduresAndFunctionsSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolProceduresAndFunctionsSyntax#codegen)
+See detailled codegen rules here: [TypeCobolFunctionsSyntax](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsSyntax#codegen)
