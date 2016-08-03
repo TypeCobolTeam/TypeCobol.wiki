@@ -19,7 +19,7 @@
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
     * [[UNSAFE clause|TypeCobolUnsafe]]
     * [[:: operator|TypeCobolNameQualification]]
-    * [[Procedures & Functions syntax reference|TypeCobolFunctionsSyntax]]
+    * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
     * [[Interface|TypeCobolInterfaceSyntax]] 
 
 * [[Cobol concepts|CobolConcepts]]
