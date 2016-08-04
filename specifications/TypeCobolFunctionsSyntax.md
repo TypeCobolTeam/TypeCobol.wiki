@@ -12,9 +12,9 @@
 
 ## Procedure
 ```cobol
-CALL procedure-name INPUT   BY REFERENCE input-param1, BY CONTENT input-param2, ... input-paramN
+CALL procedure-name INPUT   inputParam1, ... inputParamN
                     INOUT   inoutParam1, ... inoutParamN
-                    OUTPUT  outParam1, ... outParamN
+                    OUTPUT  outParam1,   ... outParamN
 ```
 
 ## Functions
@@ -35,11 +35,8 @@ Each function should have the return code as an output parameter. Note that Type
 
 ##Parameters
 * You need to separate parameters with commas (`,`).
-* input parameters can passed `BY REFERENCE`, or `BY CONTENT`.
- * `BY VALUE` cannot be used.
- * These `BY` phrases are transitive across the parameters like in standard COBOL 85.
-* output parameters can only be passed by reference. `BY REFERENCE` cannot be specified, it is implied.
-* inout parameters can only be passed by reference. `BY REFERENCE` cannot be specified, it is implied.
+* input, output and inout parameters can only be passed by reference.
+ * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
 
 
@@ -97,13 +94,12 @@ __TCRFUN_PARAMETER_DESCRIPTION__ A parameter description must contains the follo
 * a parameter name (ex: `dateToConvert`)
 * either one `PICTURE` clause or one `TYPE` clause
 * Restrictions:
-   - No level descriptor, except for level 88.
-    - No redefines
-    - No renames
-    - No filler or unnamed variables
-    - No global or external 
-    - No `by reference` or `by value` clause
-       * `by reference` is implied for all parameters. (*Note that the caller can use `by content`*)
+  - No level descriptor, except for level `88`. Level `01` is implied in all cases when `88` is not present.
+  - No `REDEFINES`
+  - No `RENAMES`
+  - Neither `FILLER` nor unnamed variables
+  - Neither `GLOBAL` nor `EXTERNAL`
+  - Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
 * __TCRFUN_0_TO_N_PARAMETERS__ Lists of `INPUT`, `INOUT` and `OUTPUT` parameters can contains 0 to N parameters.
   * The list of input parameters can be empty. In this case, the function/procedure takes no input parameters and the `INPUT` keyword can be omitted.
