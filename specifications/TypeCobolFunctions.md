@@ -144,8 +144,8 @@ end-declare.
 ```
 You can then call this procedure like this:
 ```cobol
-call readCustomer input('0001')
-                  output(myCust)
+call readCustomer input  by content '0001'
+                  output myCust
 end-call
 ```
 *TODO: check errors*
