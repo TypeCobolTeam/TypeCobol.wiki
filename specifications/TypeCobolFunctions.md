@@ -96,7 +96,8 @@ DECLARE FUNCTION procedure-name PRIVATE|PUBLIC
   input       **list of parameter-name**
   inout       **list of parameter-name**
   output      **list of parameter-name**
-  return-code     
+  return-code **Name of return-code parameter** 
+       [with] expected [values]  **values of the return-code that the caller should test after the call**
 
 DATA DIVISION.
     working-storage section.
