@@ -15,6 +15,8 @@
 CALL procedure-name INPUT   inputParam1, ... inputParamN
                     INOUT   inoutParam1, ... inoutParamN
                     OUTPUT  outParam1,   ... outParamN
+                    return-code ReturnCodeParameter
+end-call
 ```
 
 ## Functions
@@ -49,7 +51,7 @@ DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
   INOUT       <parameter descriptions>
   OUTPUT      <parameter descriptions>
-  RETURN-CODE <return-codes>.
+  RETURN-CODE <return-code> WITH EXPECTED VALUES <value description>.
 
 DATA DIVISION.
     WORKING-STORAGE SECTION.
