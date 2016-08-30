@@ -81,7 +81,8 @@ and it has all it needs to fill its interface contract.
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
   input     **list of parameter-name**
-  returning **parameter-name**.
+  returning **parameter-name**
+  error-code **values of the error-code that the caller should test after the call**.
 
 DATA DIVISION.
     working-storage section.
@@ -92,12 +93,11 @@ END-DECLARE.
 ```
 
 ```cobol
-DECLARE FUNCTION procedure-name PRIVATE|PUBLIC
+DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   input       **list of parameter-name**
   inout       **list of parameter-name**
   output      **list of parameter-name**
-  return-code **Name of return-code parameter** 
-       [with] expected [values]  **values of the return-code that the caller should test after the call**
+  error-code  **values of the error-code that the caller should test after the call**
 
 DATA DIVISION.
     working-storage section.
