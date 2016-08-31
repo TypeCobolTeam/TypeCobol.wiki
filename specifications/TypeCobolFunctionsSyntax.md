@@ -29,7 +29,7 @@ This syntax is the same as the syntax for COBOL intrinsic functions and can be u
   * the `FUNCTION` keyword is optional
 However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
 
-
+### Alternate call for function
 Functions can also be called like a procedure. In this case, you can use the error-code to check for errors during its treament.
 ```cobol
 CALL function-name INPUT      inputParam1, ... inputParamN
