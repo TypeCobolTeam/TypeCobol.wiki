@@ -12,10 +12,10 @@
 
 ## Procedure
 ```cobol
-CALL procedure-name INPUT   inputParam1, ... inputParamN
-                    INOUT   inoutParam1, ... inoutParamN
-                    OUTPUT  outParam1,   ... outParamN
-                    return-code ReturnCodeParameter
+CALL procedure-name INPUT      inputParam1, ... inputParamN
+                    INOUT      inoutParam1, ... inoutParamN
+                    OUTPUT     outParam1,   ... outParamN
+                    ERROR-CODE ReturnCodeParameter
 end-call
 ```
 
@@ -23,21 +23,26 @@ end-call
 ```cobol
 FUNCTION function-name (param1, param2, param3, ... paramN)
 ```
+
 This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts. In particular:
   * a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. **TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
   * the `FUNCTION` keyword is optional
 However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
 
 
+Functions can also be called like a procedure. In this case, you can use the error-code to check for errors during its treament.
+```cobol
+CALL function-name INPUT      inputParam1, ... inputParamN
+                   RETURNING  returningParameter 
+                   ERROR-CODE ReturnCodeParameter
+end-call
+```
+
 ##Common rules for functions and procedures calls
-### Return code
-Each function should have the return code as an output parameter. Note that TypeCobol does not enforce that.
-**TODO: see if we can enforce that.**
-
-
 ##Parameters
-* You need to separate parameters with commas (`,`).
-* input, output and inout parameters can only be passed by reference.
+* You need to separate parameters with a comma (`,`).
+* input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
+* inout and output parameters can only be passed by reference.
  * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
 
@@ -51,7 +56,7 @@ DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
   INOUT       <parameter descriptions>
   OUTPUT      <parameter descriptions>
-  RETURN-CODE <return-code> WITH EXPECTED VALUES <value description>.
+  ERROR-CODE  <error-code values description>.
 
 DATA DIVISION.
     WORKING-STORAGE SECTION.
@@ -65,7 +70,8 @@ END-DECLARE.
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
-  RETURNING   parameter-name.
+  RETURNING   parameter-name
+  ERROR-CODE  <error-code values description>.
 
 DATA DIVISION.
     WORKING-STORAGE SECTION.
@@ -125,9 +131,9 @@ DECLARE FUNCTION function-name PRIVATE
               88 typeOfTransport-Bike value 'B'.
 ``` 
 
-### Expected return values
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_DECLARATION_ORDER__ return codes are always declared after input, inout, output and returning parameters.
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_MANDATORY_FOR_PROCEDURES__ These are mandatory for procedure.
+### Error-code values
+* __TCRFUN_EXPECTED_RETURNS_DECLARATION_ORDER__ error-code values are always declared after input, inout, output and returning parameters.
+* __TCRFUN_EXPECTED_RETURNS_MANDATORY_FOR_PROCEDURES__ Error-code declaration is optional for procedure and function.
 * [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_OPTIONAL_FOR_FUNCTIONS__ A function can have expected return codes.
 
 **TODO: clarify how return codes works.**
