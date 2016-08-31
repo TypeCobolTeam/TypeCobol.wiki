@@ -27,8 +27,8 @@ Procedures and functions are defined by:
 |inout parameters|An `INOUT` parameter is defined as both `INPUT` and `OUTPUT`. It is readable and writable by the calee.|0|0..N|
 |output parameters|An `OUTPUT` parameter should be written by the callee before the end of a given function or procedure call.|0|0..N|
 |returning parameter|Same behavior as the COBOL85 `RETURNING` phrase|0..1|0|
-|return-code parameter|Name of the parameter used to pass return code  |1|1|
-|expected return-code values|list of return-codes values that the caller should test after the procedure or function call  |0..N|0..N|
+|error-code parameter|An implicite error code parameter is always passed as an output parameter |1|1|
+|expected error-code values|list of error-codes values that the caller should test after the procedure or function call  |0..N|0..N|
 
 ### Caller
 The program containing a given **function/procedure** call.
@@ -52,17 +52,18 @@ If a **function/procedure** needs more than one parameter, you need to use the p
 
 
 
-#### Return-code parameter (*TODO: Need to clarify this*)
-The return-code parameter is mandatory and used by **function/procedure** to specify if it has encountered an error during its treatment.
-The return-code act as an output parameter but need to be clearly separated.
-To be clearly identified from output parameters, the return-code is specified with its own keyword.
-The return-code is an alphanumeric parameter of length 4 (`pic X(04)`).
-The return-code should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as error.
+#### Error-code parameter
+The error-code parameter is used by **function/procedure** to specify if it has encountered an error during its treatment.
+The error-code act as an output parameter and has a fixed name.
+
+The error-code is an alphanumeric parameter of length 4 (`pic X(04)`).
+It should be equal to `"0000"` if all the mandatory terms of the interface contract are filled. All others values should be treated as an error.
 The meaning of each values depend on the interface contract of the **function/procedure**.
-####Expected return-code values (*TODO: Need to clarify this*)
-Expected return-code are values of *return-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
+
+####Expected error-code values (*TODO: Need to clarify this*)
+Expected error-code are values of *error-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
 Note that not all causes of errors need to specified as expected return-code values, only the most commun.  
-A callee can ignore expected return-code values, but must at least test the if the return-code parameter is OK (`value = "0000"`).
+A callee can ignore expected error-code values, but must at least test the if the error-code parameter is OK (`value = "0000"`).
 
 #### Receiving mode
 Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
