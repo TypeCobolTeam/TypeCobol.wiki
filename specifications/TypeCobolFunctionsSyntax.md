@@ -132,9 +132,8 @@ DECLARE FUNCTION function-name PRIVATE
 ``` 
 
 ### Error-code values
-* __TCRFUN_EXPECTED_RETURNS_DECLARATION_ORDER__ error-code values are always declared after input, inout, output and returning parameters.
-* __TCRFUN_EXPECTED_RETURNS_MANDATORY_FOR_PROCEDURES__ Error-code declaration is optional for procedure and function.
-* [[http://pokemon-revolution-online.net/Forum/ext/rmcgirr83/genders/images/icon_gender_x.png]] __TCRFUN_EXPECTED_RETURNS_OPTIONAL_FOR_FUNCTIONS__ A function can have expected return codes.
+* __TCRFUN_ERROR_CODE_DECLARATION_ORDER__ error-code values are always declared after input, inout, output and returning parameters.
+* __TCRFUN_ERROR_CODE_OPTIONAL__ Error-code declaration is optional for procedure and function.
 
 **TODO: clarify how return codes works.**
 
