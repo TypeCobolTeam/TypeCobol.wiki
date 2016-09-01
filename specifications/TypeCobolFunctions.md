@@ -62,8 +62,8 @@ The meaning of each values depend on the interface contract of the **function/pr
 
 ####Error-code values (*TODO: Need to clarify this*)
 Expected error-code are values of *error-code parameter* that the callee should test after the **function/procedure** call. Each value represent a cause of common error and it's likely to happen.  
-Note that not all causes of errors need to specified as expected return-code values, only the most commun.  
-A callee can ignore expected error-code values, but must at least test the if the error-code parameter is OK (`value = "0000"`).
+Note that not all causes of errors need to specified as expected return-code values, only the most common.  
+A callee can ignore error-code values, but must at least test the if the error-code parameter is OK (`value = "0000"`).
 
 #### Receiving mode
 Input parameters can be passed from the **caller** to the **callee** either by reference (default) or by content.
