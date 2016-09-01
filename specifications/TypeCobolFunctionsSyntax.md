@@ -15,8 +15,12 @@
 CALL procedure-name INPUT      inputParam1, ... inputParamN
                     INOUT      inoutParam1, ... inoutParamN
                     OUTPUT     outParam1,   ... outParamN
-                    ERROR-CODE ReturnCodeParameter
 end-call
+if procedure-name::error-code = '0000'
+   ... return OK
+else 
+   ... return KO, handle error
+end-if
 ```
 
 ## Functions
@@ -30,12 +34,16 @@ This syntax is the same as the syntax for COBOL intrinsic functions and can be u
 However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
 
 ### Alternate call for function
-Functions can also be called like a procedure. In this case, you can use the error-code to check for errors during its treament.
+Functions can also be called like a procedure. This syntax make it easier to test the error-code.
 ```cobol
 CALL function-name INPUT      inputParam1, ... inputParamN
                    RETURNING  returningParameter 
-                   ERROR-CODE ReturnCodeParameter
 end-call
+if function-name::error-code = '0000'
+   ... return OK
+else 
+   ... return KO, handle error
+end-if
 ```
 
 ##Common rules for functions and procedures calls
