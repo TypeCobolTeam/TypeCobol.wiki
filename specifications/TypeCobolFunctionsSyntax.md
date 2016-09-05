@@ -100,7 +100,8 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 * __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **TODO: need to check if we need `.` everywhere because of COBOL 85 grammar**
-There is no dot after `PUBLIC` or `PRIVATE`
+
+* __TCRFUN_NO_DOT_AFTER_VISIBILITY__ There is no dot after `PUBLIC` or `PRIVATE.
 
 * __TCRFUN_NO_CALL_TO_ENCLOSING_PROGRAM__ A function or procedure cannot call a paragraph or section of the enclosing program.
 
