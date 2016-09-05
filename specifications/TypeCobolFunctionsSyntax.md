@@ -78,7 +78,7 @@ END-DECLARE.
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
-  RETURNING   parameter-name
+  RETURNING   <parameter-name>
   ERROR-CODE  <error-code values description>.
 
 DATA DIVISION.
@@ -100,6 +100,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 * __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **TODO: need to check if we need `.` everywhere because of COBOL 85 grammar**
+There is no dot after `PUBLIC` or `PRIVATE`
 
 * __TCRFUN_NO_CALL_TO_ENCLOSING_PROGRAM__ A function or procedure cannot call a paragraph or section of the enclosing program.
 
@@ -134,8 +135,8 @@ __TCRFUN_LEVEL_88_PARAMETERS__ Level 88 parameters are declared like a standard 
 **TODO: see if we can provide enum grammar, instead of levels 88 **
 ```cobol
 DECLARE FUNCTION function-name PRIVATE
-  input     typeOfTransportpic X.
-              88 typeOfTransport-Car  value 'C'.
+  input     typeOfTransportpic X
+              88 typeOfTransport-Car  value 'C'
               88 typeOfTransport-Bike value 'B'.
 ``` 
 
@@ -216,7 +217,7 @@ IDENTIFICATION DIVISION.
 PROGRAM-ID. TypeCobol.
 PROCEDURE DIVISION.
 declare procedure MyProcedure private
- input  param1    pic 9(04).
+ input  param1    pic 9(04)
  output outParam1 pic 9(04).
 procedure division.
    ...
@@ -244,7 +245,7 @@ This program is nested in the same `PROCEDURE DIVISION` as the original function
 ### Example
 ```cobol
 DECLARE FUNCTION MyProcedure PRIVATE
-  INPUT  param1    PIC 9(04).
+  INPUT  param1    PIC 9(04)
   OUTPUT outParam1 PIC 9(04).
   PROCEDURE DIVISION.
    ...
