@@ -22,7 +22,7 @@
     * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
     * [[Interface|TypeCobolInterfaceSyntax]] 
   * [[Code generation|TypeCobolCodegen]]
-    * [[Procedures & Functions |TypeCobolCodegenFunctions]]
+    * [[Procedures & Functions |TypeCobolFunctionsCodegen]]
 
 * [[Cobol concepts|CobolConcepts]]
   * [[Source text|CobolSourceText]]
