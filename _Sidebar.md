@@ -21,6 +21,8 @@
     * [[:: operator|TypeCobolNameQualification]]
     * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
     * [[Interface|TypeCobolInterfaceSyntax]] 
+  * [[Code generation|TypeCobolCodegen]]
+    * [[Procedures & Functions |TypeCobolCodegenFunctions]]
 
 * [[Cobol concepts|CobolConcepts]]
   * [[Source text|CobolSourceText]]
