@@ -27,14 +27,13 @@ end-if
 ```cobol
 FUNCTION function-name (param1, param2, param3, ... paramN)
 ```
-
 This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts. In particular:
-  * a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. **TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
-  * the `FUNCTION` keyword is optional
+  * __TCRFUN_TCFUNC_WHERE_COBOL85FUNC___ a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. **TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
+  * __TCRFUN_OPTIONAL_FUNCTION__ the `FUNCTION` keyword is optional
 However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
 
 ### Alternate call for function
-Functions can also be called like a procedure. This syntax make it easier to test the error-code.
+__TCRFUN_FUNC_ALLOW_CALL__ Functions can also be called like a procedure. This syntax make it easier to test the error-code.
 ```cobol
 CALL function-name INPUT      inputParam1, ... inputParamN
                    RETURNING  returningParameter 
@@ -48,11 +47,10 @@ end-if
 
 ##Common rules for functions and procedures calls
 ##Parameters
-* You need to separate parameters with a comma (`,`).
-* input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
-* inout and output parameters can only be passed by reference.
+* __TCRFUN_FUNC_COMMA_SEPARATOR__  You need to separate parameters with a comma (`,`).
+* __TCRFUN_INPUT_ALL_BY__ input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
+* __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ inout and output parameters can only be passed by reference.
  * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
-
 
 
 <a name="declaration"/>
@@ -156,11 +154,7 @@ Compared to a nested program declaration, a procedure or function declaration ha
 * __TCRFUN_DECLARATION_NO_ENVIRONMENT_DIVISION__ There is no `ENVIRONMENT DIVISION`
 * Inside the `DATA DIVISION`:
   * __TCRFUN_DECLARATION_NO_FILE_SECTION__  There is no `FILE SECTION`
-  * Restricted data declaration inside `WORKING-STORAGE`, `LOCAL-STORAGE` and `LINKAGE` sections:
-    * ~~__TCRFUN_DECLARATION_NO_REDEFINES__  `REDEFINES` are not allowed~~
-    * ~~__TCRFUN_DECLARATION_NO_RENAMES__ `RENAMES` are not allowed~~
-    * ~~__TCRFUN_DECLARATION_NO_FILLER__ `FILLER` are not allowed~~
-    * ~~__TCRFUN_DECLARATION_NO_ANONYMOUS_VARIABLES__ Unnamed variables are not allowed~~
+  * Restricted data declaration inside `WORKING-STORAGE`, `LOCAL-STORAGE` and `LINKAGE` 
     * __TCRFUN_DECLARATION_NO_GLOBAL__ `GLOBAL` are not allowed
     * __TCRFUN_DECLARATION_NO_EXTERNAL__ `EXTERNAL` are not allowed 
     * __TCRFUN_DECLARATION_NO_DUPLICATE_NAME__ No `LINKAGE SECTION` item can have the same name as a parameter declared as `INPUT`, `OUTPUT`, `INOUT` or `RETURNING`.
