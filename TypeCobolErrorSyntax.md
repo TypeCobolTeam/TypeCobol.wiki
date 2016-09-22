@@ -9,7 +9,7 @@
 ```
 
 ## Error variable
-* __TCERR_IMPLICIT_ERRORCODE_VAR__ All functions, procedures and procedure division of a program can access an implicit variable always named "ErrorCode". This variable is declared with a private scope (not GLOBAL or EXTERNAL). This variable is for internal use and to call other functions/procedure/program. This variable can't be received as a parameter.
+* __TCERR_IMPLICIT_ERRORCODE_VAR__ All functions, procedures and procedure division of a program can access an implicit variable always named "ErrorCode". This variable is declared with a private scope (not GLOBAL or EXTERNAL). This variable is for internal use and to call other functions/procedure/program. This variable can't be received as a parameter (not declared in linkage section). 
 
 * __TCERR_IMPLICIT_ERRORCODE_PARAM__ All functions and procedures have a special parameter named ErrorCode. If another parameter is also named "ErrorCode", there must be an error.
 All call to a function or procedure must pass this ErroCode variable.
