@@ -28,7 +28,7 @@ End-if
 * __TCERR_ERROR_AFTER_FUNCTION__ When a function is called an there is an error, the paragraph used to manage error must be called.
 
 * __TCERR_DECLARE_EXPECTED_ERRORS__ Function and procedure can declare ErrorCode that the caller should test.
-These are the errors the callee knows that will probably happen.
+These are errors which callee know that they are likely to occur.
 Syntax to declare there ErrorCode is:
 ```cobol
 declare function MyFunction PUBLIC
@@ -42,5 +42,32 @@ end-declare
 * ErrorCode::Code 88 level values
 * Literal of length 4 
 
+
+* __TCERR_ERROR_INSIDE_CALL__ A call to a function or procedure can include code to manage errors.
+```cobol
+Call myFunction input xxxx
+                returning xxxx
+   on error
+      when ErrorCode::Code-NotFound
+         xxx
+      when ErrorCode::Code-DatabaseNotAvailable
+         xxxx
+      when ErrorCode::Code-Fatal
+      when 'U748'
+         xxxx
+      when other
+       IMPLICIT_ERROR_PARAGRAPH
+End-call
+```
+Note that `when` clause can only contains a ErrorCode::Code 88 level values or a literal.
+There is no link between error declared by the function or procedure and when clause specified in the callee.
+Error declared by function or procedure are just a guide for the callee.
+An IDE can use this declarations to autocomplete the `on error` statement.
+If not specified, the following `on error` statement is implied:
+```cobol
+   on error
+      when other
+       IMPLICIT_ERROR_PARAGRAPH
+```
 
 # __This page is a work in progress__
