@@ -46,12 +46,15 @@ end-if
 ```
 
 ##Common rules for functions and procedures calls
-##Parameters
 * __TCRFUN_FUNC_COMMA_SEPARATOR__  You need to separate parameters with a comma (`,`).
 * __TCRFUN_INPUT_ALL_BY__ input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
 * __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ inout and output parameters can only be passed by reference.
  * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
+* __TCRFUN_PARAMETER_MATCHING__ The caller must provide the exact number of parameters and each parameter must match the type of function/procedure prototype. Rules for type matching are:
+ * The type must be equal (Literal, Number, ...)
+ * The logical size (without any concern about comp-*) must identical
+ * For input and inout parameters, the physical compression must be equals too (same comp-* between caller and callee)
 
 <a name="declaration"/>
 #How to declare a function or procedure
