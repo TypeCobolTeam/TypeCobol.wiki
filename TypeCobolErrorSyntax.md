@@ -24,11 +24,11 @@ End-if
 ```
 
 ## Error management for functions and procedures
-* __TCERR_IMPLICIT_PARAGRAPH__ An paragraph used to manage error must be present in all programs, functions and procedures. By default, this paragraph is implicit and is always named `TC-STANDARD-ERROR-MANAGEMENT`. If another paragraph have the same name, there must be an error.
+* __TCERR_IMPLICIT_PARAGRAPH__ A paragraph used to manage error must be present in all programs, functions and procedures. By default, this paragraph is implicit and is always named `TC-STANDARD-ERROR-MANAGEMENT`. If another paragraph have the same name, there must be an error.
 
 * __TCERR_OVERRIDE_IMPLICIT_PARAGRAPH__ The implicit paragraph used to manage error can be changed. The sentence `error procedure is *MY-PARAGRAPH*` must be declared in identification division *TODO specify exactly where*
 
-* __TCERR_ERROR_AFTER_FUNCTION__ When a function is called an there is an error, the paragraph used to manage error must be called.
+* __TCERR_ERROR_AFTER_FUNCTION__ When a function is called an there is an error, the paragraph used to manage error must be called. This is the job of the codegen.
 
 
 ### Expected errors
