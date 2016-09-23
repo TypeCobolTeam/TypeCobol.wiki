@@ -5,7 +5,7 @@
 * __TCERR_INTRINSIC_TYPE__ Error are represented with the intrinsic type _ErrorCode_. This type is defined like this:
 ```cobol
 01 ErrorCode TYPEDEF STRONG.
-   05 code pic X(04).
+   05 Code pic X(04).
 ```
 
 ## Error variable
