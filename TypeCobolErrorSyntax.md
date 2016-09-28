@@ -1,5 +1,3 @@
-# __This page is a work in progress__
-
 # Error code in TypeCobol
 ## How to represent an error
 * __TCERR_INTRINSIC_TYPE__ Error are represented with the intrinsic type _ErrorCode_. This type is defined like this:
@@ -76,5 +74,3 @@ If not specified, the following `on error` statement is implied:
        IMPLICIT_ERROR_PARAGRAPH
 ```
 TODO: This is the job of the CodeGen, see page xxx
-
-# __This page is a work in progress__
