@@ -12,6 +12,14 @@
 As Cobol 85 only have intrinsic functions you must rely on custom strategy to encapsulate portion of reusable code into yours programs.  
 TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.  
 
+Advantages of function and procedure over Cobol 85 sub programs:
+* Syntax is shorter than Cobol 85 sub programs
+* You can name function and procedures with more than 8 letters.
+* Propose visibiliy mechanism
+* Control input/output arguments
+* Have an implicit return code
+* Check if caller test the return code
+
 
 <a name="terms"/>
 ## Terms and definitions
