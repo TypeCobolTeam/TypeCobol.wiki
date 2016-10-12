@@ -15,7 +15,7 @@
     * [[Procedures & Functions|TypeCobolFunctions]]
     * [[Namespaces|TypeCobolNamespaces]]
     * [[Error|TypeCobolError]] 
-* [[Interface|TypeCobolInterface]] 
+* [[Detailled Rules|TypeCobolDetailledRules]] 
   * [[Syntax reference|TypeCobolSyntax]]
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
     * [[UNSAFE clause|TypeCobolUnsafe]]
