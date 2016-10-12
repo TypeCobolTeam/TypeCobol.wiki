@@ -1,5 +1,3 @@
-**NOTE: this page is a work in progress. The content can still change entirely at any time **
-
 # Detailled rules of procedures and functions syntax 
 
 #### Table of Contents
@@ -146,7 +144,7 @@ DECLARE FUNCTION function-name PRIVATE
 * __TCRFUN_ERROR_CODE_DECLARATION_ORDER__ error-code values are always declared after input, inout, output and returning parameters.
 * __TCRFUN_ERROR_CODE_OPTIONAL__ Error-code declaration is optional for procedure and function.
 
-**TODO: clarify how return codes works.**
+See page [Error](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolErrorSyntax) for more details about error management.
 
 ### Other Rules:
 <a name="TCRFUN_DECLARATION_AS_NESTED_PROGRAM"/>
