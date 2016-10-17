@@ -83,7 +83,7 @@ i.e.
 
 4\. `TYPEDEF` clause cannot be specified in the same data description entry as following entries
  1. `EXTERNAL`
- 2. `REDEFINES`
+ 2. `REDEFINES`  (**TCTYPE_NO_REDEFINES_IF_STRONG**)
 
 *(source page 289-290 of ISO Cobol 2014)* 
 
@@ -178,7 +178,7 @@ a conditional variable.
 10\. Strongly-typed group items and elementary items subordinate to strongly-typed group items cannot be any of
 the following: 
   1. implicitly or explicitly redefined
-  2. renamed in whole or in part
+  2. renamed in whole or in part  (**TCTYPE_NO_RENAMES_IF_STRONG**)
   3. reference modified, except for elementary items of category alphabetic, alphanumeric, boolean and
 national. 
 
