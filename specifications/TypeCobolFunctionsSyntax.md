@@ -10,9 +10,9 @@
 
 ## Procedure
 ```cobol
-CALL procedure-name INPUT      inputParam1, ... inputParamN
-                    INOUT      inoutParam1, ... inoutParamN
-                    OUTPUT     outParam1,   ... outParamN
+CALL procedure-name INPUT      inputParam1 ... inputParamN
+                    INOUT      inoutParam1 ... inoutParamN
+                    OUTPUT     outParam1   ... outParamN
 end-call
 if procedure-name::error-code = '0000'
    ... return OK
