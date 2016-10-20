@@ -244,15 +244,19 @@ PROCEDURE DIVISION.
 
 * functions can be called inline
 MOVE FUNCTION ValidateDateFormat (caller-date caller-format) TO caller-result
+
 * functions can be called using a COBOL-style call, too
 CALL ValidateDateFormat USING caller-date caller-format
                               caller-result
 END-CALL
 
+
+
 * procedures must be called using a TypeCobol-style call
 CALL ValidateDateFormat INPUT caller-date caller-format
                        OUTPUT caller-result caller-actual
 END-CALL
+
 * procedures can be called using a COBOL-style call, too
 CALL ValidateDateFormat USING caller-date caller-format
                               caller-result caller-actual
@@ -270,13 +274,63 @@ END PROGRAM CALLER.
 [source,cobol]
 .CALLER.cbl
 ----
-CALL procname INPUT inputParam1  ... inputParamN
-              INOUT inoutParam1  ... inoutParamN
-             OUTPUT outputParam1 ... outputParamN
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CALLER.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01  caller-date.
+    02 YYYY PIC 9(4).
+    02 MM PIC 9(2).
+    02 DD PIC 9(2).
+01  caller-format PIC X(08).
+01  caller-actual PIC X(08).
+01  caller-result-value PIC X VALUE LOW-VALUE.
+    88 caller-result VALUE ‘T’.
+    88 caller-result-false VALUE ‘F’.
+
+PROCEDURE DIVISION.
+
+* an inline function call is replaced by a CALL with error management
+CALL ValidateDateFormat USING caller-date caller-format
+                              ValidateDateFormat-Result
 END-CALL
 IF error-code = '0000'
-    ... success
+    MOVE ValidateDateFormat-Result TO caller-result
 ELSE
     ... failure
 END-IF
+
+* TODO COBOL-style functions calls are left unmodified
+CALL ValidateDateFormat USING caller-date caller-format
+                              caller-result
+
+
+* TODO TypeCobol-style procedure call
+CALL ValidateDateFormat USING caller-date caller-format
+                              ValidateDateFormat-Result-1 ValidateDateFormat-Result-2
+END-CALL
+IF error-code = '0000'
+    MOVE ValidateDateFormat-Result-1 TO caller-result
+    MOVE ValidateDateFormat-Result-2 TO caller-actual
+ELSE
+    ... failure
+END-IF
+
+* TODO COBOL-style procedure calls are left unmodified
+CALL ValidateDateFormat USING caller-date caller-format
+                              caller-result caller-actual
+END-CALL
+
+.
+
+* GENERATED CODE
+* a paragraph for user-specific error management
+* defaulting to built-in error management
+error-management.
+*   yet unspecified
+    GOBACK
+    .
+
+END PROGRAM CALLER.
 ----
