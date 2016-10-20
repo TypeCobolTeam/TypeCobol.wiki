@@ -6,7 +6,51 @@ This page describes how to:
 == Declaration
 
 === Syntax
-TODO
+
+==== Function declaration
+[[function_declaration]]
+[source,cobol]
+.LIBRARY.cbl
+----
+*    function declaration
+*    - cannot have any OUTPUT or INOUT parameter
+*    - can have 0..1 RETURNING parameter
+DECLARE ValidateDateFormat PUBLIC
+        INPUT mydate TYPE Date
+              format PIC X(08)
+    RETURNING okay   TYPE Bool.
+DATA DIVISION.
+LOCAL-STORAGE SECTION.
+*    function internal data declaration
+*    scope of these variables is one function call
+WORKING-STORAGE SECTION.
+*    function internal data declaration
+*    scope of these variables extends accross all calls to this function
+PROCEDURE DIVISION.
+*    function implementation
+*    - can read input parameters mydate and format
+*    - must write result into parameter okay
+.
+END-DECLARE.
+
+* -----------------------------------------------------------------------
+
+* procedure declaration
+*    - can have 0..N OUTPUT or INOUT parameters
+*    - cannot have any RETURNING parameter
+DECLARE ValidateDateFormat PUBLIC
+        INPUT mydate        TYPE Date
+              format        PIC X(08)
+       OUTPUT okay          TYPE Bool
+              actual_format PIC X(08).
+*    can have DATA DIVISION as a function
+PROCEDURE DIVISION.
+*    function implementation
+*    - can read input parameters mydate and format
+*    - must write output parameters okay and actual_format
+.
+END-DECLARE.
+----
 
 === Codegen
 TODO
