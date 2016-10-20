@@ -7,11 +7,22 @@ This page describes how to:
 
 === Syntax
 
-==== Function declaration
 [[function_declaration]]
 [source,cobol]
 .LIBRARY.cbl
 ----
+IDENTIFICATION DIVISION.
+PROGRAM-ID. LIBRARY.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+*    nothing here
+
+PROCEDURE DIVISION.
+*    this is a library file, so don't put anything here
+*    excepted function or procedure declarations
+.
+
 *    function declaration
 *    - cannot have any OUTPUT or INOUT parameter
 *    - can have 0..1 RETURNING parameter
@@ -33,8 +44,6 @@ PROCEDURE DIVISION.
 .
 END-DECLARE.
 
-* -----------------------------------------------------------------------
-
 * procedure declaration
 *    - can have 0..N OUTPUT or INOUT parameters
 *    - cannot have any RETURNING parameter
@@ -42,7 +51,7 @@ DECLARE ValidateDateFormat PUBLIC
         INPUT mydate        TYPE Date
               format        PIC X(08)
        OUTPUT okay          TYPE Bool
-              actual_format PIC X(08).
+              actual-format PIC X(08).
 *    can have DATA DIVISION as a function
 PROCEDURE DIVISION.
 *    function implementation
@@ -50,10 +59,167 @@ PROCEDURE DIVISION.
 *    - must write output parameters okay and actual_format
 .
 END-DECLARE.
+
+END PROGRAM LIBRARY.
 ----
 
 === Codegen
-TODO
+
+[[function_codegen]]
+[source,cobol]
+.LIBRARY.cbl
+----
+IDENTIFICATION DIVISION.
+PROGRAM-ID. LIBRARY.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+* GENERATED CODE
+* TODO what's this?
+77  C-WSS                    PIC X(03) VALUE 'WSS'.
+
+* GENERATED CODE
+* TODO what's this?
+01  W-IfrPgm.
+    05 C-PgmNme              PIC X(08) Value 'TODO'
+
+* GENERATED CODE
+* TODO what's this?
+01  DATS20 GLOBAL. COPY YDATS20.
+
+* GENERATED CODE
+* TODO what's this?
+01  W-DataGlob               PIC X(10) VALUE 'XXXXXXXXXX'
+
+* GENERATED CODE
+* TODO what's this?
+01  LibFctList-Loaded        PIC X(01) VALUE SPACE.
+    88 LibFctList-IsLoaded   VALUE '1'.
+
+* GENERATED CODE
+* TODO what's this?
+01  LibFctList-VALUES.
+    05 PIC X(08) VALUE 'F0000001'.
+    05 PIC X(08) VALUE LOW-VALUES.
+    05 PIC X(08) VALUE 'F0000002'.
+    05 PIC X(08) VALUE LOW-VALUES.
+
+* GENERATED CODE
+* TODO what's this?
+01  LibFctList REDEFINES LibFctList-Values.
+* OCCURS clause is equal to the number of PUBLIC
+* functions and procedures defined in this file
+    05   LibFctItem    OCCURS 2 INDEXED BY LibFctIndex.
+      10 LibFctCode    PIC X(08).
+      10 LibFctPointer PROCEDURE-POINTER.
+
+LINKAGE SECTION.
+
+* GENERATED CODE
+* TODO what's this?
+01  FctList.
+    05 FctNumber  PIC 9(04).
+    05 FctItem OCCURS 9999 DEPENDING ON FctNumber
+                           INDEXED BY FctIndex.
+      10 FctCode    PIC X(08).
+      10 FctPointer PROCEDURE-POINTER VALUE NULL.
+
+* GENERATED CODE
+* TODO what's this?
+01  Parm.
+    05  DescIdt           PIC X(08).
+      88 CallParmIsCopy   VALUE 'TODO'
+
+PROCEDURE DIVISION USING Parm.
+
+* GENERATED CODE
+* TODO what's this?
+    IF CallParmIsCopy
+      PERFORM Copy-Process-Mode
+* TODO why the else?
+    ELSE
+      PEFORM FctList-Process-Mode
+    END-IF
+
+* GENERATED CODE
+* TODO what's this?
+    CALL 'E00000001' USING W-DataGlob
+    CALL 'E00000002' USING DATS20
+
+* TODO what's this?
+    GOBACK
+.
+
+* GENERATED CODE
+* TODO what's this?
+Copy-Process-Mode.
+    SET ADDRESS OF FCT TO ADDRESS OF Parm
+
+    SET FCT-ValidateFormat-1  TO ENTRY 'F0000001'
+    SET FCT-ValidateFormat-2  TO ENTRY 'F0000002'
+    .
+
+* GENERATED CODE
+* TODO what's this?
+FctList-Process-Mode.
+* TODO why nothing here?
+
+*    TypeCobol declaration is commented out
+*    COBOL implementation of these declarations
+*    are found at the end of the file
+*DECLARE ValidateDateFormat PUBLIC
+*        INPUT mydate TYPE Date
+*              format PIC X(08)
+*    RETURNING okay   TYPE Bool.
+
+*DECLARE ValidateDateFormat PUBLIC
+*        INPUT mydate        TYPE Date
+*              format        PIC X(08)
+*       OUTPUT okay          TYPE Bool
+*              actual-format PIC X(08).
+
+END PROGRAM LIBRARY.
+
+
+
+* function ValidateDateFormat is now a subprogram
+IDENTIFICATION DIVISION.
+PROGRAM-ID. F0000012.
+DATA DIVISION.
+LINKAGE SECTION.
+01  mydate.                                                             
+    02 YYYY PIC 9(4).                                                  
+    02 MM PIC 9(2).                                                    
+    02 DD PIC 9(2).
+01  format PIC X(08).
+01  okay-value PIC X VALUE LOW-VALUE.
+    88 okay VALUE ‘T’.
+    88 okay-false VALUE ‘F’.
+PROCEDURE DIVISION.
+*    function implementation
+.
+END PROGRAM F0000001.
+
+* procedure ValidateDateFormat is now a subprogram
+IDENTIFICATION DIVISION.
+PROGRAM-ID. F0000002.
+DATA DIVISION.
+LINKAGE SECTION.
+01  mydate.                                                             
+    02 YYYY PIC 9(4).                                                  
+    02 MM PIC 9(2).                                                    
+    02 DD PIC 9(2).
+01  format PIC X(08).
+01  okay-value PIC X VALUE LOW-VALUE.
+    88 okay VALUE ‘T’.
+    88 okay-false VALUE ‘F’.
+01  actual-format PIC X(08).
+PROCEDURE DIVISION.
+*    function implementation
+.
+END PROGRAM F0000002.
+----
 
 == Invocation
 
