@@ -44,6 +44,14 @@ PROCEDURE DIVISION.
 .
 END-DECLARE.
 
+* functions do not need to take any input parameters
+DECLARE GetCurrentDate PUBLIC
+    RETURNING result TYPE Date.
+PROCEDURE DIVISION.
+*    function implementation
+.
+END-DECLARE.
+
 * procedure declaration
 *    - can have 0..N OUTPUT or INOUT parameters
 *    - cannot have any RETURNING parameter
@@ -104,13 +112,15 @@ WORKING-STORAGE SECTION.
     05 PIC X(08) VALUE LOW-VALUES.
     05 PIC X(08) VALUE 'F0000002'.
     05 PIC X(08) VALUE LOW-VALUES.
+    05 PIC X(08) VALUE 'F0000003'.
+    05 PIC X(08) VALUE LOW-VALUES.
 
 * GENERATED CODE
 * TODO what's this?
 01  LibFctList REDEFINES LibFctList-Values.
 * OCCURS clause is equal to the number of PUBLIC
 * functions and procedures defined in this file
-    05   LibFctItem    OCCURS 2 INDEXED BY LibFctIndex.
+    05   LibFctItem    OCCURS 3 INDEXED BY LibFctIndex.
       10 LibFctCode    PIC X(08).
       10 LibFctPointer PROCEDURE-POINTER.
 
@@ -157,7 +167,8 @@ Copy-Process-Mode.
     SET ADDRESS OF FCT TO ADDRESS OF Parm
 
     SET FCT-ValidateFormat-1  TO ENTRY 'F0000001'
-    SET FCT-ValidateFormat-2  TO ENTRY 'F0000002'
+    SET FCT-GetCurrentDate-1  TO ENTRY 'F0000002'
+    SET FCT-ValidateFormat-2  TO ENTRY 'F0000003'
     .
 
 * GENERATED CODE
@@ -185,7 +196,7 @@ END PROGRAM LIBRARY.
 
 * function ValidateDateFormat is now a subprogram
 IDENTIFICATION DIVISION.
-PROGRAM-ID. F0000012.
+PROGRAM-ID. F0000002.
 DATA DIVISION.
 LINKAGE SECTION.
 01  mydate.                                                             
@@ -201,9 +212,23 @@ PROCEDURE DIVISION.
 .
 END PROGRAM F0000001.
 
-* procedure ValidateDateFormat is now a subprogram
+* function GetCurrentDate is now a subprogram
 IDENTIFICATION DIVISION.
 PROGRAM-ID. F0000002.
+DATA DIVISION.
+LINKAGE SECTION.
+01  result.                                                             
+    02 YYYY PIC 9(4).                                                  
+    02 MM PIC 9(2).                                                    
+    02 DD PIC 9(2).
+PROCEDURE DIVISION.
+*    function implementation
+.
+END PROGRAM F0000002.
+
+* procedure ValidateDateFormat is now a subprogram
+IDENTIFICATION DIVISION.
+PROGRAM-ID. F0000003.
 DATA DIVISION.
 LINKAGE SECTION.
 01  mydate.                                                             
@@ -218,7 +243,7 @@ LINKAGE SECTION.
 PROCEDURE DIVISION.
 *    procedure implementation
 .
-END PROGRAM F0000002.
+END PROGRAM F0000003.
 ----
 
 == Invocation
