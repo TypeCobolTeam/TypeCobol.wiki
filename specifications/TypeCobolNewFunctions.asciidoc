@@ -7,7 +7,7 @@ This page describes how to:
 
 === Syntax
 
-[[function_declaration]]
+[[declaration_syntax]]
 [source,cobol]
 .LIBRARY.cbl
 ----
@@ -54,7 +54,7 @@ DECLARE ValidateDateFormat PUBLIC
               actual-format PIC X(08).
 *    can have DATA DIVISION as a function
 PROCEDURE DIVISION.
-*    function implementation
+*    procedure implementation
 *    - can read input parameters mydate and format
 *    - must write output parameters okay and actual_format
 .
@@ -65,7 +65,7 @@ END PROGRAM LIBRARY.
 
 === Codegen
 
-[[function_codegen]]
+[[declaration_codegen]]
 [source,cobol]
 .LIBRARY.cbl
 ----
@@ -216,7 +216,7 @@ LINKAGE SECTION.
     88 okay-false VALUE ‘F’.
 01  actual-format PIC X(08).
 PROCEDURE DIVISION.
-*    function implementation
+*    procedure implementation
 .
 END PROGRAM F0000002.
 ----
@@ -224,9 +224,49 @@ END PROGRAM F0000002.
 == Invocation
 
 === Syntax
-TODO
 
-[[some_cobol_block]]
+[[call_syntax]]
+[source,cobol]
+.CALLER.cbl
+----
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CALLER.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01  caller-date     TYPE DATE.
+01  caller-format   PIC X(08).
+01  caller-actual   PIC X(08).
+01  caller-result   TYPE BOOL.
+
+PROCEDURE DIVISION.
+
+* functions can be called inline
+MOVE FUNCTION ValidateDateFormat (caller-date caller-format) TO caller-result
+* functions can be called using a COBOL-style call, too
+CALL ValidateDateFormat USING caller-date caller-format
+                              caller-result
+END-CALL
+
+* procedures must be called using a TypeCobol-style call
+CALL ValidateDateFormat INPUT caller-date caller-format
+                       OUTPUT caller-result caller-actual
+END-CALL
+* procedures can be called using a COBOL-style call, too
+CALL ValidateDateFormat USING caller-date caller-format
+                              caller-result caller-actual
+END-CALL
+
+.
+
+END PROGRAM CALLER.
+----
+
+
+=== Codegen
+
+[[call_codegen]]
 [source,cobol]
 .CALLER.cbl
 ----
@@ -240,7 +280,3 @@ ELSE
     ... failure
 END-IF
 ----
-
-
-=== Codegen
-TODO
