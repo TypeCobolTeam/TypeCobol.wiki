@@ -85,23 +85,6 @@ WORKING-STORAGE SECTION.
 
 * GENERATED CODE
 * TODO what's this?
-77  C-WSS                    PIC X(03) VALUE 'WSS'.
-
-* GENERATED CODE
-* TODO what's this?
-01  W-IfrPgm.
-    05 C-PgmNme              PIC X(08) Value 'TODO'
-
-* GENERATED CODE
-* TODO what's this?
-01  DATS20 GLOBAL. COPY YDATS20.
-
-* GENERATED CODE
-* TODO what's this?
-01  W-DataGlob               PIC X(10) VALUE 'XXXXXXXXXX'
-
-* GENERATED CODE
-* TODO what's this?
 01  LibFctList-Loaded        PIC X(01) VALUE SPACE.
     88 LibFctList-IsLoaded   VALUE '1'.
 
@@ -129,35 +112,37 @@ LINKAGE SECTION.
 * GENERATED CODE
 * TODO what's this?
 01  FctList.
-    05 FctNumber  PIC 9(04).
-    05 FctItem OCCURS 9999 DEPENDING ON FctNumber
+    05 NumberOfFunctions   PIC 9(04).
+    05 FctItem OCCURS 9999 DEPENDING ON NumberOfFunctions
                            INDEXED BY FctIndex.
       10 FctCode    PIC X(08).
       10 FctPointer PROCEDURE-POINTER VALUE NULL.
 
 * GENERATED CODE
 * TODO what's this?
-01  Parm.
-    05  DescIdt           PIC X(08).
-      88 CallParmIsCopy   VALUE 'TODO'
-
-PROCEDURE DIVISION USING Parm.
+    COPY YDVZDAT REPLACING ==:DVZDAT:== BY ==FCT==.
 
 * GENERATED CODE
 * TODO what's this?
+01  Parm.
+    05  DescriptionId     PIC X(08).
+      88 CallParmIsCopy   VALUE 'YDVZDAT'
+
+* GENERATED CODE
+* PROCEDURE DIVISION is modified ; now it uses Parm
+* Parm indicates the invoking mode: either TypeCobol-style or via a COPY directive
+PROCEDURE DIVISION USING Parm.
     IF CallParmIsCopy
+*     If the called function is invoked via a COPY directive,
+*     Parm begins with 'YDVZDAT'
       PERFORM Copy-Process-Mode
-* TODO why the else?
     ELSE
+*     Else the called function is invoked TypeCobol-style, Parm contains an array
+*     of functions pointers: 1 per call to a different fonction in the caller
+*     (the array can contain pointers to libraries other than this one)
       PEFORM FctList-Process-Mode
     END-IF
 
-* GENERATED CODE
-* TODO what's this?
-    CALL 'E00000001' USING W-DataGlob
-    CALL 'E00000002' USING DATS20
-
-* TODO what's this?
     GOBACK
 .
 
@@ -174,7 +159,25 @@ Copy-Process-Mode.
 * GENERATED CODE
 * TODO what's this?
 FctList-Process-Mode.
-* TODO why nothing here?
+    SET ADDRESS OF FctList TO ADDRESS OF Parm
+
+    IF NOT LibFctList-IsLoaded
+      SET LibFctPointer(1)  TO ENTRY 'F0000001'
+      SET LibFctPointer(2)  TO ENTRY 'F0000002'
+      SET LibFctPointer(3)  TO ENTRY 'F0000003'
+
+      SET LibFctList-IsLoaded TO TRUE
+    END-IF
+
+    PERFORM VARYING FctIndex FROM 1 BY 1
+            UNTIL FctIndex > NumberOfFunctions
+
+      SEARCH LibFctItem VARYING LibFctIndex
+        WHEN LibFctCode(LibFctIndex) = FctCode(FctIndex)
+          SET FctPointer(FctIndex) TO LibFctPointer(LibFctIndex)
+      END-SEARCH
+
+    END-PERFORM
 
 *    TypeCobol declaration is commented out
 *    COBOL implementation of these declarations
@@ -189,6 +192,7 @@ FctList-Process-Mode.
 *              format        PIC X(08)
 *       OUTPUT okay          TYPE Bool
 *              actual-format PIC X(08).
+    .
 
 END PROGRAM LIBRARY.
 
