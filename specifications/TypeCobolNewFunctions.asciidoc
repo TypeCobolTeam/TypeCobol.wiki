@@ -1,18 +1,24 @@
-= Does
+This page describes how to:
 
-zel
+* declare public functions or procedures in a "public library" file called `LIBRARY.cbl`
+* call these public functions or procedures from a program called `CALLER.cbl`
 
-== It
+== Declaration
 
-efz
+=== Syntax
+TODO
 
-=== Work
+=== Codegen
+TODO
 
-zee
+== Invocation
+
+=== Syntax
+TODO
 
 [[some_cobol_block]]
 [source,cobol]
-.calee.cbl
+.CALLER.cbl
 ----
 CALL procname INPUT inputParam1  ... inputParamN
               INOUT inoutParam1  ... inoutParamN
@@ -25,6 +31,6 @@ ELSE
 END-IF
 ----
 
-== ?
 
-ettez
+=== Codegen
+TODO
