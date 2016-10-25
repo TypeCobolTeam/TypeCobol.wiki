@@ -83,13 +83,11 @@ PROGRAM-ID. LIBRARY.
 DATA DIVISION.
 WORKING-STORAGE SECTION.
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_IS_LOADED
 01  LibFctList-Loaded        PIC X(01) VALUE SPACE.
     88 LibFctList-IsLoaded   VALUE '1'.
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_POINTER_ARRAY
 01  LibFctList-VALUES.
     05 PIC X(08) VALUE 'F0000001'.
     05 PIC X(08) VALUE LOW-VALUES.
@@ -98,8 +96,7 @@ WORKING-STORAGE SECTION.
     05 PIC X(08) VALUE 'F0000003'.
     05 PIC X(08) VALUE LOW-VALUES.
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_REDEFINED_ARRAY
 01  LibFctList REDEFINES LibFctList-Values.
 * OCCURS clause is equal to the number of PUBLIC
 * functions and procedures defined in this file
@@ -109,8 +106,7 @@ WORKING-STORAGE SECTION.
 
 LINKAGE SECTION.
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_CALLS_ARRAY
 01  FctList.
     05 NumberOfFunctions   PIC 9(04).
     05 FctItem OCCURS 9999 DEPENDING ON NumberOfFunctions
@@ -118,26 +114,20 @@ LINKAGE SECTION.
       10 FctCode    PIC X(08).
       10 FctPointer PROCEDURE-POINTER VALUE NULL.
 
-* GENERATED CODE
-* TODO what's this?
-    COPY YDVZDAT REPLACING ==:DVZDAT:== BY ==FCT==.
+* GENERATED CODE for rule TCRFUN_CODEGEN_CALL_MODE
+01  CallData.
+    05  DescriptionId PIC X(08).
+      88 CallIsCopy VALUE 'YDVZDAT'.
 
-* GENERATED CODE
-* TODO what's this?
-01  Parm.
-    05  DescriptionId     PIC X(08).
-      88 CallParmIsCopy   VALUE 'YDVZDAT'
-
-* GENERATED CODE
-* PROCEDURE DIVISION is modified ; now it uses Parm
-* Parm indicates the invoking mode: either TypeCobol-style or via a COPY directive
-PROCEDURE DIVISION USING Parm.
-    IF CallParmIsCopy
+* GENERATED CODE for rule TCRFUN_CODEGEN_PROCEDURE_USING
+PROCEDURE DIVISION USING CallData.
+*   GENERATED CODE for rule TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR
+    IF CallIsCopy
 *     If the called function is invoked via a COPY directive,
-*     Parm begins with 'YDVZDAT'
+*     CallData begins with 'YDVZDAT'
       PERFORM Copy-Process-Mode
     ELSE
-*     Else the called function is invoked TypeCobol-style, Parm contains an array
+*     Else the called function is invoked TypeCobol-style, CallData contains an array
 *     of functions pointers: 1 per call to a different fonction in the caller
 *     (the array can contain pointers to libraries other than this one)
       PEFORM FctList-Process-Mode
@@ -146,20 +136,18 @@ PROCEDURE DIVISION USING Parm.
     GOBACK
 .
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_COBOL_BEHAVIOUR
 Copy-Process-Mode.
-    SET ADDRESS OF FCT TO ADDRESS OF Parm
+    SET ADDRESS OF FCT TO ADDRESS OF CallData
 
     SET FCT-ValidateFormat-1  TO ENTRY 'F0000001'
     SET FCT-GetCurrentDate-1  TO ENTRY 'F0000002'
     SET FCT-ValidateFormat-2  TO ENTRY 'F0000003'
     .
 
-* GENERATED CODE
-* TODO what's this?
+* GENERATED CODE for rule TCRFUN_CODEGEN_TYPECOBOL_BEHAVIOUR
 FctList-Process-Mode.
-    SET ADDRESS OF FctList TO ADDRESS OF Parm
+    SET ADDRESS OF FctList TO ADDRESS OF CallData
 
     IF NOT LibFctList-IsLoaded
       SET LibFctPointer(1)  TO ENTRY 'F0000001'
