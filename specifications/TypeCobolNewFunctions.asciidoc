@@ -13,8 +13,7 @@ This page describes how to:
 ----
 IDENTIFICATION DIVISION.
 PROGRAM-ID. LIBRARY.
-* TCRFUN_LIBRARY_COPY
-SERVICE ID YLIBCOPY.
+SERVICE ID YLIBCOPY. *> TCRFUN_LIBRARY_COPY
 
 DATA DIVISION.
 WORKING-STORAGE SECTION.
@@ -72,6 +71,8 @@ END-DECLARE.
 
 END PROGRAM LIBRARY.
 ----
+* [ ] **TCRFUN_LIBRARY_COPY**  +
+A library must declare the filename of a copy to be generated. This copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program by using the `COPY` directive.
 
 === Codegen
 
@@ -81,17 +82,16 @@ END PROGRAM LIBRARY.
 ----
 IDENTIFICATION DIVISION.
 PROGRAM-ID. LIBRARY.
-* SERVICE ID YLIBCOPY.
+* SERVICE ID YLIBCOPY. *> TCRFUN_LIBRARY_COPY
 
 DATA DIVISION.
 WORKING-STORAGE SECTION.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_IS_LOADED
+* TCRFUN_CODEGEN_IS_LOADED
 01  LibFctList-Loaded        PIC X(01) VALUE SPACE.
     88 LibFctList-IsLoaded   VALUE '1'.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_POINTER_ARRAY
-01  LibFctList-VALUES.
+01  LibFctList-VALUES. *> TCRFUN_CODEGEN_POINTER_ARRAY
     05 PIC X(08) VALUE 'F0000001'.
     05 PIC X(08) VALUE LOW-VALUES.
     05 PIC X(08) VALUE 'F0000002'.
@@ -99,8 +99,7 @@ WORKING-STORAGE SECTION.
     05 PIC X(08) VALUE 'F0000003'.
     05 PIC X(08) VALUE LOW-VALUES.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_REDEFINED_ARRAY
-01  LibFctList REDEFINES LibFctList-Values.
+01  LibFctList REDEFINES LibFctList-Values. *> TCRFUN_CODEGEN_REDEFINED_ARRAY
 * OCCURS clause is equal to the number of PUBLIC
 * functions and procedures defined in this file
     05   LibFctItem    OCCURS 3 INDEXED BY LibFctIndex.
@@ -109,26 +108,22 @@ WORKING-STORAGE SECTION.
 
 LINKAGE SECTION.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_CALLS_ARRAY
-01  FctList.
+01  FctList. *> TCRFUN_CODEGEN_CALLS_ARRAY
     05 NumberOfFunctions   PIC 9(04).
     05 FctItem OCCURS 9999 DEPENDING ON NumberOfFunctions
                            INDEXED BY FctIndex.
       10 FctCode    PIC X(08).
       10 FctPointer PROCEDURE-POINTER VALUE NULL.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_LIBRARY_COPY
-    COPY YLIBCOPY REPLACING ==:YLIBCOPY:== BY ==FCT==.
+    COPY YLIBCOPY REPLACING ==:YLIBCOPY:== BY ==FCT==. *> TCRFUN_CODEGEN_LIBRARY_COPY
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_CALL_MODE
-01  CallData.
+01  CallData. *> TCRFUN_CODEGEN_CALL_DATA
     05  DescriptionId PIC X(08).
       88 CallIsCopy VALUE 'YLIBCOPY'.
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_PROCEDURE_USING
-PROCEDURE DIVISION USING CallData.
-*   GENERATED CODE for rule TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR
-    IF CallIsCopy
+PROCEDURE DIVISION USING CallData. *> TCRFUN_CODEGEN_PROCEDURE_USING
+
+    IF CallIsCopy *> TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR
 *     If the called function is invoked via a COPY directive,
 *     CallData begins with 'YDVZDAT'
       PERFORM Copy-Process-Mode
@@ -142,8 +137,7 @@ PROCEDURE DIVISION USING CallData.
     GOBACK
 .
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_COBOL_BEHAVIOUR
-Copy-Process-Mode.
+Copy-Process-Mode. *> TCRFUN_CODEGEN_COBOL_BEHAVIOUR
     SET ADDRESS OF FCT TO ADDRESS OF CallData
 
     SET FCT-ValidateFormat-1  TO ENTRY 'F0000001'
@@ -151,8 +145,7 @@ Copy-Process-Mode.
     SET FCT-ValidateFormat-2  TO ENTRY 'F0000003'
     .
 
-* GENERATED CODE for rule TCRFUN_CODEGEN_TYPECOBOL_BEHAVIOUR
-FctList-Process-Mode.
+FctList-Process-Mode. *> TCRFUN_CODEGEN_TYPECOBOL_BEHAVIOUR
     SET ADDRESS OF FctList TO ADDRESS OF CallData
 
     IF NOT LibFctList-IsLoaded
@@ -243,6 +236,36 @@ PROCEDURE DIVISION.
 .
 END PROGRAM F0000003.
 ----
+The following rules apply only to a TypeCobol program containing at least one PUBLIC function declaration.
+Such a program is be called a library.
+
+* [x] **TCRFUN_CODEGEN_POINTER_ARRAY**  +
+An array of pointers to COBOL programs corresponding to TypeCobol functions must be generated in `WORKING-STORAGE SECTION`. There must be two items in this array for each declared `PUBLIC` function : a unique `PIC X(08)` hash and a function pointer.
+* [x] **TCRFUN_CODEGEN_REDEFINED_ARRAY**  +
+A `REDEFINES` of the pointer array must be generated in `WORKING-STORAGE SECTION`.
+* [x] **TCRFUN_CODEGEN_IS_LOADED**  +
+A condition item for whether or not the pointer array is loaded must be generated in `WORKING-STORAGE SECTION`.
+* [x] **TCRFUN_CODEGEN_LIBRARY_COPY**  +
+A copy directive using the copy name defined by **TCRFUN_LIBRARY_COPY** must be generated in `LINKAGE SECTION`.
+* [x] **TCRFUN_CODEGEN_CALL_DATA**  +
+An item allowing the library to figure out which way it is called (either from a TypeCobol function call or a COBOL `COPY` directive) must be generated in `LINKAGE SECTION`.
+** If the library function is called via a `COPY` directive, this item must contain the library name.
+** If the library function is used through a TypeCobol function call, this item must be an array containing one element for each function called by the caller program.
+* [x] **TCRFUN_CODEGEN_CALLS_ARRAY**  +
+An array containing all functions used by the caller (either from the current library or from others) must be generated in `LINKAGE SECTION`.
+* [x] **TCRFUN_CODEGEN_PROCEDURE_USING**  +
+`PROCEDURE DIVISION` is modified by the addition of the `USING CallData` directive.  +
+`CallData` let the library know if it is called either TypeCobol-style or via a COPY directive.
+* [x] **TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR**  +
+If the library is called from a TypeCobol function call, the `FctList-Process-Mode` paragraph must be performed. If the library is called from a `COPY` directive, the `Copy-Process-Mode` paragraph must be performed.  +
+This conditional behaviour is implemented using `CallData` and must be generated at the beginning of the `PROCEDURE DIVISION`.
+* [x] **TCRFUN_CODEGEN_TYPECOBOL_BEHAVIOUR**  +
+The `FctList-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
+* [x] **TCRFUN_CODEGEN_COPY_BEHAVIOUR**  +
+The `Copy-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
+
+
+
 
 == Invocation
 
