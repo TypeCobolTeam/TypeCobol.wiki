@@ -285,27 +285,31 @@ WORKING-STORAGE SECTION.
 01  caller-format   PIC X(08).
 01  caller-actual   PIC X(08).
 01  caller-result   TYPE BOOL.
+* TypeCobol types mimicked for COBOL-specific examples
+01  SomeCOBOLDate.
+    02 YYYY PIC 9(4).
+    02 MM   PIC 9(2).
+    02 DD   PIC 9(2).
+01  SomeCOBOLBOOL-value   PIC X VALUE LOW-VALUE.
+    88 SomeCOBOLBOOL            VALUE ‘T’.
+    88 SomeCOBOLBOOL-false      VALUE ‘F’.
 
 PROCEDURE DIVISION.
 
 * functions can be called inline
 MOVE FUNCTION ValidateDateFormat (caller-date caller-format) TO caller-result
-
-* functions can be called using a COBOL-style call, too
-CALL ValidateDateFormat USING caller-date caller-format
-                              caller-result
-END-CALL
-
-
-
 * procedures must be called using a TypeCobol-style call
 CALL ValidateDateFormat INPUT caller-date caller-format
                        OUTPUT caller-result caller-actual
 END-CALL
 
+* functions can be called using a COBOL-style call, too
+CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
+                                SomeCOBOLBOOL-value
+END-CALL
 * procedures can be called using a COBOL-style call, too
-CALL ValidateDateFormat USING caller-date caller-format
-                              caller-result caller-actual
+CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
+                                SomeCOBOLBOOL-value caller-actual
 END-CALL
 
 .
@@ -327,45 +331,67 @@ DATA DIVISION.
 WORKING-STORAGE SECTION.
 01  caller-date.
     02 YYYY PIC 9(4).
-    02 MM PIC 9(2).
-    02 DD PIC 9(2).
+    02 MM   PIC 9(2).
+    02 DD   PIC 9(2).
 01  caller-format PIC X(08).
 01  caller-actual PIC X(08).
-01  caller-result-value PIC X VALUE LOW-VALUE.
-    88 caller-result VALUE ‘T’.
-    88 caller-result-false VALUE ‘F’.
+01  caller-result-value   PIC X VALUE LOW-VALUE.
+    88 caller-result            VALUE ‘T’.
+    88 caller-result-false      VALUE ‘F’.
+* TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
+01  ValidateDateFormat-1-RESULT-value   PIC X VALUE LOW-VALUE.
+    88 ValidateDateFormat-1-RESULT            VALUE ‘T’.
+    88 ValidateDateFormat-1-RESULT-false      VALUE ‘F’.
+* TypeCobol types mimicked for COBOL-specific examples
+01  SomeCOBOLDate.
+    02 YYYY PIC 9(4).
+    02 MM   PIC 9(2).
+    02 DD   PIC 9(2).
+01  SomeCOBOLBOOL-value   PIC X VALUE LOW-VALUE.
+    88 SomeCOBOLBOOL            VALUE ‘T’.
+    88 SomeCOBOLBOOL-false      VALUE ‘F’.
+
+LOCAL-STORAGE SECTION.
+01  ErrorCode.
+    05 ErrorCodePrimary     PIC X(04).
+      88 ErrorCodeOK        VALUE '0000'.
+    05 ErrorCodeSecondary   PIC X(04).
+01  ValidateDateFormat-1-RESULT-value PIC X VALUE LOW-VALUE.
+    88 ValidateDateFormat-1-RESULT VALUE ‘T’.
+    88 ValidateDateFormat-1-RESULT-false VALUE ‘F’.
 
 PROCEDURE DIVISION.
 
-* an inline function call is replaced by a CALL with error management
-CALL ValidateDateFormat USING caller-date caller-format
-                              ValidateDateFormat-Result
+* TCRFUN_CODEGEN_PROCFUN_CALL
+CALL ValidateDateFormat-1 USING caller-date caller-format
+                                ValidateDateFormat-1-RESULT *> TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
+    RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
 END-CALL
-IF error-code = '0000'
-    MOVE ValidateDateFormat-Result TO caller-result
+* TCRFUN_CODEGEN_PROCFUN_IF
+IF ErrorCodePrimary = '0000'
+    CONTINUE
 ELSE
-    ... failure
+    PERFORM ManageErrors *> TCRFUN_CODEGEN_ERROR_PARAGRAPH
+END-IF
+* TCRFUN_CODEGEN_PROCFUN_STATEMENT
+MOVE ValidateDateFormat-1-RESULT-value TO caller-result-value
+* TCRFUN_CODEGEN_PROCFUN_CALL
+CALL ValidateDateFormat-2 USING caller-date caller-format caller-result-value caller-actual
+    RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
+END-CALL
+* TCRFUN_CODEGEN_PROCFUN_IF
+IF ErrorCodePrimary = '0000'
+    CONTINUE
+ELSE
+    PERFORM ManageErrors *> TCRFUN_CODEGEN_ERROR_PARAGRAPH
 END-IF
 
-* TODO COBOL-style functions calls are left unmodified
-CALL ValidateDateFormat USING caller-date caller-format
-                              caller-result
-
-
-* TODO TypeCobol-style procedure call
-CALL ValidateDateFormat USING caller-date caller-format
-                              ValidateDateFormat-Result-1 ValidateDateFormat-Result-2
+* TODO COBOL-style functions or procedure calls are left unmodified
+CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
+                                SomeCOBOLBOOL-value
 END-CALL
-IF error-code = '0000'
-    MOVE ValidateDateFormat-Result-1 TO caller-result
-    MOVE ValidateDateFormat-Result-2 TO caller-actual
-ELSE
-    ... failure
-END-IF
-
-* TODO COBOL-style procedure calls are left unmodified
-CALL ValidateDateFormat USING caller-date caller-format
-                              caller-result caller-actual
+CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
+                                SomeCOBOLBOOL-value caller-actual
 END-CALL
 
 .
@@ -373,10 +399,29 @@ END-CALL
 * GENERATED CODE
 * a paragraph for user-specific error management
 * defaulting to built-in error management
-error-management.
-*   yet unspecified
+ManageErrors. *> TCRFUN_CODEGEN_ERROR_PARAGRAPH
     GOBACK
     .
 
 END PROGRAM CALLER.
 ----
+* [x] **TCRFUN_CODEGEN_PROCFUN_CALL**  +
+A TypeCobol function or procedure call must be replaced by a COBOL `CALL` statement.
+Parameters passed via `INPUT` and `RETURNING` clauses must be passed via `USING` clause.
+The generated `USING` clauses must use the corresponding COBOL equivalent to the original TypeCobol parameters.
+* [ ] **TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR**  +
+A `RETURNING ErrorCode` clause is generated, whatever the function or procedure original profile.
+* [x] **TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER**  +
+The COBOL equivalent to the original `RETURNING` parameter is a parameter named `<function-name>-RESULT`. This new parameter is generated in `LOCAL-STORAGE SECTION`, in a way corresponding to the type of the original `RETURNING` parameter.
+* [ ] **TCRFUN_CODEGEN_PROCFUN_IF**  +
+A `IF`/`THEN`/`ELSE` statement must be generated after each TypeCobol procedure call.
+** The `IF` clause is generated as `IF ErrorCodePrimary = '0000'` and contains a `CONTINUE` statement.
+** The `ELSE` contains a `PERFORM ManageError` statement.
+* [ ] **TCRFUN_CODEGEN_PROCFUN_STATEMENT**  +
+A statement must be generated after the statement described in **TCRFUN_CODEGEN_PROCFUN_IF**.
+This new statement is the translation in COBOL of the original TypeCobol statement, where:
+** Each function call is replaced by the function result (see **TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER**)
+** Each other TypeCOBOL otem is replaced by its COBOL equivalent.
+* [ ] **TCRFUN_CODEGEN_ERROR_PARAGRAPH**  +
+A `ManageError` paragraph with business-specific error management must be generated in the `PROCEDURE DIVISION`, excepted if a paragraph with the same name is already present (this "already present" paragraph is assumed to contain application-specific error management).
+If no business-specific error management is configured, a `ManageError` paragraph with built-in error management must be generated in the `PROCEDURE DIVISION` instead. Built-in error management is a simple `GOBACK` statement.
