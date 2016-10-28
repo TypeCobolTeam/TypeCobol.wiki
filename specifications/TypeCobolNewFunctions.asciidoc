@@ -296,22 +296,25 @@ WORKING-STORAGE SECTION.
 
 PROCEDURE DIVISION.
 
-* functions can be called inline
+* --------------------------------------------------
+* TypeCobol-style function call
 MOVE FUNCTION ValidateDateFormat (caller-date caller-format) TO caller-result
-* procedures must be called using a TypeCobol-style call
+* --------------------------------------------------
+* TypeCobol-style procedure call
 CALL ValidateDateFormat INPUT caller-date caller-format
                        OUTPUT caller-result caller-actual
 END-CALL
-
-* functions can be called using a COBOL-style call, too
+* --------------------------------------------------
+* COBOL-style function call
 CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
                                 SomeCOBOLBOOL-value
 END-CALL
-* procedures can be called using a COBOL-style call, too
+* --------------------------------------------------
+* COBOL-style procedure call
 CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
                                 SomeCOBOLBOOL-value caller-actual
 END-CALL
-
+* --------------------------------------------------
 .
 
 END PROGRAM CALLER.
@@ -361,10 +364,11 @@ LOCAL-STORAGE SECTION.
     88 ValidateDateFormat-1-RESULT-false VALUE ‘F’.
 
 PROCEDURE DIVISION.
-
+* --------------------------------------------------
+* TypeCobol-style function call
 * TCRFUN_CODEGEN_PROCFUN_CALL
 CALL ValidateDateFormat-1 USING caller-date caller-format
-                                ValidateDateFormat-1-RESULT *> TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
+     ValidateDateFormat-1-RESULT *> TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
     RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
 END-CALL
 * TCRFUN_CODEGEN_PROCFUN_IF
@@ -375,6 +379,8 @@ ELSE
 END-IF
 * TCRFUN_CODEGEN_PROCFUN_STATEMENT
 MOVE ValidateDateFormat-1-RESULT-value TO caller-result-value
+* --------------------------------------------------
+* TypeCobol-style procedure call
 * TCRFUN_CODEGEN_PROCFUN_CALL
 CALL ValidateDateFormat-2 USING caller-date caller-format caller-result-value caller-actual
     RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
@@ -385,15 +391,18 @@ IF ErrorCodePrimary = '0000'
 ELSE
     PERFORM ManageErrors *> TCRFUN_CODEGEN_ERROR_PARAGRAPH
 END-IF
-
+* --------------------------------------------------
+* COBOL-style function call
 * TODO COBOL-style functions or procedure calls are left unmodified
 CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
                                 SomeCOBOLBOOL-value
 END-CALL
+* --------------------------------------------------
+* COBOL-style procedure call
 CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
                                 SomeCOBOLBOOL-value caller-actual
 END-CALL
-
+* --------------------------------------------------
 .
 
 * GENERATED CODE
