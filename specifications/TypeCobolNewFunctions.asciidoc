@@ -73,6 +73,8 @@ END PROGRAM LIBRARY.
 ----
 * [ ] **TCRFUN_LIBRARY_COPY**  +
 A library must declare the filename of a copy to be generated. This copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program by using the `COPY` directive.
+* [ ] **TCRFUN_LIBRARY_PROCEDURE_NO_USING**  +
+A library `PROCEDURE DIVISION` must not declare any `USING` clause.
 
 === Codegen
 
@@ -121,7 +123,7 @@ LINKAGE SECTION.
     05  DescriptionId PIC X(08).
       88 CallIsCopy VALUE 'YLIBCOPY'.
 
-PROCEDURE DIVISION USING CallData. *> TCRFUN_CODEGEN_PROCEDURE_USING
+PROCEDURE DIVISION USING CallData. *> TCRFUN_CODEGEN_PROCEDURE_DIVISION
 
     IF CallIsCopy *> TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR
 *     If the called function is invoked via a COPY directive,
@@ -253,7 +255,7 @@ An item allowing the library to figure out which way it is called (either from a
 ** If the library function is used through a TypeCobol function call, this item must be an array containing one element for each function called by the caller program.
 * [x] **TCRFUN_CODEGEN_CALLS_ARRAY**  +
 An array containing all functions used by the caller (either from the current library or from others) must be generated in `LINKAGE SECTION`.
-* [x] **TCRFUN_CODEGEN_PROCEDURE_USING**  +
+* [x] **TCRFUN_CODEGEN_PROCEDURE_DIVISION**  +
 `PROCEDURE DIVISION` is modified by the addition of the `USING CallData` directive.  +
 `CallData` let the library know if it is called either TypeCobol-style or via a COPY directive.
 * [x] **TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR**  +
