@@ -3,6 +3,17 @@ This page describes how to:
 * declare public functions or procedures in a "public library" file called `LIBRARY.cbl`
 * call these public functions or procedures from a program called `CALLER.cbl`
 
+This page describes many rules regarding function or procedure declaration.
+All these rules begin with **TCRFUN_**.
+Procedure or function codegen rules begin with **TCRFUN_CODEGEN_**.
+
+Such rules are written with one of the following 2 formats:
+
+* [x] **RULE NAME**   +
+Description of a rule which specification was validated, and fully implemented.
+* [ ] **RULE NAME**   +
+Description of a rule which specification was not yet validated, or that is yet unimplemented.
+
 == Declaration
 
 === Syntax
@@ -19,10 +30,8 @@ DATA DIVISION.
 WORKING-STORAGE SECTION.
 *    nothing here
 
-PROCEDURE DIVISION.
-*    this is a library file, so don't put anything here
-*    excepted function or procedure declarations
-.
+PROCEDURE DIVISION.  *> TCRFUN_PROCEDURE_NO_USING
+* TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY
 
 *    function declaration
 *    - cannot have any OUTPUT or INOUT parameter
@@ -75,6 +84,8 @@ END PROGRAM LIBRARY.
 A library must declare the filename of a copy to be generated. This copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program by using the `COPY` directive.
 * [ ] **TCRFUN_LIBRARY_PROCEDURE_NO_USING**  +
 A library `PROCEDURE DIVISION` must not declare any `USING` clause.
+* [x] **TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY**  +
+If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. You can only declare `PUBLIC` procedure or functions inside this `PROCEDURE DIVISION`.
 
 === Codegen
 
