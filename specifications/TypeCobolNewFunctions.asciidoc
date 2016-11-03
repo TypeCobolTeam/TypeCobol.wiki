@@ -276,7 +276,7 @@ This conditional behaviour is implemented using `CallData` and must be generated
 The `FctList-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
 * [x] **TCRFUN_CODEGEN_COPY_BEHAVIOUR**  +
 The `Copy-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
-* [x] **TCRFUN_CODEGEN_COPY**  +
+* [ ] **TCRFUN_CODEGEN_COPY**  +
 At the same time the output COBOL program is generated from the input TypeCobol library file,
 a second output COBOL file must be generated.
 The name of this second file is given by the **TCRFUN_LIBRARY_COPY** rule.
