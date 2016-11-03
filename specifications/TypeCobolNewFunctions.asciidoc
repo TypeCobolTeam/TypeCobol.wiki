@@ -153,9 +153,9 @@ PROCEDURE DIVISION USING CallData. *> TCRFUN_CODEGEN_PROCEDURE_DIVISION
 Copy-Process-Mode. *> TCRFUN_CODEGEN_COBOL_BEHAVIOUR
     SET ADDRESS OF FCT TO ADDRESS OF CallData
 
-    SET FCT-ValidateFormat-1  TO ENTRY 'F0000001'
-    SET FCT-GetCurrentDate-1  TO ENTRY 'F0000002'
-    SET FCT-ValidateFormat-2  TO ENTRY 'F0000003'
+    SET FCT-ValidateFormat-01  TO ENTRY 'F0000001'
+    SET FCT-GetCurrentDate-01  TO ENTRY 'F0000002'
+    SET FCT-ValidateFormat-02  TO ENTRY 'F0000003'
     .
 
 FctList-Process-Mode. *> TCRFUN_CODEGEN_TYPECOBOL_BEHAVIOUR
@@ -276,8 +276,32 @@ This conditional behaviour is implemented using `CallData` and must be generated
 The `FctList-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
 * [x] **TCRFUN_CODEGEN_COPY_BEHAVIOUR**  +
 The `Copy-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
+* [ ] **TCRFUN_CODEGEN_COPY**  +
+At the same time the output COBOL program is generated from the input TypeCobol library file,
+a second output COBOL file must be generated.
+The name of this second file is given by the **TCRFUN_LIBRARY_COPY** rule.
+This second file is a COBOL copy.
+It allows calling all TypeCobol `PUBLIC` functions of the input library from a standard COBOL program
+by declaring a group item containing:
+** first, the copy name ;
+** then, all data items referenced in the `Copy-Process-Mode` paragraph
+(defined by the **TCRFUN_CODEGEN_COPY_BEHAVIOUR** rule).
+** last, a memory span of a size equal to **TODO**
 
-
+According to the current example, the contents of the copy file are as follows:
+[[call_syntax]]
+[source,cobol]
+.YLIBCOPY.cbl
+----
+01  :YLIBCOPY:.                                                        
+    02                         PIC X(08) VALUE 'YLIBCOPY'.             
+    02                         PIC X(03) VALUE '000'.                  
+    02 :YLIBCOPY:-FunctionPointers.                                    
+        05 :YLIBCOPY:-ValidateFormat-01   PROCEDURE-POINTER VALUE NULL.
+        05 :YLIBCOPY:-GetCurrentDate-01   PROCEDURE-POINTER VALUE NULL.
+        05 :YLIBCOPY:-ValidateFormat-02   PROCEDURE-POINTER VALUE NULL.
+        05 :YLIBCOPY:-Reserve   PIC X(361).  
+----
 
 
 == Invocation
@@ -319,13 +343,13 @@ CALL ValidateDateFormat INPUT caller-date caller-format
 END-CALL
 * --------------------------------------------------
 * COBOL-style function call
-CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
-                                SomeCOBOLBOOL-value
+CALL ValidateDateFormat-01 USING SomeCOBOLDate caller-format
+                                 SomeCOBOLBOOL-value
 END-CALL
 * --------------------------------------------------
 * COBOL-style procedure call
-CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
-                                SomeCOBOLBOOL-value caller-actual
+CALL ValidateDateFormat-02 USING SomeCOBOLDate caller-format
+                                 SomeCOBOLBOOL-value caller-actual
 END-CALL
 * --------------------------------------------------
 .
@@ -355,9 +379,9 @@ WORKING-STORAGE SECTION.
     88 caller-result            VALUE ‘T’.
     88 caller-result-false      VALUE ‘F’.
 * TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
-01  ValidateDateFormat-1-RESULT-value   PIC X VALUE LOW-VALUE.
-    88 ValidateDateFormat-1-RESULT            VALUE ‘T’.
-    88 ValidateDateFormat-1-RESULT-false      VALUE ‘F’.
+01  ValidateDateFormat-01-RESULT-value   PIC X VALUE LOW-VALUE.
+    88 ValidateDateFormat-01-RESULT            VALUE ‘T’.
+    88 ValidateDateFormat-01-RESULT-false      VALUE ‘F’.
 * TypeCobol types mimicked for COBOL-specific examples
 01  SomeCOBOLDate.
     02 YYYY PIC 9(4).
@@ -372,16 +396,16 @@ LOCAL-STORAGE SECTION.
     05 ErrorCodePrimary     PIC X(04).
       88 ErrorCodeOK        VALUE '0000'.
     05 ErrorCodeSecondary   PIC X(04).
-01  ValidateDateFormat-1-RESULT-value PIC X VALUE LOW-VALUE.
-    88 ValidateDateFormat-1-RESULT VALUE ‘T’.
-    88 ValidateDateFormat-1-RESULT-false VALUE ‘F’.
+01  ValidateDateFormat-01-RESULT-value PIC X VALUE LOW-VALUE.
+    88 ValidateDateFormat-01-RESULT VALUE ‘T’.
+    88 ValidateDateFormat-01-RESULT-false VALUE ‘F’.
 
 PROCEDURE DIVISION.
 * --------------------------------------------------
 * TypeCobol-style function call
 * TCRFUN_CODEGEN_PROCFUN_CALL
-CALL ValidateDateFormat-1 USING caller-date caller-format
-     ValidateDateFormat-1-RESULT *> TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
+CALL ValidateDateFormat-01 USING caller-date caller-format
+     ValidateDateFormat-01-RESULT *> TCRFUN_CODEGEN_FUNCTION_RETURNING_PARAMETER
     RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
 END-CALL
 * TCRFUN_CODEGEN_PROCFUN_IF
@@ -391,11 +415,11 @@ ELSE
     PERFORM ManageErrors *> TCRFUN_CODEGEN_ERROR_PARAGRAPH
 END-IF
 * TCRFUN_CODEGEN_PROCFUN_STATEMENT
-MOVE ValidateDateFormat-1-RESULT-value TO caller-result-value
+MOVE ValidateDateFormat-01-RESULT-value TO caller-result-value
 * --------------------------------------------------
 * TypeCobol-style procedure call
 * TCRFUN_CODEGEN_PROCFUN_CALL
-CALL ValidateDateFormat-2 USING caller-date caller-format caller-result-value caller-actual
+CALL ValidateDateFormat-02 USING caller-date caller-format caller-result-value caller-actual
     RETURNING ErrorCode *> TCRFUN_CODEGEN_PROCFUN_RETURNING_ERROR
 END-CALL
 * TCRFUN_CODEGEN_PROCFUN_IF
@@ -407,13 +431,13 @@ END-IF
 * --------------------------------------------------
 * COBOL-style function call
 * TODO COBOL-style functions or procedure calls are left unmodified
-CALL ValidateDateFormat-1 USING SomeCOBOLDate caller-format
-                                SomeCOBOLBOOL-value
+CALL ValidateDateFormat-01 USING SomeCOBOLDate caller-format
+                                 SomeCOBOLBOOL-value
 END-CALL
 * --------------------------------------------------
 * COBOL-style procedure call
-CALL ValidateDateFormat-2 USING SomeCOBOLDate caller-format
-                                SomeCOBOLBOOL-value caller-actual
+CALL ValidateDateFormat-02 USING SomeCOBOLDate caller-format
+                                 SomeCOBOLBOOL-value caller-actual
 END-CALL
 * --------------------------------------------------
 .
