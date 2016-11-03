@@ -98,7 +98,7 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
     * __TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY__ If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why**
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
-* __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration. Character `.` can still be put after each parameter description. **TODO: need to check if we need `.` everywhere because of COBOL 85 grammar**
+* __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration.
 
 * __TCRFUN_NO_DOT_AFTER_VISIBILITY__ There is no dot after function or procedure visibility.
 
