@@ -276,7 +276,7 @@ This conditional behaviour is implemented using `CallData` and must be generated
 The `FctList-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
 * [x] **TCRFUN_CODEGEN_COPY_BEHAVIOUR**  +
 The `Copy-Process-Mode` paragraph must be generated in the `PROCEDURE DIVISION`.
-* [ ] **TCRFUN_CODEGEN_COPY**  +
+* [x] **TCRFUN_CODEGEN_COPY**  +
 At the same time the output COBOL program is generated from the input TypeCobol library file,
 a second output COBOL file must be generated.
 The name of this second file is given by the **TCRFUN_LIBRARY_COPY** rule.
@@ -284,9 +284,10 @@ This second file is a COBOL copy.
 It allows calling all TypeCobol `PUBLIC` functions of the input library from a standard COBOL program
 by declaring a group item containing:
 ** first, the copy name ;
+** second, the library version number ;
 ** then, all data items referenced in the `Copy-Process-Mode` paragraph
-(defined by the **TCRFUN_CODEGEN_COPY_BEHAVIOUR** rule).
-** last, a memory span of a size equal to **TODO**
+(defined by the **TCRFUN_CODEGEN_COPY_BEHAVIOUR** rule) ;
+** last, a memory span of a size equal to `427 -8 -3 -8×<number of PUBLIC functions>` (or `0`, if there are more than 42 `PUBLIC` functions).
 
 According to the current example, the contents of the copy file are as follows:
 [[call_syntax]]
@@ -300,7 +301,7 @@ According to the current example, the contents of the copy file are as follows:
         05 :YLIBCOPY:-ValidateFormat-01   PROCEDURE-POINTER VALUE NULL.
         05 :YLIBCOPY:-GetCurrentDate-01   PROCEDURE-POINTER VALUE NULL.
         05 :YLIBCOPY:-ValidateFormat-02   PROCEDURE-POINTER VALUE NULL.
-        05 :YLIBCOPY:-Reserve   PIC X(361).  
+        05 :YLIBCOPY:-Reserve   PIC X(392).  
 ----
 
 
