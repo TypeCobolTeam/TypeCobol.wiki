@@ -51,7 +51,7 @@ Example of TYPEDEF and TYPE use :
  
 
 
-1\.  `TYPEDEF` clause must immediately follow type-name.
+1\.  __TCTYPE_TYPEDEF_AFTER_NAME__ `TYPEDEF` clause must immediately follow type-name.
 *(source page 290 of ISO Cobol 2014)*  
 
 i.e.
@@ -61,7 +61,7 @@ i.e.
 ```
 
 
-2\. `TYPEDEF` clause can only be used for level `01` entries
+2\. __TCTYPE_TYPEDEF_ONLY_LVL01__ `TYPEDEF` clause can only be used for level `01` entries
 *(source page 290 of ISO Cobol 2014)* 
 
 ```cobol
@@ -72,7 +72,7 @@ i.e.
 ```
 
 
-3\. Type-name can be an elementary or group item; for group-items all subordinate items of the group are part of the type declaration
+3\. __TCTYPE_DECLARATION__ Type-name can be an elementary or group item; for group-items all subordinate items of the group are part of the type declaration
 
 ```cobol
    01 NEW-TYPE TYPEDEF.                  >> is correct
@@ -82,8 +82,8 @@ i.e.
 
 
 4\. `TYPEDEF` clause cannot be specified in the same data description entry as following entries
- 1. `EXTERNAL`
- 2. `REDEFINES`  (**TCTYPE_NO_REDEFINES_IF_STRONG**)
+ 1. __TCTYPE_NO_EXTERNAL__ `EXTERNAL`
+ 2. __TCTYPE_NO_REDEFINES__ `REDEFINES`  (**TCTYPE_NO_REDEFINES_IF_STRONG**)
 
 *(source page 289-290 of ISO Cobol 2014)* 
 
@@ -99,9 +99,9 @@ i.e.
 ```
 
 
-5\. `TYPEDEF` clause can only be specified in the `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE`, or `FILE` sections of a program.
+5\. __TCTYPE_TYPEDEF_LOCATION__ `TYPEDEF` clause can only be specified in the `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE`, or `FILE` sections of a program.
 
-6\. If the `TYPEDEF` clause is specified with the `GLOBAL` clause, the scope of the `GLOBAL` clause applies to the type-name, and to any data items subordinate to the type-name. The `GLOBAL` attribute is not acquired by a data item that is defined using a global type-name within a `TYPE` clause
+6\. __TCTYPE_GLOBAL_TYPEDEF__ If the `TYPEDEF` clause is specified with the `GLOBAL` clause, the scope of the `GLOBAL` clause applies to the type-name, and to any data items subordinate to the type-name. The `GLOBAL` attribute is not acquired by a data item that is defined using a global type-name within a `TYPE` clause
 
 ```cobol
  ID Division.                   
@@ -132,8 +132,8 @@ OBJECT-COMPUTER. IBM-3090.
   End Program PR.
 ```
   7\. Group items can be strongly or weakly typed. A typed group item is strongly typed in any of the following cases:
-  1. The item is described with a `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
-  2. The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
+  1. __TCTYPE_GROUP_TYPED__ The item is described with a `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
+  2. __TCTYPE_ITEM_UNDER_STRONG_TYPE__ The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
 *(source page 132 of ISO Cobol 2014)* 
 
 ```cobol
@@ -147,7 +147,7 @@ OBJECT-COMPUTER. IBM-3090.
                                also strongly typed as subordinate of a strong group item.
 ```
 
-8\. Elementary items cannot be strongly typed.
+8\. __TCTYPE_NO_ELEMENTARY_STRONG__ Elementary items cannot be strongly typed.
 
 *(source page 132 of ISO Cobol 2014)* 
 
@@ -158,7 +158,7 @@ OBJECT-COMPUTER. IBM-3090.
 ```
 
 
-9\. The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
+9\. __TCTYPE_STRONG_NO_VALUE__ The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
 a conditional variable. 
 
 *(source page 807 of ISO Cobol 2014)* 
@@ -227,7 +227,7 @@ element of the operand of a VALIDATE statement.
 *(source page 807 of ISO Cobol 2014)* 
 
 
-12\. A strongly-typed group item can be compared only with another strongly-typed group item of the same type. 
+12\. __TCTYPE_STRONG_COMPARE__ A strongly-typed group item can be compared only with another strongly-typed group item of the same type. 
 *(source page 807 of ISO Cobol 2014)* 
  1. A strongly typed receiving variable of a move statement can only receive value from a variable of the same type.
     ```cobol
@@ -242,7 +242,3 @@ element of the operand of a VALIDATE statement.
      `move MyDate1             to MyDate2`  It's allowed because MyDate1 is of the same type as MyDate2
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
-
-<a name="codegen"/>
-## Code generation
-__TODO__
