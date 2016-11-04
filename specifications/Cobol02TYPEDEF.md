@@ -210,7 +210,7 @@ PROCEDURE DIVISION
 
 
 
-11\. A strongly-typed group item may be referenced as a receiving operand only in one of the following:
+11\. __TCTYPE_LIMITED_STRONG_RECEIVER__ A strongly-typed group item may be referenced as a receiving operand only in one of the following:
   1. a program, function or method activation as a formal parameter or returning item
   2. an INITIALIZE statement
   3. A MOVE statement
