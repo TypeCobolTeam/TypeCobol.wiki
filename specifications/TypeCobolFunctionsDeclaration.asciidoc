@@ -67,16 +67,16 @@ INOUT <parameter-name>+
 OUTPUT <parameter-name>+
 ----
 
-* [ ] **TCRFUN_CALL_PARAMETER_ORDER**  +
+* [x] **TCRFUN_CALL_PARAMETER_ORDER**  +
   During a procedure invocation, parameters are always used in the same order they are declared in the corresponding procedure:
   1. First, all `INPUT` parameters (if any)
   2. Second, all `INOUT` parameters (if any)
   3. Third, all `OUTPUT` parameters (if any)
-* [ ] **TCRFUN_CALL_INPUT_BY**   +
+* [x] **TCRFUN_CALL_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
   This distinction is made for a given parameter using the _SHARING MODE_ clause.
   If the _SHARING MODE_ clause is omitted, the corresponding parameter is passed by reference.
-* [ ] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
+* [x] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
   The _SHARING MODE_ clause cannot be specified.
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
