@@ -48,9 +48,9 @@ END-CALL?
 ----
 INPUT < <SENDING MODE clause>? <parameter-name> >+
 ----
-[[sendingmode_clause_syntax]]
+[[sharingmode_clause_syntax]]
 [source,cobol]
-._SENDING MODE_ clause syntax
+._SHARING MODE_ clause syntax
 ----
 BY? <CONTENT | REFERENCE | VALUE>
 ----
@@ -74,11 +74,11 @@ OUTPUT <parameter-name>+
   3. Third, all `OUTPUT` parameters (if any)
 * [ ] **TCRFUN_CALL_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
-  This distinction is made for a given parameter using the _SENDING MODE_ clause.
-  If the _SENDING MODE_ clause is omitted, the corresponding parameter is passed by reference.
+  This distinction is made for a given parameter using the _SHARING MODE_ clause.
+  If the _SHARING MODE_ clause is omitted, the corresponding parameter is passed by reference.
 * [ ] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
-  The _SENDING MODE_ clause cannot be specified.
+  The _SHARING MODE_ clause cannot be specified.
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 * [ ] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
   The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
