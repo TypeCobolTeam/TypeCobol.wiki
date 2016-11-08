@@ -33,7 +33,7 @@ Description of a rule which specification was not yet validated, or that is yet 
 
 [[procedure_invocation_syntax]]
 [source,cobol]
-.Function or procedure invocation syntax
+.Procedure invocation syntax
 ----
 CALL <procedure-name>
     <INPUT clause>?
@@ -44,25 +44,25 @@ END-CALL?
 
 [[input_clause_syntax]]
 [source,cobol]
-.INPUT clause syntax
+._INPUT_ clause syntax
 ----
-INPUT < <PASS BY clause>? <parameter-name> >+
+INPUT < <SENDING MODE clause>? <parameter-name> >+
 ----
-[[passby_clause_syntax]]
+[[sendingmode_clause_syntax]]
 [source,cobol]
-.PASS BY clause syntax
+._SENDING MODE_ clause syntax
 ----
 BY? <CONTENT | REFERENCE | VALUE>
 ----
 [[inout_clause_syntax]]
 [source,cobol]
-.INOUT clause syntax
+._INOUT_ clause syntax
 ----
 INOUT <parameter-name>+
 ----
 [[output_clause_syntax]]
 [source,cobol]
-.OUTPUT clause syntax
+._OUTPUT_ clause syntax
 ----
 OUTPUT <parameter-name>+
 ----
@@ -74,11 +74,11 @@ OUTPUT <parameter-name>+
   3. Third, all `OUTPUT` parameters (if any)
 * [ ] **TCRFUN_CALL_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
-  This distinction is made for a given parameter using the PASS BY clause.
-  If the PASS BY clause is omitted, the corresponding parameter is passed by reference.
+  This distinction is made for a given parameter using the _SENDING MODE_ clause.
+  If the _SENDING MODE_ clause is omitted, the corresponding parameter is passed by reference.
 * [ ] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
-  The PASS BY clause cannot be specified.
+  The _SENDING MODE_ clause cannot be specified.
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 * [ ] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
   The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
