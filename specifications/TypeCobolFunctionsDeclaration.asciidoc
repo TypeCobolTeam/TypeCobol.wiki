@@ -25,15 +25,15 @@ Description of a rule which specification was not yet validated, or that is yet 
 
 == Invocation
 
-=== Function invocation
+=== Function-only invocation
 
 *TODO*
 
-=== Procedure invocation
+=== Procedure-only invocation
 
 [[procedure_invocation_syntax]]
 [source,cobol]
-.Procedure invocation syntax
+.Function or procedure invocation syntax
 ----
 CALL <procedure-name>
     <INPUT clause>?
@@ -68,24 +68,23 @@ OUTPUT <parameter-name>+
 ----
 
 * [ ] **TCRFUN_CALL_PARAMETER_ORDER**  +
-  During a procedure or function invocation, parameters are always used in the same order they are declared in the corresponding procedure or function:
+  During a procedure invocation, parameters are always used in the same order they are declared in the corresponding procedure:
   1. First, all `INPUT` parameters (if any)
   2. Second, all `INOUT` parameters (if any)
   3. Third, all `OUTPUT` parameters (if any)
-  4. Last, the `RETURNING` parameter (if any)
 * [ ] **TCRFUN_CALL_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
   This distinction is made for a given parameter using the PASS BY clause.
   If the PASS BY clause is omitted, the corresponding parameter is passed by reference.
 * [ ] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
-  `INOUT` and `OUTPUT` parameters are passed by reference.
+  `INOUT`,`OUTPUT` parameters are passed by reference.
   The PASS BY clause cannot be specified.
-  In other words, `BY REFERENCE` is always implied for `INOUT` and `OUTPUT` parameters.
+  In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 * [ ] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
-  The number of parameters provided on each function or procedure call must match the number of parameters of at least one declared function or procedure of the same name.
+  The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
 * [ ] **TCRFUN_MATCH_PARAMETERS_TYPE**  +
-  The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given function or procedure call must match the type of all parameters of at least one declared function or procedure of the same name.
+  The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the type of all parameters of at least one declared procedure of the same name.
 * [ ] **TCRFUN_MATCH_PARAMETERS_SIZE**  +
-  The logical size (without any concern about comp-*) of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given function or procedure call must match the logical size of all parameters of at least one declared function or procedure of the same name.
+  The logical size (without any concern about comp-*) of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the logical size of all parameters of at least one declared procedure of the same name.
 * [ ] **TCRFUN_MATCH_PARAMETERS_COMPRESSION**  +
-  The physical compression of all `INPUT`,`INOUT` parameters provided on a given function or procedure call must match the physical compression (same comp-* between caller and callee) of all parameters of at least one declared function or procedure of the same name.
+  The physical compression of all `INPUT`,`INOUT` parameters provided on a given procedure call must match the physical compression (same comp-* between caller and callee) of all parameters of at least one declared procedure of the same name.
