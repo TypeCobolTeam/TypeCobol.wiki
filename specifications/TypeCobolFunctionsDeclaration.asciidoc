@@ -1,0 +1,26 @@
+﻿This pages describes how to:
+
+* declare functions
+* declare procedures
+
+This page describes many rules regarding function or procedure declaration.
+All these rules begin with **TCRFUN_**.
+
+Such rules are written with one of the following 2 formats:
+
+* [x] **RULE NAME**   +
+Description of a rule which specification was validated, and fully implemented.
+* [ ] **RULE NAME**   +
+Description of a rule which specification was not yet validated, or that is yet unimplemented.
+
+== Declaration
+
+=== Function declaration
+
+*TODO*
+
+=== Procedure declaration
+
+*TODO*
+
+
