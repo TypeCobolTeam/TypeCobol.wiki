@@ -39,7 +39,7 @@ CALL <procedure-name>
     <INPUT clause>?
     <INOUT clause>?
     <OUTPUT clause>?
-END-CALL
+END-CALL?
 ----
 
 [[input_clause_syntax]]
