@@ -82,6 +82,14 @@ OUTPUT <parameter-name>+
   `INPUT` parameters can be passed by content, by reference or by value.
   This distinction is made for a given parameter using the _SHARING MODE_ clause.
   If the _SHARING MODE_ clause is omitted, the corresponding parameter is passed by reference.
+
+
+ SMEDILE: No, the standard Cobol 85 behavior is:
+  If the _SHARING MODE_ clause is omitted, the SHARING_MODE of the previous parameter is used.
+  If there is no previous parameter, then "By reference" is assumed
+
+
+
 [[TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE]]
 * [x] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
