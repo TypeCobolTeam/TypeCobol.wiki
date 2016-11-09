@@ -71,27 +71,35 @@ INOUT <parameter-name>+
 OUTPUT <parameter-name>+
 ----
 
+[[TCRFUN_CALL_PARAMETER_ORDER]]
 * [x] **TCRFUN_CALL_PARAMETER_ORDER**  +
   During a procedure invocation, parameters are always used in the same order they are declared in the corresponding procedure:
   1. First, all `INPUT` parameters (if any)
   2. Second, all `INOUT` parameters (if any)
   3. Third, all `OUTPUT` parameters (if any)
+[[TCRFUN_CALL_INPUT_BY]]
 * [x] **TCRFUN_CALL_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
   This distinction is made for a given parameter using the _SHARING MODE_ clause.
   If the _SHARING MODE_ clause is omitted, the corresponding parameter is passed by reference.
+[[TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE]]
 * [x] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
   The _SHARING MODE_ clause cannot be specified.
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
+[[TCRFUN_MATCH_PARAMETERS_NUMBER]]
 * [x] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
   The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
+[[TCRFUN_MATCH_PARAMETERS_TYPE]]
 * [x] **TCRFUN_MATCH_PARAMETERS_TYPE**  +
   The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the type of all parameters of at least one declared procedure of the same name.
+[[TCRFUN_MATCH_PARAMETERS_SIZE]]
 * [ ] **TCRFUN_MATCH_PARAMETERS_SIZE**  +
   The logical size (without any concern about comp-*) of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the logical size of all parameters of at least one declared procedure of the same name.
+[[TCRFUN_MATCH_PARAMETERS_COMPRESSION]]
 * [ ] **TCRFUN_MATCH_PARAMETERS_COMPRESSION**  +
   The physical compression of all `INPUT`,`INOUT` parameters provided on a given procedure call must match the physical compression (same comp-* between caller and callee) of all parameters of at least one declared procedure of the same name.
+[[TCRFUN_EMPTY_CALL]]
 * [x] **TCRFUN_EMPTY_CALL**  +
   A `CALL` statement that has none of the `USING`, `INPUT`, `INOUT`, `OUTPUT` or `RETURNING` clauses is recognized as:
 ** a procedure invocation if there is a procedure declared with no `INPUT`, `INOUT` or `OUTPUT` parameter visible in the current scope ;
