@@ -9,9 +9,13 @@ All these rules begin with **TCRFUN_**.
 Such rules are written with one of the following 2 formats:
 
 * [x] **RULE NAME**   +
-Description of a rule which specification was validated, and fully implemented.
+Description of a rule which specification was validated.
 * [ ] **RULE NAME**   +
-Description of a rule which specification was not yet validated, or that is yet unimplemented.
+Description of a rule which specification was not yet validated.
+It can thus change in the future:
+the rule can be renamed,
+it can be formulated differently,
+or it can be simply deleted (being replaced by other rules or just cancelled).
 
 == Declaration
 
@@ -80,15 +84,15 @@ OUTPUT <parameter-name>+
   `INOUT`,`OUTPUT` parameters are passed by reference.
   The _SHARING MODE_ clause cannot be specified.
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
-* [ ] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
+* [x] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
   The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
-* [ ] **TCRFUN_MATCH_PARAMETERS_TYPE**  +
+* [x] **TCRFUN_MATCH_PARAMETERS_TYPE**  +
   The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the type of all parameters of at least one declared procedure of the same name.
 * [ ] **TCRFUN_MATCH_PARAMETERS_SIZE**  +
   The logical size (without any concern about comp-*) of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the logical size of all parameters of at least one declared procedure of the same name.
 * [ ] **TCRFUN_MATCH_PARAMETERS_COMPRESSION**  +
   The physical compression of all `INPUT`,`INOUT` parameters provided on a given procedure call must match the physical compression (same comp-* between caller and callee) of all parameters of at least one declared procedure of the same name.
-* [ ] **TCRFUN_EMPTY_CALL**  +
+* [x] **TCRFUN_EMPTY_CALL**  +
   A `CALL` statement that has none of the `USING`, `INPUT`, `INOUT`, `OUTPUT` or `RETURNING` clauses is recognized as:
 ** a procedure invocation if there is a procedure declared with no `INPUT`, `INOUT` or `OUTPUT` parameter visible in the current scope ;
 ** a function invocation if there is a function declared with no `INPUT` or `RETURNING` parameter visible in the current scope ;
