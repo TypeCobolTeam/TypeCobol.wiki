@@ -95,7 +95,6 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 * __TCRFUN_NO_DEFAULT_ACCESS_MODIFIER__ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
-    * __TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY__ If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. Instead, all the code inside this `PROCEDURE DIVISION` must be put inside procedures or functions declaration. This ensures the only way to use your code is through a `PUBLIC` procedure or function. **TODO Explain why/document it, make a link to the page that explains why**
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
 * __TCRFUN_DOTS__ A `.` is mandatory only after the parameters and return-code declaration.
