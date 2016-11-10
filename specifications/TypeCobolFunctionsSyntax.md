@@ -123,9 +123,10 @@ Lists of _input_, _inout_ and _output_ parameters can contain 0 to N parameters.
   * The list of _inout_ parameters can be empty. In this case, the procedure takes no _inout_ parameters and `INOUT` keyword must not be used.
   * The list of _output_ parameters can be empty. In this case, the procedure takes no _output_ parameters and `OUTPUT` keyword must not be used.
 
-* __TCRFUN_NO_INOUT_OR_INPUT_FOR_FUNCTIONS__ A function cannot have inout or output parameters.
+* __TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS__
+  A function can only declare _input_ parameters (using the `INPUT` clause) and one _returning_ parameter (using the `RETURNING` clause). A function cannot declare _inout_ or _output_ parameters.
 
-* __TCRFUN_NO_RETURNING_FOR_PROCEDURES__ A procedure cannot have a returning parameter.
+* __TCRFUN_NO_RETURNING_FOR_PROCEDURES__ A procedure cannot have a _returning_ parameter.
 
 * __TCRFUN_0_TO_1_RETURNING_PARAMETER__ A function has exactly one returning parameter. The declaration of returning parameter is mandatory, but it can be omitted (`RETURNING OMITTED`).
 
