@@ -104,25 +104,29 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 * __TCRFUN_NO_CALL_TO_ENCLOSING_PROGRAM__ A function or procedure cannot call a paragraph or section of the enclosing program.
 
 ### Parameters description (input, inout, output and returning):
-__TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, inout, output, returning.
+* __TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, inout, output, returning.
 
-__TCRFUN_PARAMETER_DESCRIPTION__ A parameter description must contains the following:
-* a parameter name (ex: `dateToConvert`)
-* either one `PICTURE` clause or one `TYPE` clause
-* Restrictions:
-  - No level descriptor, except for level `88`. Level `01` is implied in all cases when `88` is not present.
-  - No `REDEFINES`
-  - No `RENAMES`
-  - Neither `FILLER` nor unnamed variables
-  - Neither `GLOBAL` nor `EXTERNAL`
-  - Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
+* __TCRFUN_PARAMETER_DESCRIPTION__ A parameter description must contains the following:
+  * a parameter name (ex: `dateToConvert`)
+  * either one `PICTURE` clause or one `TYPE` clause
+  * Restrictions:
+    - No level descriptor, except for level `88`. Level `01` is implied in all cases when `88` is not present.
+    - No `REDEFINES`
+    - No `RENAMES`
+    - Neither `FILLER` nor unnamed variables
+    - Neither `GLOBAL` nor `EXTERNAL`
+    - Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
-* __TCRFUN_0_TO_N_PARAMETERS__ Lists of `INPUT`, `INOUT` and `OUTPUT` parameters can contains 0 to N parameters.
-  * The list of input parameters can be empty. In this case, the function/procedure takes no input parameters and the `INPUT` keyword can be omitted.
-  * The list of inout parameters can be empty. In this case, the procedure takes no inout parameters and `INOUT` keyword can be omitted.
-  * The list of output parameters can be empty. In this case, the procedure takes no output parameters and `OUTPUT` keyword can be omitted.
+* __TCRFUN_0_TO_N_PARAMETERS__
+Lists of _input_, _inout_ and _output_ parameters can contain 0 to N parameters.
+  * The list of _input_ parameters can be empty. In this case, the function/procedure takes no _input_ parameters and the `INPUT` keyword must not be used.
+  * The list of _inout_ parameters can be empty. In this case, the procedure takes no _inout_ parameters and `INOUT` keyword must not be used.
+  * The list of _output_ parameters can be empty. In this case, the procedure takes no _output_ parameters and `OUTPUT` keyword must not be used.
+
 * __TCRFUN_NO_INOUT_OR_INPUT_FOR_FUNCTIONS__ A function cannot have inout or output parameters.
+
 * __TCRFUN_NO_RETURNING_FOR_PROCEDURES__ A procedure cannot have a returning parameter.
+
 * __TCRFUN_0_TO_1_RETURNING_PARAMETER__ A function has exactly one returning parameter. The declaration of returning parameter is mandatory, but it can be omitted (`RETURNING OMITTED`).
 
 * __TCRFUN_NO_COPY_IN_PARAMETERS__ The `COPY` keyword is forbidden inside parameters declaration.
