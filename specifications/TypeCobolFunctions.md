@@ -45,7 +45,7 @@ The program containing a given **function/procedure** call.
 The program containing a given **function/procedure** definition.
 
 #### Namespaces
-TypeCobol [[namespaces|TypeCobolNamespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
+TypeCobol [[namespaces|Namespaces]] are structured as hierarchies to allow reuse of names in different contexts. 
 They group **functions/procedures** around a particular functionality and avoid name collisions.
 #### Standard library
 TypeCobol provides out-of-the box, ready for production functions and procedures via it standard library.

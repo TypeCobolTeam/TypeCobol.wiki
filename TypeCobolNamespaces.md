@@ -1,1 +1,0 @@
-__*Namespaces in TC will not be described before Version 1.1*__

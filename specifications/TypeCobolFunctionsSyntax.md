@@ -28,7 +28,7 @@ FUNCTION function-name (param1, param2, param3, ... paramN)
 This syntax is the same as the syntax for COBOL intrinsic functions and can be used in the same contexts. In particular:
   * __TCRFUN_TCFUNC_WHERE_COBOL85FUNC___ a custom function can be called as part of any statement where an COBOL 85 intrinsic function call would be acceptable. **TODO: see if we can allow intrinsic functions in more contexts than COBOL 85.**
   * __TCRFUN_OPTIONAL_FUNCTION__ the `FUNCTION` keyword is optional
-However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|TypeCobolNamespaces]].
+However, if there is any ambiguity about *function-name*, the function call must be qualified as described in [[Namespaces & imports|Namespaces]].
 
 ### Alternate call for function
 __TCRFUN_FUNC_ALLOW_CALL__ Functions can also be called like a procedure. This syntax make it easier to test the error-code.

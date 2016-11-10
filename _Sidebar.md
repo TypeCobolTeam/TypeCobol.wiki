@@ -13,7 +13,7 @@
       * [[Booleans|TypeCobolTypeBool]]
       * [[Dates|TypeCobolTypeDate]]
     * [[Procedures & Functions|TypeCobolFunctions]]
-    * [[Namespaces|TypeCobolNamespaces]]
+    * [[Namespaces|Namespaces]]
     * [[Error|TypeCobolError]] 
 * [[Detailled Rules|TypeCobolDetailledRules]] 
   * [[Syntax reference|TypeCobolSyntax]]
