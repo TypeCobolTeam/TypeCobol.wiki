@@ -44,6 +44,15 @@ end-if
 ```
 
 ##Common rules for functions and procedures calls
+
+* **TCRFUN_DECLARE_FUNCTION_OR_PROCEDURE**  
+A function is declared using the `DECLARE FUNCTION` statement.
+A procedure is declared using the `DECLARE PROCEDURE` statement.
+The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywords are omitted, the following rules apply:
+  * The nature of what is declared is decided according to the rules **TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS** and **TCRFUN_NO_RETURNING_FOR_PROCEDURES**.
+  * If the parameter list declaration uses both the `RETURNING` keyword and any of the `INOUT` or `OUTPUT` keywords, the `DECLARE` statement will be in error, as what is declared cannot be either a function or a procedure.
+  * If there are only _input_ parameters (or no parameter at all) and no _inout_, _output_ or _returning_ parameter, the `FUNCTION` keyword is assumed.
+
 * __TCRFUN_FUNC_COMMA_SEPARATOR__  You need to separate parameters with a comma (`,`).
 * __TCRFUN_INPUT_ALL_BY__ input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
 * __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ inout and output parameters can only be passed by reference.
