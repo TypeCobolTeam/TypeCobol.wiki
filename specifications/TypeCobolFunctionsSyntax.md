@@ -101,7 +101,8 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 
 * __TCRFUN_NO_DOT_AFTER_VISIBILITY__ There is no dot after function or procedure visibility.
 
-* __TCRFUN_NO_CALL_TO_ENCLOSING_PROGRAM__ A function or procedure cannot call a paragraph or section of the enclosing program.
+* __TCRFUN_NO_PERFORM_OF_ENCLOSING_PROGRAM__  
+A function or procedure cannot use any `PERFORM` statement that targets a paragraph or section of the enclosing program.
 
 ### Parameters description (input, inout, output and returning):
 * __TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, inout, output, returning.
