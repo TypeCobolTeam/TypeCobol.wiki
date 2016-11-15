@@ -85,7 +85,11 @@ END-DECLARE.
 END PROGRAM LIBRARY.
 ----
 * [ ] **TCRFUN_LIBRARY_COPY**  +
-A library must declare the filename of a copy to be generated. This copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program by using the `COPY` directive.
+A library can declare the filename of a copy to be generated. If a filename is declared, the copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program by using the `COPY` directive.  +
+If no filename is declared:
+** no copy file is generated
+** the rule **TCRFUN_CODEGEN_LIBRARY_COPY** doesn't apply
+** calling any function from this library using a `COPY` directive in a COBOL 85 program is not possible.
 * [x] **TCRFUN_LIBRARY_PROCEDURE_NO_USING**  +
 A library `PROCEDURE DIVISION` must not declare any `USING` clause.
 * [x] **TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY**  +
@@ -266,7 +270,9 @@ A condition item for whether or not the pointer array is loaded must be generate
 A copy directive using the copy name defined by **TCRFUN_LIBRARY_COPY** must be generated in `LINKAGE SECTION`.
 * [x] **TCRFUN_CODEGEN_CALL_DATA**  +
 An item allowing the library to figure out which way it is called (either from a TypeCobol function call or a COBOL `COPY` directive) must be generated in `LINKAGE SECTION`.
-** If the library function is called via a `COPY` directive, this item must contain the library name.
+** If the library function is called via a `COPY` directive, this item must contain:
+*** the copy name, if an only if it was declared (see rule **TCRFUN_LIBRARY_COPY**) ;
+*** the fixed label `'CALL FROM COBOL NOT SUPPORTED'` if no copy name was declared.
 ** If the library function is used through a TypeCobol function call, this item must be an array containing one element for each function called by the caller program.
 * [x] **TCRFUN_CODEGEN_CALLS_ARRAY**  +
 An array containing all functions used by the caller (either from the current library or from others) must be generated in `LINKAGE SECTION`.
