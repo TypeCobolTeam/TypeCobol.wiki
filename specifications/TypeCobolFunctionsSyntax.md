@@ -140,8 +140,6 @@ Lists of _input_, _inout_ and _output_ parameters can contain 0 to N parameters.
 
 * __TCRFUN_0_TO_1_RETURNING_PARAMETER__ A function has exactly one returning parameter. The declaration of returning parameter is mandatory, but it can be omitted (`RETURNING OMITTED`).
 
-* __TCRFUN_NO_COPY_IN_PARAMETERS__ The `COPY` keyword is forbidden inside parameters declaration.
-
 
 
 #### Level 88 parameter description
