@@ -11,7 +11,6 @@ Here is a list of features we would like to be implemented, grouped by milestone
 #### Do syntactic analysis \[[?](https://en.wikipedia.org/wiki/Parsing)\]
 * [x] Write a complete Cobol grammar
 * [x] Build ANTLR tokens into into code elements
-* [ ] Implement 100% of Cobol _syntactic_ errors
 
 #### Do semantic analysis
 * [x] Build an abstract syntax tree \[[?](https://en.wikipedia.org/wiki/Abstract_syntax_tree)\]
@@ -19,15 +18,14 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] Be able to resolve naming errors *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/eceb424d80fb2f8cff349b487bb7cf482500414f#diff-f42e9105a6b58cd76fdc93b890d1c7be)*
 * [x] Build a representation for Cobol types
 * [x] Be able to resolve type errors
-* [ ] Implement COBOL _semantic_ errors for most common statements
+
 
 #### Propose a Console Interface
 * [x] Parse a Cobol file to check for errors
 * [x] Convert a TypeCobol source file to a Cobol 85 file
-* [ ] Convert a TypeCobol source file to a Cobol 2002 or Cobol 85 file
 
 ## Cobol 85
-* [ ] Full Cobol 85 support (full grammar is written, but we still need to implement semantic checks)
+* [x] Full Cobol 85 grammar support (full grammar is written, but we still need to implement semantic checks)
 
 ## Cobol 2002
 * [x] Type (weaked and strong)
@@ -46,19 +44,18 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 #### Code generation
 * [x] Generate Cobol 85 code from a Cobol 2002 AST
-* [ ] Generate Cobol 2002 code from a TypeCobol AST
-* [ ] Make the generated code [[RCS|https://en.wikipedia.org/wiki/Revision_Control_System]] friendly
-* [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
 * [x] Preprocessor integration for RDz
-* [ ] vscode implementation
+
 
 
 # Milestone 2 (planned for ..when it's done) - TypeCobolEditor for Eclipse
 
 ## Incremental parsing
+
 #### Do semantic analysis
+* [ ] Implement COBOL _semantic_ errors for most common statements
 * [ ] Implement 100% of COBOL _semantic_ errors
 
 #### Run as a server to be incremental
@@ -66,6 +63,11 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Optimize data serialization
 * [ ] Define an interface for the server allowing to support all features of a modern IDE
 
+#### Code generation
+* [ ] Generate Cobol 2002 code from a TypeCobol AST
+* [ ] Make the generated code [[RCS|https://en.wikipedia.org/wiki/Revision_Control_System]] friendly
+* [ ] Make the generated code Cobol debugging friendly
 
 ## IDE integration
 * [ ] TypeCobolEditor for Eclipse
+* [ ] vscode implementation
