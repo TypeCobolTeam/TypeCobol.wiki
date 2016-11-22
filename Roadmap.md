@@ -12,6 +12,12 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] "::" operator which is used as the dot operator in modern language
     * Can't be used with arrays
 * [x] Procedures
+    *[X] Shorter syntax to declare a procedure than a sub-program
+    *[x] Control caller arguments during compilation time (partially)
+         * Control only number of arguments and their type
+    *[x] Write clearly which arguments serves as input, output or both
+    *[x] (Partially) Propose visibility mechanism: only public and private for now
+
 
 ###Code generation
 * [x] Generate Cobol 85 code from a TypeCobol source file
@@ -56,14 +62,25 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-#Version 1.0 - Beta 1 - Types, procedures/functions, error code
+#Version 1.0 - Beta 1 - Types, procedures/**functions, error code**
 ##User features
 ###TypeCobol language
 * [ ] Full support for operator "::"
+    * [ ] Operator ":::"
 * [ ] Functions support
-* [ ] Basic support for error code in function and procedures
+* [ ] Basic support for error code in function and procedures (implicit parameter)
+    * [ ] Check if caller test error code
+* [ ] Procedures and functions enhancement
+    * [ ] Control caller arguments during compilation time (Full support)
+    * [ ] Propose visibility mechanism (Full support)
+* [ ] Namespaces
 
 
+#Version 1.0 - Types, procedures/functions, error code and **namespaces**
+##User features
+###TypeCobol language
+* [ ] Namespaces
+    * [ ] Namespaces support for types, functions and procedures
 
 
 # Milestone X (planned for ..when it's done) - TypeCobolEditor for Eclipse
