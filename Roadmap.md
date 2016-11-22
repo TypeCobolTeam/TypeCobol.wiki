@@ -1,10 +1,32 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
 
-# Milestone 1 (planned for end of 2016)
+# Version 1.0 - Alpha 1 - Types and procedures (planned for end of 2016)
+##User features
 
-## Incremental parsing
 
+###TypeCobol language
+* [x] Type (weaked and strong) - specs comes from Cobol 2002
+* [x] Intrinsic type based on Cobol 2002 type:
+    * Types Date, bool
+* [x] "::" operator which is used as the dot operator in modern language
+    * Can't be used with arrays
+* [x] Procedures
+
+###Code generation
+* [x] Generate Cobol 85 code from a TypeCobol source file
+
+### IDE integration
+* [x] Preprocessor integration for RDz
+* [x] POC for integration with RTC (https://github.com/TypeCobolTeam/TypeCobolBuild)
+
+#### Propose a Console Interface
+* [x] Parse a Cobol file to check for errors
+* [x] Convert a TypeCobol source file to a Cobol 85 file
+
+
+##Technical Considerations
+### Incremental parsing
 #### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
 * [x] Integrate [ANTLR](http://www.antlr.org/about.html) *current version:* **4.5** *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/d996c1146acc7a42c40d0e3e6cf30863363bdbf3#diff-9f88ec3e69a2a3e079972ae3a6a48adb)*
 
@@ -19,38 +41,32 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] Build a representation for Cobol types
 * [x] Be able to resolve type errors
 
+#### Run as a server to be incremental
+* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
 
-#### Propose a Console Interface
-* [x] Parse a Cobol file to check for errors
-* [x] Convert a TypeCobol source file to a Cobol 85 file
-
-## Cobol 85
+### Cobol 85
 * [x] Full Cobol 85 grammar support (full grammar is written, but we still need to implement semantic checks)
 
-## Cobol 2002
-* [x] Type (weaked and strong)
+### Cobol 2002
+* [x] Type grammar (weaked and strong) + semantic rules
 
-## TypeCobol language
-* [x] Intrinsic type based on Cobol 2002 type:
-    * Types Date, bool, amount
-* [ ] "::" operator which is used as the dot operator in modern language
-* [ ] Functions and Procedures
-
-
-## Multiple layer of (Type)Cobol language
-#### Integration to the incremental parser
+### Multiple layer of (Type)Cobol language
 * [x] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
 * [x] Extend the Cobol 85 AST with Cobol 2002 and TypeCobol CodeElements
 
-#### Code generation
-* [x] Generate Cobol 85 code from a Cobol 2002 AST
-
-## IDE integration
-* [x] Preprocessor integration for RDz
 
 
+#Version 1.0 - Beta 1 - Types, procedures/functions, error code
+##User features
+###TypeCobol language
+* [ ] Full support for operator "::"
+* [ ] Functions support
+* [ ] Basic support for error code in function and procedures
 
-# Milestone 2 (planned for ..when it's done) - TypeCobolEditor for Eclipse
+
+
+
+# Milestone X (planned for ..when it's done) - TypeCobolEditor for Eclipse
 
 ## Incremental parsing
 
