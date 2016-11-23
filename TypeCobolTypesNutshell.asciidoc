@@ -35,10 +35,51 @@ It'd be great to avoid to reuse the variable parent's name and still distinguish
 
 |===
 | TypeCobol syntax (same as Cobol 2002) | Translation into Cobol 85
-| 01 Customer *typedef strong*   | Define a type `Customer`
-|   05 Id         pic 9(05).     | 
-|   05 lastName   pic X(30).     | level will be renumbered when used as a type
-|   05 FirstName  pic X(30).     | 
-|   05 BirthDate  pic X(08).     | 
+| 
+```cobol
+01 Customer TYPEDEF STRONG. 
+   05 Id         pic 9(05).     
+   05 lastName   pic X(30).     
+   05 FirstName  pic X(30).      
+   05 BirthDate  pic X(08).
+```
+| Define a type `Customer`. +
+Levels will be renumbered when used as a type
+
+| 
+```cobol
+01 myCustomer TYPE Customer.
+```
+| 
+```cobol
+01 myCustomer. 
+   02 Id         pic 9(05).     
+   02 lastName   pic X(30).     
+   02 FirstName  pic X(30).      
+   02 BirthDate  pic X(08).
+```
+
+| 
+```cobol
+01 myCustomer  type Customer.
+01 myCustomer2 type Customer.
+move myCustomer  to myCustomer2 
+```
+| 
+```cobol
+*Ok because myCustomer is of the same type as myCustomer2 
+move myCustomer  to myCustomer2 
+```
+
+| 
+```cobol
+01 txtZone     pic X.
+01 myCustomer  type Customer.
+move txtZone     to myCustomer
+```
+| 
+```cobol
+*It doesn't compile because txtZone isn't of the same type as myCustomer
+```
 |===
 
