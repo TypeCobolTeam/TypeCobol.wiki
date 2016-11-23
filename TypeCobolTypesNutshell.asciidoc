@@ -1,0 +1,44 @@
+= WORK IN PROGRESS
+
+= Types in a Nutshell
+
+== The problem
+With Cobol 85, there is no simple way to reuse structure of data across different programs.
+I can use a COPY, but this doesn't work well if I need to use a structure with different data level.
+
+Ex:
+```cobol
+01 Customer
+   05 BirthDate.
+      05 BirthDate-Year  pic 9(04).
+      05 BirthDate-Month pic 9(02).
+      05 BirthDate-Day   pic 9(02).
+   05 LastModificationDate.
+      05 LastModificationDate-Year  pic 9(04).
+      05 LastModificationDate-Month pic 9(02).
+      05 LastModificationDate-Day   pic 9(02).
+```
+If my date format must evolve, I need to modify all my variables named something like 'Date' one by one.
+
+=== Prefix and length of variable name
+If I use the variable parent's name, I'll end up with very long variable name. As Cobol 85 limit it to 30 characters (at least on Z/OS), I'll be limited very quickly.
+
+It'd be great to avoid to reuse the variable parent's name and still distinguish clearly inside the code to what I refer.
+
+== The need
+ * Reuse structure of data across different programs.
+ * Avoid to write the prefix
+ * Be sure that a structure is modified as a whole
+
+== The solution : Type of Cobol 2002
+
+
+|===
+| TypeCobol syntax (same as Cobol 2002) | Translation into Cobol 85
+| 01 Customer *typedef strong*   | Define a type `Customer`
+|   05 Id         pic 9(05).     | 
+|   05 lastName   pic X(30).     | level will be renumbered when used as a type
+|   05 FirstName  pic X(30).     | 
+|   05 BirthDate  pic X(08).     | 
+|===
+
