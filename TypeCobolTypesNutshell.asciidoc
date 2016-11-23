@@ -8,7 +8,7 @@ I can use a COPY, but this doesn't work well if I need to use a structure with d
 
 Ex:
 ```cobol
-01 Customer
+01 Person
    05 BirthDate.
       05 BirthDate-Year  pic 9(04).
       05 BirthDate-Month pic 9(02).
@@ -37,22 +37,22 @@ It'd be great to avoid to reuse the variable parent's name and still distinguish
 | TypeCobol syntax (same as Cobol 2002) | Translation into Cobol 85
 | 
 ```cobol
-01 Customer TYPEDEF STRONG. 
+01 Person TYPEDEF STRONG. 
    05 Id         pic 9(05).     
    05 lastName   pic X(30).     
    05 FirstName  pic X(30).      
    05 BirthDate  pic X(08).
 ```
-| Define a type `Customer`. +
+| Define a type `Person`. +
 Levels will be renumbered when used as a type
 
 | 
 ```cobol
-01 myCustomer TYPE Customer.
+01 myPerson TYPE Person.
 ```
 | 
 ```cobol
-01 myCustomer. 
+01 myPerson. 
    02 Id         pic 9(05).     
    02 lastName   pic X(30).     
    02 FirstName  pic X(30).      
@@ -61,25 +61,45 @@ Levels will be renumbered when used as a type
 
 | 
 ```cobol
-01 myCustomer  type Customer.
-01 myCustomer2 type Customer.
-move myCustomer  to myCustomer2 
+01 myPerson    type Person.
+01 myPerson2   type Person.
+move myPerson  to myPerson2
 ```
 | 
 ```cobol
-*Ok because myCustomer is of the same type as myCustomer2 
-move myCustomer  to myCustomer2 
+*Ok because myPerson is of the same type as myPerson2
+move myPerson to myPerson2
 ```
 
 | 
 ```cobol
 01 txtZone     pic X.
-01 myCustomer  type Customer.
-move txtZone     to myCustomer
+01 myPerson    type Person.
+move txtZone     to myPerson    
 ```
 | 
 ```cobol
-*It doesn't compile because txtZone isn't of the same type as myCustomer
+*It doesn't compile because txtZone isn't of the same type as myPerson    
+```
+| 
+```cobol
+01 CarInsurance.
+  05 firstDriver   type Person.
+  05 SecondDriver  type Person.
+```
+| 
+```cobol
+01 CarInsurance.
+  05 firstDriver.
+   06 Id         pic 9(05).     
+   06 lastName   pic X(30).     
+   06 FirstName  pic X(30).      
+   06 BirthDate  pic X(08).
+  05 SecondDriver
+   06 Id         pic 9(05).     
+   06 lastName   pic X(30).     
+   06 FirstName  pic X(30).      
+   06 BirthDate  pic X(08).
 ```
 |===
 
