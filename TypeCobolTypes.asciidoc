@@ -1,0 +1,7 @@
+Future plan:
+
+ * Weak and strong type
+ * How to convert a type to another
+ * typed pointer
+ * How to share type between programs
+ * link to opeartor ::
