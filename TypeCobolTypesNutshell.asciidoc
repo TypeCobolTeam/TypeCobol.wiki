@@ -78,9 +78,18 @@ move myPerson to myPerson2
 move txtZone     to myPerson    
 ```
 | 
+It doesn't compile because txtZone isn't of the same type as myPerson.   
+
+| 
 ```cobol
-*It doesn't compile because txtZone isn't of the same type as myPerson    
+01 txtZone     pic X.
+01 myPerson    type Person.
+move UNSAFE txtZone     to myPerson    
 ```
+| 
+It's allowed because the UNSAFE keyword is here to tell TypeCobol compiler to not control type. +
+As a developer it's my responsibility to be sure that the content of txtZone match the description of myPerson. 
+
 | 
 ```cobol
 01 CarInsurance.
@@ -102,4 +111,3 @@ move txtZone     to myPerson
    06 BirthDate  pic X(08).
 ```
 |===
-
