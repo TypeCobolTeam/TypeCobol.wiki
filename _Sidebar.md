@@ -6,8 +6,12 @@
 * [[Limitations of our Cobol parser|Limitations]]
 
 **TypeCobol language**
-* TypeCobol developer guide
+* In a nutshell
   * [[Common scenarios and code samples|TypeCobolSamples]]
+  * [[Types|TypeCobolTypesNutshell]]
+  * [[[Procedures & Functions|TypeCobolFunctionNutshell]]
+
+* TypeCobol developer guide
   * [[Concepts|TypeCobolConcepts]]
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
@@ -24,6 +28,7 @@
     * [[Interface|TypeCobolInterfaceSyntax]] 
     * [[Error|TypeCobolErrorSyntax]] 
   * [[Code generation|TypeCobolCodegen]]
+    * [[Procedures & Functions |TypeCobolTypeCodegen]]
     * [[Procedures & Functions |TypeCobolFunctionsCodegen]]
     * [[Error|TypeCobolErrorCodeGen]] 
 
