@@ -1,5 +1,3 @@
-= WORK IN PROGRESS
-
 = Types in a Nutshell
 
 == The problem
@@ -111,3 +109,9 @@ As a developer it's my responsibility to be sure that the content of txtZone mat
    06 BirthDate  pic X(08).
 ```
 |===
+
+
+To learn more:
+
+ * https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypes[Detailled introduction on Type and Typedef]
+ * https://github.com/TypeCobolTeam/TypeCobol/wiki/Cobol02TYPEDEF[Detailled syntax rules]
