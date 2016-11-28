@@ -28,7 +28,7 @@
     * [[Interface|TypeCobolInterfaceSyntax]] 
     * [[Error|TypeCobolErrorSyntax]] 
   * [[Code generation|TypeCobolCodegen]]
-    * [[Procedures & Functions |TypeCobolTypeCodegen]]
+    * [[Type |TypeCobolTypeCodegen]]
     * [[Procedures & Functions |TypeCobolFunctionsCodegen]]
     * [[Error|TypeCobolErrorCodeGen]] 
 
