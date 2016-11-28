@@ -22,7 +22,7 @@ We also provide [minimal integration with RDZ](https://github.com/TypeCobolTeam/
 
 &nbsp;  
 
-**Version 1.0 Beta 1 is targeted for November 2016 !**
+**Version 1.0 Alpha1 is targeted for December 2016 !**
 
 
 
