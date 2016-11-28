@@ -1,8 +1,7 @@
 Welcome to the TypeCobol wiki!   *(Last build status: 
-[![Build status](https://ci.appveyor.com/api/projects/status/6489dskgpilq0gec?svg=true)](https://ci.appveyor.com/project/TypeCobolTeam/TypeCobol))*
+[![Build status](https://ci.appveyor.com/api/projects/status/hum7rioly7mib3so?svg=true)](https://ci.appveyor.com/project/TypeCobolTeam/typecobol))*
 
 &nbsp;
-
 
 TypeCobol is a superset to [COBOL 85](https://en.wikipedia.org/wiki/COBOL) currently in development.   
 
