@@ -9,7 +9,7 @@ Following features are implemented:
 - [Type mechanism](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypesNutshell)
  - TypeCobol comes with intrinsic types: [Boolean](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypeBool), [Date](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypeDate), DateDB2, ...
 - [Fonctions and procedures](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsSyntax)
-- Basic [error code](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolError) management
+- Basic [error code](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolErrorSyntax) management
 - [Operator `::`](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolNameQualification) which allow to qualify a variable starting with the top most variable
   - Same behavior as operators `of` and `in`, but you have to start with the parent variable
 
