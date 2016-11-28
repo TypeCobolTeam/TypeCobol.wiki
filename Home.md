@@ -7,7 +7,7 @@ Welcome to the TypeCobol wiki!   *(Last build status:
 TypeCobol is a superset to [COBOL 85](https://en.wikipedia.org/wiki/COBOL) currently in development.   
 
 Following features are implemented:
-- [Type mechanism](https://github.com/TypeCobolTeam/TypeCobol/wiki/Cobol02TYPEDEF)
+- [Type mechanism](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypesNutshell)
  - TypeCobol comes with intrinsic types: [Boolean](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypeBool), [Date](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypeDate), DateDB2, ...
 - [Fonctions and procedures](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsSyntax)
 - Basic [error code](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolError) management
