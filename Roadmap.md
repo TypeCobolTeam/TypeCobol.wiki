@@ -62,7 +62,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-#Version 1.0 - Beta 1 - Types, procedures/**functions, error code**
+#Version 1.0 - Beta 1 - Types, procedures/**functions, error code** (Release for March 2017)
 ##User features
 ###TypeCobol language
 * [ ] Full support for operator "::"
@@ -76,7 +76,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Namespaces
 
 
-#Version 1.0 - Types, procedures/functions, error code and **namespaces**
+#Version 1.0 - Types, procedures/functions, error code and **namespaces** (Release for May 2017)
 ##User features
 ###TypeCobol language
 * [ ] Namespaces
