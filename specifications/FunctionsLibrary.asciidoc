@@ -85,11 +85,13 @@ END-DECLARE.
 END PROGRAM LIBRARY.
 ----
 * [ ] **TCRFUN_LIBRARY_COPY**  +
-A library can declare the filename of a copy to be generated. If a filename is declared, the copy file will contain the declaration of all `PUBLIC` function declared in the library, so they can be called from a COBOL program with a `COPY`.  +
-If no filename is declared:
+  A library can declare the filename of a copy to be generated.
+  If a filename is declared, the copy file will contain the declaration of all `PUBLIC` functions declared in the library,
+  so they can be called from a COBOL program with a `COPY`.  +
+  If no filename is declared:
 ** no copy file is generated
-** the rule **TCRFUN_CODEGEN_LIBRARY_COPY** doesn't apply
-** calling any function from this library using a `COPY` in a COBOL 85 program is not possible.
+** **TCRFUN_CODEGEN_LIBRARY_COPY** doesn't apply
+** Calling any function from this library using a `COPY` in a COBOL 85 program is discouraged.
 * [x] **TCRFUN_LIBRARY_PROCEDURE_NO_USING**  +
 A library `PROCEDURE DIVISION` must not declare any `USING` clause.
 * [x] **TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY**  +
@@ -271,14 +273,14 @@ A copy directive using the copy name defined by **TCRFUN_LIBRARY_COPY** must be 
 * [x] **TCRFUN_CODEGEN_CALL_DATA**  +
 An item allowing the library to figure out which way it is called (either from a TypeCobol function call or a standard COBOL `CALL` statement) must be generated in `LINKAGE SECTION`.
 ** If the library function is called with a `COPY`, this item must contain:
-*** the copy name, if an only if it was declared (see rule **TCRFUN_LIBRARY_COPY**) ;
+*** the copy name, if and only if it was declared (see rule **TCRFUN_LIBRARY_COPY**) ;
 *** the fixed label `'CALL FROM COBOL NOT SUPPORTED'` if no copy name was declared.
 ** If the library function is used through a TypeCobol function call, this item must be an array containing one element for each function called by the caller program.
 * [x] **TCRFUN_CODEGEN_CALLS_ARRAY**  +
 An array containing all functions used by the caller (either from the current library or from others) must be generated in `LINKAGE SECTION`.
 * [x] **TCRFUN_CODEGEN_PROCEDURE_DIVISION**  +
 `PROCEDURE DIVISION` is modified by the addition of the `USING CallData` directive.  +
-`CallData` let the library know if it is called either TypeCobol-style or with a COPY from a Cobol 85 program.
+`CallData` lets the library know if it is called either TypeCobol-style or with a COPY from a Cobol 85 program.
 * [x] **TCRFUN_CODEGEN_ADAPTABLE_BEHAVIOUR**  +
 If the library is called from a TypeCobol function call, the `FctList-Process-Mode` paragraph must be performed. If the library is called from a standard Cobol 85 program with a `COPY`, the `Copy-Process-Mode` paragraph must be performed.  +
 This conditional behaviour is implemented using `CallData` and must be generated at the beginning of the `PROCEDURE DIVISION`.
