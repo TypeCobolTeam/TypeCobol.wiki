@@ -77,11 +77,21 @@ OUTPUT <parameter-name>+
   1. First, all `INPUT` parameters (if any)
   2. Second, all `INOUT` parameters (if any)
   3. Third, all `OUTPUT` parameters (if any)
-[[TCRFUN_CALL_INPUT_BY]]
-* [ ] **TCRFUN_CALL_INPUT_BY**   +
+[[TCRFUN_INPUT_BY]]
+* [x] **TCRFUN_INPUT_BY**   +
   `INPUT` parameters can be passed by content, by reference or by value.
   This distinction is made for a given parameter using the _SHARING MODE_ clause.
-  If the _SHARING MODE_ clause is omitted, the corresponding parameter is passed by reference.
+  If the _SHARING MODE_ clause is omitted for a given parameter, the _SHARING MODE_ of the parameter
+  declared immediately before on the current `INPUT` clause is used.
+  If there is no previous parameter immediately before on the current `INPUT` clause, then `BY REFERENCE` is assumed.  +
+  For example, in the following declaration:
+** `i1`, `i4`, `i5`, `o1`, `o2` are passed `BY REFERENCE`
+** `i2`, `i3` are passed `BY CONTENT`
+
+[source,cobol]
+----
+CALL myprocedure INPUT i1 BY CONTENT i2 i3 BY REFERENCE i4 i5 OUTPUT o1 o2 END-CALL.
+----
 [[TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE]]
 * [x] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
   `INOUT`,`OUTPUT` parameters are passed by reference.
