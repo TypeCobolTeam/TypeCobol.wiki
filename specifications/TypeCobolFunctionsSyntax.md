@@ -3,7 +3,7 @@
 #### Table of Contents
 * [How to call a function or procedure](#call)
 * [How to declare a function or procedure](#declaration)
-* [Code generation](#codegen)
+* [Code generation](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsCodegen)
 
 <a name="call"/>
 #How to call a function or procedure
