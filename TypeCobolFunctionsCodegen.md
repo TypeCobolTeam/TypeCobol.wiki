@@ -1,7 +1,8 @@
-#Code generation
+#Code generation for Functions and Procedure
 Each TypeCobol function or procedure translate in COBOL 85 into a program.
 This program is nested in the same `PROCEDURE DIVISION` as the original function or procedure.
 
+##Function/Procedure declaration
 ### Example
 ```cobol
 DECLARE FUNCTION MyProcedure PRIVATE
@@ -53,3 +54,19 @@ END PROGRAM.
 * __TCRFUN_CODEGEN_DATA_SECTION_AS_IS__ Each entry in a section of the `DATA DIVISION` already present in the TypeCobol source code is translated with no additional consideration than what is described in [TypeCobol Types codegen](Cobol02TYPEDEF#codegen).
 * __TCRFUN_CODEGEN_PARAMETERS_ORDER__ All `input`, `inout`and `output` parameters are translated using the `USING` phrase, in the following order: `USING input-parameter* inout-parameters* output-parameter* return-code`
 * __TCRFUN_CODEGEN_RETURNING_PARAMETER__ The returning parameter is translated using the `RETURNING` phrase.
+
+
+#Caller
+__TCRFUN_CODEGEN_CALL_PRIV_WITH_LITERAL_HASH__
+The generated call to a procedure must use its hasname as a literal.
+
+Example:
+```cobol
+call Procedure input xxx
+end-call
+```
+generated code:
+```cobol
+call '12345678' using xxx
+end-call
+```
