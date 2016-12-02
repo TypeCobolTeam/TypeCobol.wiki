@@ -140,7 +140,7 @@ Lists of _input_, _inout_ and _output_ parameters can contain 0 to N parameters.
 
 * __TCRFUN_0_TO_1_RETURNING_PARAMETER__ A function has exactly one returning parameter. The declaration of returning parameter is mandatory, but it can be omitted (`RETURNING OMITTED`).
 
-
+* __TCRFUN_NO_COPY_IN_PARAMETERS__ A parameter cannot be described by a COPY.
 
 #### Level 88 parameter description
 __TCRFUN_LEVEL_88_PARAMETERS__ Level 88 parameters are declared like a standard COBOL 85 parameters:
