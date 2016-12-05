@@ -14,9 +14,9 @@ procedure division.
 
 *Procedure to calculate the number of days between 2 dates
 declare procedure daysBetween private
-                                  input   date1 type Date
-                                          date2 type Date
-                                  output  nbOfDays pic 9(05) comp-5.
+                       input   date1 type Date
+                               date2 type Date
+                       output  nbOfDays pic 9(05) comp-5.
 procedure division.
 *     The details of the calcul is not detailled here...
       move result to nbOfDays
