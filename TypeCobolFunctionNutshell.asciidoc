@@ -1,3 +1,6 @@
+= Functions and procedure in a Nutshell
+
+== Simple example
 ```cobol
 identification division.
 program-id. MyProgram.
@@ -21,7 +24,7 @@ procedure division.
 end-declare.
 
  
-*Appel à ma procédure déclarée ci-dessus
+*Call your procedure
      call daysBetween input  myDate1
                              myDate2
                       output numberOfDays
@@ -32,7 +35,7 @@ end-declare.
 ```
 
 
-Advantages of function/procedure:
+== Advantages of function/procedure:
 
  * [x] Syntax shorter than a nested program or a program
  * [*] Name your function with more than 8 caracters
