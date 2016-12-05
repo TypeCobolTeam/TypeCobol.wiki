@@ -9,7 +9,7 @@
 * In a nutshell
   * [[Common scenarios and code samples|TypeCobolSamples]]
   * [[Types|TypeCobolTypesNutshell]]
-  * [[[Procedures & Functions|TypeCobolFunctionNutshell]]
+  * [[Procedures & Functions|TypeCobolFunctionNutshell]]
 
 * TypeCobol developer guide
   * [[Concepts|TypeCobolConcepts]]
