@@ -1,8 +1,15 @@
 Work in progress to explain all cases that CodeGen must handle
 
+
+= The need:
+
+ 1. The generated code must look as close to the source file
+  - For a Cobol 85 source file, the generated code must be exactly the source file
+
+
+= Cases
 |===
-|Term   |Antlr | What should be done for Alpha
-|---	|--- |---    
+|*Category*   |*Antlr* | *What should be done for Alpha*
 |Blank line | No | Create a Node and a CodeElement for the whole line 
 |Debug line | No | Currently Debugging mode is not possible. Create a Node and a CodeElement for the whole line 
 |Compiler directive on a single line with no other CE | Yes | Parsed by Antlr but no matching CE or Node. Create a Node and a CodeElement for the whole line. 
