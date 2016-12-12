@@ -1,12 +1,14 @@
 Work in progress to explain all cases that CodeGen must handle
 
+|===
+|Term   |Antlr | What should be done for Alpha
+|---	|--- |---    
+|Blank line | No | Create a Node and a CodeElement for the whole line 
+|Debug line | No | Currently Debugging mode is not possible. Create a Node and a CodeElement for the whole line 
+|Compiler directive on a single line with no other CE | Yes | Parsed by Antlr but no matching CE or Node. Create a Node and a CodeElement for the whole line. 
+|Compiler directive on a multiple line with no other CE | Yes | Parsed by Antlr but no matching CE or Node. Create a Node and a CodeElement for all lines. 
+|===
 
-|Term   |Antlr | What should be done for Alpha|
-|---	|--- |---    |
-|Blank line | No | Create a Node and a CodeElement for the whole line |
-|Debug line | No | Currently Debugging mode is not possible. Create a Node and a CodeElement for the whole line |
-|Compiler directive on a single line with no other CE | Yes | Parsed by Antlr but no matching CE or Node. Create a Node and a CodeElement for the whole line. |
-|Compiler directive on a multiple line with no other CE | Yes | Parsed by Antlr but no matching CE or Node. Create a Node and a CodeElement for all lines. |
 
 
 
