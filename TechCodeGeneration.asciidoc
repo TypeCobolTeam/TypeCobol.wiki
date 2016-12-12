@@ -86,3 +86,7 @@ D This is a Debug line
      MyCopy.
 ```
 |===
+
+
+== Rules:
+1. If a CobolTextLine only contains CodeElement/Node with an LanguageLevel input equals to LanguageLevel output then the line is copied as is (eg. if CobolTextLine only contains Cobol 85 CE/Node, then the line is copied as is).
