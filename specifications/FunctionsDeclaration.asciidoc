@@ -19,20 +19,6 @@ or it can be simply deleted (being replaced by other rules or just cancelled).
 
 == Declaration
 
-=== Function declaration
-
-*TODO*
-
-=== Procedure declaration
-
-*TODO*
-
-== Invocation
-
-=== Function-only invocation
-
-*TODO*
-
 === Procedure-only invocation
 
 [[procedure_invocation_syntax]]
