@@ -32,7 +32,7 @@ Procedures and functions are defined by:
 |library|The program defining a given function or procedure. A library can define any number of functions or procedures.|1|1|
 |access modifier|`PUBLIC` makes the function or procedure visible to every program which has also access to its namespace. `PRIVATE` makes the function or procedure visible only inside in the enclosing program.|1|1|
 |input parameters|An `INPUT` parameter is read-only for the callee. It must be set by the caller to a value expected by the calee prior to a given function or procedure call.|0..N|0..N|
-|inout parameters|An `INOUT` parameter is defined as both `INPUT` and `OUTPUT`. It is readable and writable by the calee.|0|0..N|
+|in-out parameters|An `IN-OUT` parameter is defined as both `INPUT` and `OUTPUT`. It is readable and writable by the calee.|0|0..N|
 |output parameters|An `OUTPUT` parameter should be written by the callee before the end of a given function or procedure call.|0|0..N|
 |returning parameter|Same behavior as the COBOL85 `RETURNING` phrase|0..1|0|
 |error-code parameter|An implicite error code parameter is always passed as an output parameter |1|1|
@@ -82,7 +82,7 @@ Receiving mode are transitive across the parameters like standard Cobol 85. It m
 <a name="syntax"/>
 ## Syntax
 A function or procedure declaration section looks a bit like a nested program:
-it must indicate input, inout, output, returning and return and return-code parameters,
+it must indicate input, in-out, output, returning and return and return-code parameters,
 and it has all it needs to fill its interface contract.
 
 ### Grammar
@@ -104,7 +104,7 @@ END-DECLARE.
 ```cobol
 DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   input       **list of parameter-name**
-  inout       **list of parameter-name**
+  in-out      **list of parameter-name**
   output      **list of parameter-name**
   error-code  **values of the error-code that the caller should test after the call**.
 
