@@ -11,7 +11,7 @@
 ## Procedure
 ```cobol
 CALL procedure-name INPUT      inputParam1 ... inputParamN
-                    INOUT      inoutParam1 ... inoutParamN
+                    IN-OUT     inoutParam1 ... inoutParamN
                     OUTPUT     outParam1   ... outParamN
 end-call
 if procedure-name::error-code = '0000'
@@ -50,18 +50,18 @@ A function is declared using the `DECLARE FUNCTION` statement.
 A procedure is declared using the `DECLARE PROCEDURE` statement.
 The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywords are omitted, the following rules apply:
   * The nature of what is declared is decided according to the rules **TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS** and **TCRFUN_NO_RETURNING_FOR_PROCEDURES**.
-  * If the parameter list declaration uses both the `RETURNING` keyword and any of the `INOUT` or `OUTPUT` keywords, the `DECLARE` statement will be in error, as what is declared cannot be either a function or a procedure.
-  * If there are only _input_ parameters (or no parameter at all) and no _inout_, _output_ or _returning_ parameter, the `FUNCTION` keyword is assumed.
+  * If the parameter list declaration uses both the `RETURNING` keyword and any of the `IN-OUT` or `OUTPUT` keywords, the `DECLARE` statement will be in error, as what is declared cannot be either a function or a procedure.
+  * If there are only _input_ parameters (or no parameter at all) and no _in-out_, _output_ or _returning_ parameter, the `FUNCTION` keyword is assumed.
 
 * __TCRFUN_FUNC_COMMA_SEPARATOR__  You need to separate parameters with a comma (`,`).
 * __TCRFUN_INPUT_ALL_BY__ input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
-* __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ inout and output parameters can only be passed by reference.
+* __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ in-out and output parameters can only be passed by reference.
  * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
 * __TCRFUN_PARAMETER_MATCHING__ The caller must provide the exact number of parameters and each parameter must match the type of function/procedure prototype. Rules for type matching are:
  * The type must be equal (Literal, Number, ...)
  * The logical size (without any concern about comp-*) must identical
- * For input and inout parameters, the physical compression must be equals too (same comp-* between caller and callee)
+ * For input and in-out parameters, the physical compression must be equals too (same comp-* between caller and callee)
 
 <a name="declaration"/>
 #How to declare a function or procedure
@@ -70,7 +70,7 @@ The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywo
 ```cobol
 DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
-  INOUT       <parameter descriptions>
+  IN-OUT      <parameter descriptions>
   OUTPUT      <parameter descriptions>
   ERROR-CODE  <error-code values description>.
 
@@ -113,8 +113,8 @@ The declaration of a procedure or a function in TypeCobol follows the same rules
 * __TCRFUN_NO_PERFORM_OF_ENCLOSING_PROGRAM__  
 A function or procedure cannot use any `PERFORM` statement that targets a paragraph or section of the enclosing program.
 
-### Parameters description (input, inout, output and returning):
-* __TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, inout, output, returning.
+### Parameters description (input, in-out, output and returning):
+* __TCRFUN_PARAMETER_DECLARATION_ORDER__ Parameters are always declared in this order: input, in-out, output, returning.
 
 * __TCRFUN_PARAMETER_DESCRIPTION__ A parameter description must contains the following:
   * a parameter name (ex: `dateToConvert`)
@@ -128,13 +128,13 @@ A function or procedure cannot use any `PERFORM` statement that targets a paragr
     - Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
 
 * __TCRFUN_0_TO_N_PARAMETERS__
-Lists of _input_, _inout_ and _output_ parameters can contain 0 to N parameters.
+Lists of _input_, _in-out_ and _output_ parameters can contain 0 to N parameters.
   * The list of _input_ parameters can be empty. In this case, the function/procedure takes no _input_ parameters and the `INPUT` keyword must not be used.
-  * The list of _inout_ parameters can be empty. In this case, the procedure takes no _inout_ parameters and `INOUT` keyword must not be used.
+  * The list of _in-out_ parameters can be empty. In this case, the procedure takes no _in-out_ parameters and `IN-OUT` keyword must not be used.
   * The list of _output_ parameters can be empty. In this case, the procedure takes no _output_ parameters and `OUTPUT` keyword must not be used.
 
 * __TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS__
-  A function can only declare _input_ parameters (using the `INPUT` clause) and one _returning_ parameter (using the `RETURNING` clause). A function cannot declare _inout_ or _output_ parameters.
+  A function can only declare _input_ parameters (using the `INPUT` clause) and one _returning_ parameter (using the `RETURNING` clause). A function cannot declare _in-out_ or _output_ parameters.
 
 * __TCRFUN_NO_RETURNING_FOR_PROCEDURES__ A procedure cannot have a _returning_ parameter.
 
@@ -153,7 +153,7 @@ DECLARE FUNCTION function-name PRIVATE
 ``` 
 
 ### Error-code values
-* __TCRFUN_ERROR_CODE_DECLARATION_ORDER__ error-code values are always declared after input, inout, output and returning parameters.
+* __TCRFUN_ERROR_CODE_DECLARATION_ORDER__ error-code values are always declared after input, in-out, output and returning parameters.
 * __TCRFUN_ERROR_CODE_OPTIONAL__ Error-code declaration is optional for procedure and function.
 
 See page [Error](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolErrorSyntax) for more details about error management.
@@ -170,7 +170,7 @@ Compared to a nested program declaration, a procedure or function declaration ha
   * Restricted data declaration inside `WORKING-STORAGE`, `LOCAL-STORAGE` and `LINKAGE` 
     * __TCRFUN_DECLARATION_NO_GLOBAL__ `GLOBAL` are not allowed
     * __TCRFUN_DECLARATION_NO_EXTERNAL__ `EXTERNAL` are not allowed 
-    * __TCRFUN_DECLARATION_NO_DUPLICATE_NAME__ No `LINKAGE SECTION` item can have the same name as a parameter declared as `INPUT`, `OUTPUT`, `INOUT` or `RETURNING`.
+    * __TCRFUN_DECLARATION_NO_DUPLICATE_NAME__ No `LINKAGE SECTION` item can have the same name as a parameter declared as `INPUT`, `OUTPUT`, `IN-OUT` or `RETURNING`.
 * `PROCEDURE DIVISION` is equivalent to COBOL 85 program, with the following exceptions:
     * __TCRFUN_DECLARATION_NO_USING__ The `USING` phrase is not allowed.
     * __TCRFUN_DECLARATION_NO_DECLARATIVES__ [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
