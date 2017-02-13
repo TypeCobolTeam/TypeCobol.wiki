@@ -1,12 +1,14 @@
 # Detailled rules of procedures and functions syntax 
 
 #### Table of Contents
-* [How to call a function or procedure](#call)
+This page describes many rules regarding function or procedure declaration/call.
+All these rules begin with **TCRFUN_**.
+* [Caller / How to call a function or procedure](#call)
 * [How to declare a function or procedure](#declaration)
 * [Code generation](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsCodegen)
 
 <a name="call"/>
-#How to call a function or procedure
+#Caller / How to call a function or procedure
 
 ## Procedure
 ```cobol
