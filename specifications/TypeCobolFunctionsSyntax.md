@@ -45,18 +45,35 @@ end-if
 
 ##Common rules for functions and procedures calls
 
-* **TCRFUN_DECLARE_FUNCTION_OR_PROCEDURE**  
-A function is declared using the `DECLARE FUNCTION` statement.
-A procedure is declared using the `DECLARE PROCEDURE` statement.
-The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywords are omitted, the following rules apply:
-  * The nature of what is declared is decided according to the rules **TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS** and **TCRFUN_NO_RETURNING_FOR_PROCEDURES**.
-  * If the parameter list declaration uses both the `RETURNING` keyword and any of the `IN-OUT` or `OUTPUT` keywords, the `DECLARE` statement will be in error, as what is declared cannot be either a function or a procedure.
-  * If there are only _input_ parameters (or no parameter at all) and no _in-out_, _output_ or _returning_ parameter, the `FUNCTION` keyword is assumed.
+* Rule that need to be validated _TCRFUN_FUNC_COMMA_SEPARATOR  You need to separate parameters with a comma (`,`)._
 
-* __TCRFUN_FUNC_COMMA_SEPARATOR__  You need to separate parameters with a comma (`,`).
-* __TCRFUN_INPUT_ALL_BY__ input parameters can be passed 'BY VALUE', 'BY CONTENT' or 'BY REFERENCE'
-* __TCRFUN_INOUT_OUT_ONLY_BY_REFERENCE__ in-out and output parameters can only be passed by reference.
- * Neither `BY REFERENCE`, nor `BY VALUE`, nor `BY CONTENT` can be specified: `BY REFERENCE` is implied in all cases.
+* __TCRFUN_CALL_PARAMETER_ORDER__
+  During a procedure invocation, parameters are always used in the same order they are declared in the corresponding procedure:
+  1. First, all `INPUT` parameters (if any)
+  2. Second, all `INOUT` parameters (if any)
+  3. Third, all `OUTPUT` parameters (if any)
+
+
+* __TCRFUN_INPUT_BY__   `INPUT` parameters can be passed by content, by reference or by value.
+  This distinction is made for a given parameter using the _SHARING MODE_ clause.
+  If the _SHARING MODE_ clause is omitted for a given parameter, the _SHARING MODE_ of the parameter
+  declared immediately before on the current `INPUT` clause is used. 
+
+  If there is no previous parameter immediately before on the current `INPUT` clause, then `BY REFERENCE` is assumed. 
+
+  For example, in the following declaration:
+** `i1`, `i4`, `i5`, `o1`, `o2` are passed `BY REFERENCE`
+** `i2`, `i3` are passed `BY CONTENT`
+
+```cobol
+CALL myprocedure INPUT i1 BY CONTENT i2 i3 BY REFERENCE i4 i5 
+                 OUTPUT o1 o2 
+END-CALL.
+```
+* __TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE__  `INOUT`,`OUTPUT` parameters are passed by reference.
+  The _SHARING MODE_ clause cannot be specified.
+
+  In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 
 * __TCRFUN_PARAMETER_MATCHING__ The caller must provide the exact number of parameters and each parameter must match the type of function/procedure prototype. Rules for type matching are:
  * The type must be equal (Literal, Number, ...)
@@ -99,6 +116,14 @@ END-DECLARE.
 
 ## Common rules for procedure and function declaration
 The declaration of a procedure or a function in TypeCobol follows the same rules as the declaration of a nested program in COBOL 85, with the following differences:
+
+* **TCRFUN_DECLARE_FUNCTION_OR_PROCEDURE**  
+A function is declared using the `DECLARE FUNCTION` statement.
+A procedure is declared using the `DECLARE PROCEDURE` statement.
+The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywords are omitted, the following rules apply:
+  * The nature of what is declared is decided according to the rules **TCRFUN_NO_INOUT_OR_OUTPUT_FOR_FUNCTIONS** and **TCRFUN_NO_RETURNING_FOR_PROCEDURES**.
+  * If the parameter list declaration uses both the `RETURNING` keyword and any of the `IN-OUT` or `OUTPUT` keywords, the `DECLARE` statement will be in error, as what is declared cannot be either a function or a procedure.
+  * If there are only _input_ parameters (or no parameter at all) and no _in-out_, _output_ or _returning_ parameter, the `FUNCTION` keyword is assumed.
 
 * __TCRFUN_FIXED_FORMAT__ In fixed column format, all keywords related to function or procedure, can start at any column between columns 8 and 72 included.
 
