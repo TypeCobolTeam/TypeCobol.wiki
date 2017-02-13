@@ -46,12 +46,6 @@ INOUT <parameter-name>+
 OUTPUT <parameter-name>+
 ----
 
-[[TCRFUN_MATCH_PARAMETERS_NUMBER]]
-* [x] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
-  The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
-[[TCRFUN_MATCH_PARAMETERS_TYPE]]
-* [x] **TCRFUN_MATCH_PARAMETERS_TYPE**  +
-  The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the type of all parameters of at least one declared procedure of the same name.
 [[TCRFUN_MATCH_PARAMETERS_SIZE]]
 * [ ] **TCRFUN_MATCH_PARAMETERS_SIZE**  +
   The logical size (without any concern about comp-*) of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the logical size of all parameters of at least one declared procedure of the same name.
