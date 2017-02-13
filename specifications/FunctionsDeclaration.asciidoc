@@ -1,13 +1,4 @@
-﻿This pages describes how to:
-
-* declare functions
-* declare procedures
-
-This page describes many rules regarding function or procedure declaration.
-All these rules begin with **TCRFUN_**.
-
 == Declaration
-
 === Procedure-only invocation
 
 [[procedure_invocation_syntax]]
