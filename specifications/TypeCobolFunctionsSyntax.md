@@ -3,9 +3,46 @@
 #### Table of Contents
 This page describes many rules regarding function or procedure declaration/call.
 All these rules begin with **TCRFUN_**.
+* [Grammar reference](#grammar)
 * [Caller / How to call a function or procedure](#call)
 * [How to declare a function or procedure](#declaration)
 * [Code generation](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsCodegen)
+
+<a name="grammar"/>
+#Grammar reference
+
+####Procedure invocation syntax
+```cobol
+CALL <procedure-name>
+    <INPUT clause>?
+    <INOUT clause>?
+    <OUTPUT clause>?
+END-CALL?
+```
+
+####Function invocation syntax
+```cobol
+<function-name> ( <arguments>? )
+```
+
+#### _INPUT_ clause syntax
+```cobol
+INPUT < <SENDING MODE clause>? <parameter-name> >+
+```
+#### _SHARING MODE_ clause syntax
+```cobol
+BY? <CONTENT | REFERENCE | VALUE>
+```
+
+#### _INOUT_ clause syntax
+```cobol
+INOUT <parameter-name>+
+```
+
+####_OUTPUT_ clause syntax
+```cobol
+OUTPUT <parameter-name>+
+```
 
 <a name="call"/>
 #Caller / How to call a function or procedure
