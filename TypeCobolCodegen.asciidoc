@@ -1,3 +1,5 @@
 = General rules of code generation
 
 **TCCODEGEN_NO_TRAILING_SPACES**  All generated code should be generated without trailing spaces.
+
+**TCCODEGEN_FIXFOR_PRESERVE_IDENTATION**  In FixedFormat, the original TypeCobol line must be commented with an '*' and the indentation must stay unchanged.
