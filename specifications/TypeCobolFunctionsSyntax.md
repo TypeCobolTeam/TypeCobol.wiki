@@ -75,10 +75,16 @@ END-CALL.
 
   In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 
-* __TCRFUN_PARAMETER_MATCHING__ The caller must provide the exact number of parameters and each parameter must match the type of function/procedure prototype. Rules for type matching are:
- * The type must be equal (Literal, Number, ...)
- * The logical size (without any concern about comp-*) must identical
- * For input and in-out parameters, the physical compression must be equals too (same comp-* between caller and callee)
+## Parameters matching
+The caller must provide parameters that match a function or procedure declaration signature.
+Following rules applies to determiner if a match is successful:
+* **TCRFUN_MATCH_PARAMETERS_NUMBER**    The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
+* **TCRFUN_MATCH_PARAMETERS_TYPE** 
+  The type of all `INPUT`,`INOUT`,`OUTPUT` parameters provided on a given procedure call must match the type of all parameters of at least one declared procedure of the same name.
+* Rules that need to be implemented: 
+ * [TCRFUN_MATCH_PARAMETERS_SIZE](https://github.com/TypeCobolTeam/TypeCobol/wiki/FunctionsDeclaration)
+ * [TCRFUN_MATCH_PARAMETERS_COMPRESSION](https://github.com/TypeCobolTeam/TypeCobol/wiki/FunctionsDeclaration)
+
 
 <a name="declaration"/>
 #How to declare a function or procedure
