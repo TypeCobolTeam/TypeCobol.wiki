@@ -6,17 +6,6 @@
 This page describes many rules regarding function or procedure declaration.
 All these rules begin with **TCRFUN_**.
 
-Such rules are written with one of the following 2 formats:
-
-* [x] **RULE NAME**   +
-Description of a rule which specification was validated.
-* [ ] **RULE NAME**   +
-Description of a rule which specification was not yet validated.
-It can thus change in the future:
-the rule can be renamed,
-it can be formulated differently,
-or it can be simply deleted (being replaced by other rules or just cancelled).
-
 == Declaration
 
 === Procedure-only invocation
@@ -57,32 +46,6 @@ INOUT <parameter-name>+
 OUTPUT <parameter-name>+
 ----
 
-[[TCRFUN_CALL_PARAMETER_ORDER]]
-* [x] **TCRFUN_CALL_PARAMETER_ORDER**  +
-  During a procedure invocation, parameters are always used in the same order they are declared in the corresponding procedure:
-  1. First, all `INPUT` parameters (if any)
-  2. Second, all `INOUT` parameters (if any)
-  3. Third, all `OUTPUT` parameters (if any)
-[[TCRFUN_INPUT_BY]]
-* [x] **TCRFUN_INPUT_BY**   +
-  `INPUT` parameters can be passed by content, by reference or by value.
-  This distinction is made for a given parameter using the _SHARING MODE_ clause.
-  If the _SHARING MODE_ clause is omitted for a given parameter, the _SHARING MODE_ of the parameter
-  declared immediately before on the current `INPUT` clause is used.
-  If there is no previous parameter immediately before on the current `INPUT` clause, then `BY REFERENCE` is assumed.  +
-  For example, in the following declaration:
-** `i1`, `i4`, `i5`, `o1`, `o2` are passed `BY REFERENCE`
-** `i2`, `i3` are passed `BY CONTENT`
-
-[source,cobol]
-----
-CALL myprocedure INPUT i1 BY CONTENT i2 i3 BY REFERENCE i4 i5 OUTPUT o1 o2 END-CALL.
-----
-[[TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE]]
-* [x] **TCRFUN_CALL_INOUT_AND_OUTPUT_BY_REFERENCE**  +
-  `INOUT`,`OUTPUT` parameters are passed by reference.
-  The _SHARING MODE_ clause cannot be specified.
-  In other words, `BY REFERENCE` is always implied for `INOUT`,`OUTPUT` parameters.
 [[TCRFUN_MATCH_PARAMETERS_NUMBER]]
 * [x] **TCRFUN_MATCH_PARAMETERS_NUMBER**  +
   The number of parameters provided on each procedure call must match the number of parameters of at least one declared procedure of the same name.
