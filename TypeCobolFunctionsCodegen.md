@@ -70,3 +70,18 @@ generated code:
 call '12345678' using xxx
 end-call
 ```
+
+__TCCODEGEN_FUNCALL_ALWAYS_ENDCALL__
+An `end-call` must always be generated for a procedure call, even if it's missing in the original TypeCobol code.
+
+
+Ex:
+```cobol
+call ProcedureName
+```
+
+generated code:
+```cobol
+           call '12345678'
+           end-call
+```
