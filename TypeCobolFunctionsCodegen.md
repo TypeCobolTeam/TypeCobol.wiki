@@ -85,3 +85,58 @@ generated code:
            call '12345678'
            end-call
 ```
+
+__TCCODEGEN_FUNCALL_PARAMS__
+Parameters of a generated procedure/function call must generate the following information:
+ 1. sharing mode 
+    * if present in the TypeCobol code
+    * if it's the first parameter of `in-out` and `output` a `by reference` must be generated
+    * Otherwise it's an implied sharing mode and it doesn't generate anything
+ 2. Value of the parameter passed in the TypeCobol call
+
+Ex:
+```cobol
+call ProcedureName input param1 by content param2 param3 by reference param4
+                                 in-out param5 param6
+                                 output param7
+```
+
+generated code:
+```cobol
+call 'hashName' using 
+                                  param1
+                     by content   param2
+                                  param3
+                     by reference param4
+                     by reference param5
+                                  param6
+                     by reference param7
+```
+
+__TCCODEGEN_FIXFOR_ALIGN_FUNCALL__
+The `call` and the `end-call` generated for a procedure/function call must start at column 12 to avoid line truncature.
+
+__TCCODEGEN_FIXFOR_ALIGN_FUNCALL_PARAMS__
+For a parameter of a generated call: 
+ * if it's sharing mode is present according to rule `TCCODEGEN_FUNCALL_PARAMS` (#380), it's start at column 21
+ * The value of the paramter start at column 34 
+
+Ex:
+```cobol
+call ProcedureName input param1 by content param2 param3 by reference param4
+                                 in-out param5 param6
+                                 output param7
+```
+
+generated code:
+```cobol
+           call '12345678' using 
+                                 param1
+                    by content   param2
+                                 param3
+                    by reference param4
+                    by reference param5
+                                 param6
+                    by reference param7
+
+```
