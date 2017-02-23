@@ -1,12 +1,14 @@
-### Current known bugs
-
+# Current limitations that we are looking to fix
+## Current known bugs
 * `EXEC SQL INCLUDE` on multiple line.  `EXEC SQL INCLUDE` on the same line works fine.
 * We do not check if a symbol is an UPSI Switch
+* Symbolic characters, class name
 * Continuation line doesn't always works
 * SQLCA definition is not found
 * COPY instruction without a terminal `.`
 * Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
-* Replace of the following forms:
+* Recursive programs
+* Replace of the following forms doesn't works.
 ```cobol
 000000 REPLACE ==UBININT-2== BY ==PIC 9==.              
 000000 LOCAL-STORAGE SECTION.                                                                                 
@@ -21,6 +23,13 @@ Following Replace is working:
 000000    05 elt pic X occurs :MAX:.
 ```
 
+## Controls not done
+* Check if usage of variable with occurs respect occurs declaration
+* Most of the semantic checks
+
+
+
+# Things that will remains forever
 ### Cobol parsing known limitations
 
 **The following cases are allowed by Cobol reference but will not be accepted:**
