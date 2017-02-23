@@ -29,7 +29,7 @@ Following Replace is working:
 
 
 
-# Things that will remains forever
+# Things that will certainly remains forever
 ### Cobol parsing known limitations
 
 **The following cases are allowed by Cobol reference but will not be accepted:**
