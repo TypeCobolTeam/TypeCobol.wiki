@@ -1,10 +1,33 @@
+### Current known bugs
+
+* `EXEC SQL INCLUDE` on multiple line.  `EXEC SQL INCLUDE` on the same line works fine.
+* We do not check if a symbol is an UPSI Switch
+* Continuation line doesn't always works
+* SQLCA definition is not found
+* COPY instruction without a terminal `.`
+* Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
+* Replace of the following forms:
+```cobol
+000000 REPLACE ==UBININT-2== BY ==PIC 9==.              
+000000 LOCAL-STORAGE SECTION.                                                                                 
+000000 01 var UBININT-2.    
+```
+
+Following Replace is working:
+```cobol
+000000 REPLACE ==:MAX:== BY ==200==.              
+000000 LOCAL-STORAGE SECTION.                                                                                 
+000000 01 array.
+000000    05 elt pic X occurs :MAX:.
+```
+
 ### Cobol parsing known limitations
 
 **The following cases are allowed by Cobol reference but will not be accepted:**
 * Paragraph and variables identifiers which contains only numeric characters. For example, `01.` is a valid data description entry but can also be a paragraph name.
 
 * Partial Cobol word
-* User defined words of the form 123E-4, 123-4X or 266-24HOURS are valid according to the spec but will not be supported by this compiler. These cases are considered highly improbable, but we will have to check on a large body of existing programs. Purely numeric aragraph and section names are not supported.  
+* User defined words of the form 123E-4, 123-4X or 266-24HOURS are valid according to the spec but will not be supported by this compiler. These cases are considered highly improbable, but we will have to check on a large body of existing programs. Purely numeric paragraph and section names are not supported.  
 
 **Additional limitations:** (as discussed in [#59](https://github.com/TypeCobolTeam/TypeCobol/issues/59))
 * Because of the internal conversion of the program text to Unicode characters in .Net or Java, we do not support alphanumeric literals containing non printable EBCDIC characters
