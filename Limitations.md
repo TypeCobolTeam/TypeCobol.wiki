@@ -6,6 +6,7 @@
 * Continuation line doesn't always works
 * SQLCA definition is not found
 * COPY instruction without a terminal `.`
+* Variables named `PROCESS` or `ELEMENT`
 * Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
 * Recursive programs
 * Replace of the following forms doesn't works.
