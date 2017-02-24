@@ -3,6 +3,7 @@
 * `EXEC SQL INCLUDE` on multiple line.  `EXEC SQL INCLUDE` on the same line works fine.
 * We do not check if a symbol is an UPSI Switch
 * Symbolic characters, class name
+* Renames
 * Continuation line doesn't always works
 * SQLCA definition is not found
 * COPY instruction without a terminal `.`
