@@ -1,13 +1,16 @@
 # Current limitations that we are looking to fix
+
+## Current known bugs that will be fixed soon
+* SQLCA definition is not found
+* Continuation line doesn't always works
+* Variables named `EBCDIC`, `PROCESS` or `ELEMENT`
+
 ## Current known bugs
 * `EXEC SQL INCLUDE` on multiple line.  `EXEC SQL INCLUDE` on the same line works fine.
 * We do not check if a symbol is an UPSI Switch
 * Symbolic characters, class name
 * Renames
-* Continuation line doesn't always works
-* SQLCA definition is not found
 * COPY instruction without a terminal `.`
-* Variables named `EBCDIC`, `PROCESS` or `ELEMENT`
 * Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
 * Recursive programs
 * Replace of the following forms doesn't works.
