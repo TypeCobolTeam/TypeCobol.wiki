@@ -5,17 +5,19 @@
 * [Syntax](#syntax)
 * [Code generation](#codegen)
 
-<a name="introduction"/>
+<a name="introduction" /> 
+
 ## Introduction
 `TYPEDEF` can be used to create user-defined data types.
 User-defined data types are elementary or group items defined in `WORKING-STORAGE`, `LOCAL-STORAGE`, `LINKAGE` or `FILE` sections.
 These type definitions act like templates that can be used, using the `TYPE` clause, to define new data items. 
 
 <a name="syntax"/>
+
 ## Syntax
 __Format : `TYPEDEF` clause__
 ```cobol
-type-name TYPEDEF (STRONG)
+type-name TYPEDEF (STRICT | STRONG)
 ```
 
 Use of the defined user types is done with TYPE clause.
@@ -29,7 +31,7 @@ TYPE type-name
 Example of TYPEDEF and TYPE use :
 
 ```cobol
-01  GROUPE-TYPE TYPEDEF.
+01  GROUPE-TYPE TYPEDEF STRICT.
     03  ITEM-1 PIC X.
     03  ITEM-2 PIC 9.
         
