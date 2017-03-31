@@ -1,7 +1,10 @@
-Future plan:
- * Weak, Strict and strong type
- * How to convert a type to another
+#### Table of Contents
+* [What is a type](#WhatIsAType)
+* [Weak, Strict and strong type](#KindOfTypes)
+* How to convert a type to another
 
+
+<a name="WhatIsAType"/>
 
 # What is a type?
 A `TYPE` is both a structure of data and definition of a type.
@@ -73,6 +76,9 @@ move person3 to person2  *> KO - type not equals
 ```
 
 
+<a name="KindOfTypes"/>
+
+# Weak, Strict and strong type
 
 
 TODO:
