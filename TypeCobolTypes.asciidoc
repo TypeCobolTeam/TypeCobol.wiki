@@ -5,6 +5,7 @@ Future plan:
 
 # What is a type?
 A `TYPE` is both a structure of data and definition of a type.
+
 ## Structure of data
 ```cobol
 01 Person TYPEDEF STRICT. 
@@ -50,6 +51,7 @@ Which is equivalent to:
 ```
 
 ## Type (only apply to STRICT and STRONG type)
+
 A `TYPE` allow you to control assignment to a variable.
 Only variable of the same `TYPE` can be moved into each other. (Note: only
 
