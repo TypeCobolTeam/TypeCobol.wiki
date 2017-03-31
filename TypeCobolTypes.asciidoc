@@ -1,15 +1,15 @@
-#### Table of Contents
-* [What is a type](#WhatIsAType)
-* [Weak, Strict and strong type](#KindOfTypes)
+== Table of Contents
+* <<WhatIsAType#, What is a Type>>
+* <<KindOfTypes#, Weak, Strict and strong type>>
 * How to convert a type to another
 
 
-<a name="WhatIsAType"/>
 
-# What is a type?
+[#WhatIsAType]
+= What is a type?
 A `TYPE` is both a structure of data and definition of a type.
 
-## Structure of data
+== Structure of data
 ```cobol
 01 Person TYPEDEF STRICT. 
    05 Id         pic 9(05).     
@@ -53,7 +53,7 @@ Which is equivalent to:
          11 BirthDate  pic X(08).
 ```
 
-## Type (only apply to STRICT and STRONG type)
+== Type (only apply to STRICT and STRONG type)
 
 A `TYPE` allow you to control assignment to a variable.
 Only variable of the same `TYPE` can be moved into each other. (Note: only
@@ -75,10 +75,9 @@ move person1 to person2  *> OK
 move person3 to person2  *> KO - type not equals
 ```
 
+[#KindOfTypes]
 
-<a name="KindOfTypes"/>
-
-# Weak, Strict and strong type
+= Weak, Strict and strong type
 
 
 TODO:
