@@ -1,5 +1,4 @@
 Future plan:
- * What is a type?
  * Weak, Strict and strong type
  * How to convert a type to another
 
