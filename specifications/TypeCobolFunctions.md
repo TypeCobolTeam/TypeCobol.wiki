@@ -1,5 +1,3 @@
-**NOTE: this page is a work in progress. The content can still change entirely at any time **
-
 #### Table of Contents
 * [Motivation](#introduction)
 * [Terms & definitions](#terms)
