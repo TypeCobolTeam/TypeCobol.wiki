@@ -8,6 +8,7 @@
 * [Code generation](#codegen)
 
 <a name="introduction"/>
+
 ## Introduction and motivation
 As Cobol 85 only have intrinsic functions you must rely on custom strategy to encapsulate portion of reusable code into yours programs.  
 TypeCobol provides a fast and reliable way to implement and call simple (stackless) cutom-designed functions and procedures.  
@@ -22,6 +23,7 @@ Advantages of function and procedure over Cobol 85 sub programs:
 
 
 <a name="terms"/>
+
 ## Terms and definitions
 
 Procedures and functions are defined by:
