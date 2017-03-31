@@ -3,7 +3,6 @@
 * <<KindOfTypes>>
 * How to convert a type to another
 
-
 [[WhatIsAType]]
 = What is a type?
 A `TYPE` is both a structure of data and definition of a type.
