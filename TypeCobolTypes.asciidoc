@@ -6,7 +6,6 @@
 * How to convert a type to another
 
 
-
 [[WhatIsAType]]
 = What is a type?
 A `TYPE` is both a structure of data and definition of a type.
@@ -77,7 +76,6 @@ move person1 to person2  *> OK
 move person3 to person2  *> KO - type not equals
 ```
 
-[#KindOfTypes]
 [[KindOfTypes]]
 = Weak, Strict and strong type
 
