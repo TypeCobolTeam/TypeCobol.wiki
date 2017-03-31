@@ -1,5 +1,6 @@
 == Table of Contents
-* <<WhatIsAType#, What is a Type>>
+* link:#WhatIsAType[What is a type]
+* link:#KindOfTypes[Weak, Strict and strong type]
 * <<KindOfTypes#, Weak, Strict and strong type>>
 * How to convert a type to another
 
