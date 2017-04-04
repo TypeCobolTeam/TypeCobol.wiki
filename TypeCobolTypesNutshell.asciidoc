@@ -8,13 +8,13 @@ Ex:
 ```cobol
 01 Person
    05 BirthDate.
-      05 BirthDate-Year  pic 9(04).
-      05 BirthDate-Month pic 9(02).
-      05 BirthDate-Day   pic 9(02).
+      10 BirthDate-Year  pic 9(04).
+      10 BirthDate-Month pic 9(02).
+      10 BirthDate-Day   pic 9(02).
    05 LastModificationDate.
-      05 LastModificationDate-Year  pic 9(04).
-      05 LastModificationDate-Month pic 9(02).
-      05 LastModificationDate-Day   pic 9(02).
+      10 LastModificationDate-Year  pic 9(04).
+      10 LastModificationDate-Month pic 9(02).
+      10 LastModificationDate-Day   pic 9(02).
 ```
 If my date format must evolve, I need to modify all my variables named something like 'Date' one by one.
 
