@@ -4,15 +4,15 @@ TypeCobol SymbolTable is the way for TypeCobol parser, to store different elemen
 
 A SymbolTable always has an enclosing symboltable except for intrinsic scope. There are 5 depths level. It’s starting from intrinsic scope to function scope. Let’s see them: 
 
-* Intrinsic Scope : This scope is specific to TypeCobol and allows to store the different public types given by the CLI option –y. This Intrinsic Scope is in fact the highest SymbolTable level. We could also find the types BOOLEA and DATE hardly defined in C# Code in CobolNodeBuilder. 
+* *Intrinsic Scope* : This scope is specific to TypeCobol and allows to store the different public types given by the CLI option –y. This *Intrinsic Scope* is the *highest SymbolTable level*. We could also find the types BOOLEAN and DATE hardly defined in C# Code in CobolNodeBuilder. 
 
-* NameSpace Scope : This scope is the first one enclosed into Intrinsic Scope. The namespace scope contains all the program already parsed by the TypeCobol Parser. It’s really usefull to find back some public function or procedure in another program but also a public type which is not referenced into intrinsic scope. The use of Namespace scope to find a function or a type into a program is to use a Namespace represented by a “QualifiedIdentifier” like MYPGM::PublicFunction. 
+* *Namespace Scope* : This scope is the first one enclosed into Intrinsic Scope. The namespace scope contains all the program already parsed by the TypeCobol Parser. It’s really usefull to find back some public function or procedure in another program but also a public type which is not referenced into intrinsic scope. The use of Namespace scope to find a function or a type into a program is to use a Namespace represented by a `QualifiedName` like MYPGM::PublicFunction.
 
-* Global Scope : Global Scope is enclosed by NameSpace symbol table. The Global scope contains all the variables declared in a WORKING STORAGE as GLOBAL. This will expose all the GLOBAL variables to the entire program in which they are declared and for all nested programs contained in the main program. 
+* *Global Scope* : Global Scope is enclosed by NameSpace symbol table. The Global scope contains all the variables declared in a WORKING STORAGE as GLOBAL. This will expose all the GLOBAL variables to the entire program in which they are declared and for all nested programs contained in the main program. 
 
-* Program Scope : Program Scope is enclosed by Global Scope. The program scope will contain the current source program being parsed, all the variables declared in LOCAL STORAGE are going to be visible to the entire program in which they are declared. 
+* *Program Scope* : Program Scope is enclosed by Global Scope. The program scope will contain the current source program being parsed, all the variables declared in LOCAL STORAGE are going to be visible to the entire program in which they are declared. 
 
-* Function Scope : Function Scope is enclosed by Program Scope. It will contain all the function and procedure of the current parsed program. 
+* *Function Scope* : Function Scope is enclosed by Program Scope. It will contain all the function and procedure of the current parsed program. 
   
 
 == Where is it use ? 
