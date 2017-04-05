@@ -25,12 +25,12 @@ The SymbolTable is mostly used in CobolNodeBuilder but also in the different par
 
 == SymbolTable Methods
 
-SymbolTable is composed of different Methods that allows CobolNodeBuilder or the checkers to Add or Get a node. SymbolTable implements a generic *Add<T>()* and *GetFromTableAndEnclosing<T>()* methods. Those methods are called by specific methods for each Node’s type. We have divided the different type of Node in C# REGIONS. 
+SymbolTable is composed of different Methods that allows CobolNodeBuilder or the checkers to Add or Get a node. SymbolTable implements a generic `Add<T>()` and `GetFromTableAndEnclosing<T>()` methods. Those methods are called by specific methods for each Node’s type. We have divided the different type of Node in C# REGIONS. 
 ----
 REGIONS : DATA SYMBOLS, SECTION, PARAGRAPHS, TYPES, FUNCTIONS, PROGRAMS. 
 ----
-For instance the *GetFunction()* will call the method *GetFromTableAndEnclosing()* by passing the function name and the *GetFunctionTable()* method as a *Func<>* parameter. This will allow *GetFromTableAndEnclosing()* to invoke the *GetFunctionTable()* to seek to the function in all the different levels of Symbol Table. After passing all the levels, so until intrinsic scope, *GetFromTableAndEnclosing()* will return the founded function(s). 
+For instance the `GetFunction()` will call the method `GetFromTableAndEnclosing()` by passing the function name and the `GetFunctionTable()` method as a `Func<>` parameter. This will allow `GetFromTableAndEnclosing()` to invoke the `GetFunctionTable()` to seek to the function in all the different levels of Symbol Table. After passing all the levels, so until intrinsic scope, `GetFromTableAndEnclosing()` will return the founded function(s). 
 
-The *GetFunction()* and *GetType()* methods are specific in this case because they also use Namespace identifier. Namespace scope provided the ability to TypeCobol to find public procedures and types of a certain program, given by his name. 
+The `GetFunction()` and `GetType()` methods are specific in this case because they also use Namespace identifier. Namespace scope provided the ability to TypeCobol to find public procedures and types of a certain program, given by his name. 
 
 
