@@ -44,6 +44,9 @@
   * [[Statements|CobolStatements]]
   * [[Expressions|CobolExpressions]]
 
+
+**[[Command Line Interface|Command-Line-Interface]]**
+
 **TypeCobol Editor**
 * [[TypeCobol Editor|EditorIntro]]
 * [[RDZ minimal integration|RDZPreprocessor]]
