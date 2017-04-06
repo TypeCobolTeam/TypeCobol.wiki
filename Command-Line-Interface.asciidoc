@@ -1,0 +1,5 @@
+= Parameters
+
+* `-k` (for keepAlive) or `--startServer` to start a server which will accept the same command as the command line interface
+ ** `-k=hidden` or `--startServer=hidden` to start the server in a hidden process
+
