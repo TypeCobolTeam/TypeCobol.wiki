@@ -8,30 +8,30 @@
 | Parse one set of files and exit. If present, this option does NOT launch the server.
 
 | `-i={PATH}` or `--input={PATH}`
-| {PATH} to an input file to parse. This option can be specified more than once.
+| `{PATH}` to an input file to parse. This option can be specified more than once.
 
 | `-o={PATH}` or `--output={PATH}`
-| {PATH} to an ouput file where to generate code. This option can be specified more than once.
+| `{PATH}` to an ouput file where to generate code. This option can be specified more than once.
 
 | `-e={ENCODING}` or `--encoding={ENCODING}`
 | `{ENCODING}` of the file(s) to parse. It can be one of `rdz` (this is the default), `zos`, or `utf8`. If this option is not present, the parser will attempt to guess the `{ENCODING}` automatically.
 
 | `-d={PATH}` or `--diagnostics={PATH}`
-| {PATH} to the error diagnostics file. 
+| `{PATH}` to the error diagnostics file. 
 
 If the error file has the ".xml" extension, then the error file format will target the RDZ format
 
 | `-y={PATH}` or `--intrinsic={PATH}`
-| {PATH} to intrinsic definitions to load (Types or functions/procedures). This option can be specified more than once.
+| `{PATH}` to intrinsic definitions to load (Types or functions/procedures). This option can be specified more than once.
 
 | `-dp={PATH}` or `--dependencies={PATH}`
-| {PATH} to folder containing programs to load and to use for parsing a generating the input program.
+| `{PATH}` to folder containing programs to load and to use for parsing a generating the input program.
 
 | `-c={FOLDER}` or `--copies={FOLDER}`
 | `{Folder}` where COBOL copies can be found. This option can be specified more than once..
 
 | `-s` or `--skeletons={PATH}`
-| {PATH} to the skeletons files.
+| `{PATH}` to the skeletons files.
 
 | `-hc` or `--haltonmissingcopy={PATH}`
 | HaltOnMissingCopy will generate a file (referenced by {PATH}) to list all the absent copies
