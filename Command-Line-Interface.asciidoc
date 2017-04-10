@@ -72,3 +72,11 @@ TypeCobol.CLI.exe -1 -i PGM1.tcbl -o PGM1.cbl -e rdz -d error.txt -s config\skel
 ```batch
 TypeCobol.CLI.exe -1 -i PGM1.tcbl -o PGM1.cbl -e rdz -d error.txt -s config\skeletons.xml -c .\copyFolder
 ```
+
+=== Get the list of COPY missing to parse a (Type)Cobol file
+```batch
+TypeCobol.CLI.exe -1 -i PGM1.cbl -o PGM1.out.cbl -e rdz -d error.txt --haltonmissingcopy=MissingCopy.txt --exectostep=Preprocessor
+```
+`--haltonmissingcopy=MissingCopy.txt` will tell the parser to write all missing COPY into file "MissingCopy.txt" and to stop after preprocessor phase.
+
+`--exectostep=Preprocessor` if no copy are missing, this parameter make sure the parser only execute to phase Preprocessor.
