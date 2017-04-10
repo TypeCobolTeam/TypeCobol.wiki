@@ -1,12 +1,12 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
 
-# Version 1.0 - Alpha 1 - Types and procedures (planned for end of 2016)
+# Version 1.0 - Alpha 1 - Types and procedures (planned for May 2017)
 ##User features
 
 
 ###TypeCobol language
-* [x] Type (weaked and strong) - specs comes from Cobol 2002
+* [x] Type (weaked and strong) - specs comes from Cobol 2002 + Type `Strict` close to Strong
 * [x] Intrinsic type based on Cobol 2002 type:
     * Types Date, bool
 * [x] "::" operator which is used as the dot operator in modern language
@@ -16,7 +16,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
     *[x] Control caller arguments during compilation time (partially)
          * Control only number of arguments and their type
     *[x] Write clearly which arguments serves as input, output or both
-    *[x] (Partially) Propose visibility mechanism: only public and private for now
+    *[x] Propose visibility mechanism: only public and private for now
 
 
 ###Code generation
@@ -48,13 +48,13 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] Be able to resolve type errors
 
 #### Run as a server to be incremental
-* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
+* [x] Be able to run as a stateful server 
 
 ### Cobol 85
 * [x] Full Cobol 85 grammar support (full grammar is written, but we still need to implement semantic checks)
 
 ### Cobol 2002
-* [x] Type grammar (weaked and strong) + semantic rules
+* [x] Type grammar (weak and strong) + semantic rules
 
 ### Multiple layer of (Type)Cobol language
 * [x] Write the language grammar (TypeCobol and Cobol 2002) as a superset of Cobol 85 grammar
@@ -62,7 +62,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-#Version 1.0 - Beta 1 - Types, procedures/**functions, error code** (Release for March 2017)
+#Version 1.0 - Beta 1 - Types, procedures/**functions, error code** (Release for 2017)
 ##User features
 ###TypeCobol language
 * [ ] Full support for operator "::"
@@ -73,10 +73,8 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Procedures and functions enhancement
     * [ ] Control caller arguments during compilation time (Full support)
     * [ ] Propose visibility mechanism (Full support)
-* [ ] Namespaces
 
-
-#Version 1.0 - Types, procedures/functions, error code and **namespaces** (Release for May 2017)
+#Version 1.0 - Types, procedures/functions, error code and **namespaces** (Release for 2017)
 ##User features
 ###TypeCobol language
 * [ ] Namespaces
@@ -92,7 +90,6 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [ ] Implement 100% of COBOL _semantic_ errors
 
 #### Run as a server to be incremental
-* [x] Be able to run as a stateful server *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/e589176ba4df8ec7ef3ead5d850c4cecb95ffd8b)*
 * [ ] Optimize data serialization
 * [ ] Define an interface for the server allowing to support all features of a modern IDE
 
