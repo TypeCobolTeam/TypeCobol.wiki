@@ -25,13 +25,13 @@ If the error file has the ".xml" extension, then the error file format will targ
 | `{PATH}` to intrinsic definitions to load (Types or functions/procedures). This option can be specified more than once.
 
 | `-dp={PATH}` or `--dependencies={PATH}`
-| `{PATH}` to folder containing programs to load and to use for parsing a generating the input program.
+| `{PATH}` to folder containing programs to load and to use for parsing a generating the input program. The `{PATH}` can contains wildcard (`*`).
 
 | `-c={FOLDER}` or `--copies={FOLDER}`
 | `{Folder}` where COBOL copies can be found. This option can be specified more than once..
 
 | `-s` or `--skeletons={PATH}`
-| `{PATH}` to the skeletons files.
+| `{PATH}` to the skeletons files. The `{PATH}` can contains wildcard (`*`).
 
 | `-hc` or `--haltonmissingcopy={PATH}`
 | HaltOnMissingCopy will generate a file (referenced by {PATH}) to list all the absent copies
