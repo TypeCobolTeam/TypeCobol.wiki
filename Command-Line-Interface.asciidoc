@@ -1,4 +1,13 @@
-== List of parameters for `TypeCobol.CLI`
+Command Line Interface (TypeCobol.CLI)
+======================================
+:toc:
+:toc-placement: preamble
+:toclevels: 1
+
+// Need some preamble to get TOC:
+{empty}
+
+== List of parameters
 
 |===
 | Parameter | Description
@@ -50,4 +59,16 @@ The `{PATH}` can contains wildcard (`*`).
 
 | `--autoremarks`
 | Custom EI : Generate the REMARKS COPY special comment
+|===
 
+
+== Examples
+=== Parse a TypeCobol file and generate it
+```batch
+TypeCobol.CLI.exe -1 -i PGM1.tcbl -o PGM1.cbl -e rdz -d error.txt -s config\skeletons.xml
+```
+
+=== Parse a TypeCobol file that use a set of COPY and generate it
+```batch
+TypeCobol.CLI.exe -1 -i PGM1.tcbl -o PGM1.cbl -e rdz -d error.txt -s config\skeletons.xml -c .\copyFolder
+```
