@@ -7,11 +7,11 @@ With the following program
        PROGRAM-ID. PGM1.
        DATA DIVISION .
        working-STORAGE SECTION.
-      01 Person TYPEDEF STRICT. 
-        05 Id         pic 9(05).     
-        05 lastName   pic X(30).     
-        05 FirstName  pic X(30).      
-        05 BirthDate  pic X(08).
+       01 Person TYPEDEF STRICT. 
+         05 Id         pic 9(05).     
+         05 lastName   pic X(30).     
+         05 FirstName  pic X(30).      
+         05 BirthDate  pic X(08).
        PROCEDURE DIVISION.
        declare procedure isDateValid private
             input    date1  type Date
