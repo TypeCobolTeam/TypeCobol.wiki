@@ -177,7 +177,7 @@ a conditional variable.
 ```
 
 
-10\. Strongly-typed group items and elementary items subordinate to strongly-typed group items cannot be any of
+10\. Strongly-typed and Strictly-typed group items and elementary items subordinate to strongly-typed or strictly-typed group items cannot be any of
 the following: 
   1. implicitly or explicitly redefined
   2. renamed in whole or in part  (**TCTYPE_NO_RENAMES_IF_STRONG**)
@@ -212,7 +212,7 @@ PROCEDURE DIVISION
 
 
 
-11\. __TCTYPE_LIMITED_STRONG_RECEIVER__ A strongly-typed group item may be referenced as a receiving operand only in one of the following:
+11\. __TCTYPE_LIMITED_STRONG_RECEIVER__ A strongly-typed or strictly-typed group item may be referenced as a receiving operand only in one of the following:
   1. a program, function or method activation as a formal parameter or returning item
   2. an INITIALIZE statement
   3. A MOVE statement
@@ -229,9 +229,9 @@ element of the operand of a VALIDATE statement.
 *(source page 807 of ISO Cobol 2014)* 
 
 
-12\. __TCTYPE_STRONG_COMPARE__ A strongly-typed group item can be compared only with another strongly-typed group item of the same type. 
+12\. __TCTYPE_STRONG_COMPARE__ A strongly-typed or strictly group item can be compared only with another strongly-typed group item of the same type. 
 *(source page 807 of ISO Cobol 2014)* 
- 1. A strongly typed receiving variable of a move statement can only receive value from a variable of the same type.
+ 1. A strongly typed or a strictly-typed receiving variable of a move statement can only receive value from a variable of the same type.
     ```cobol
        01 DateJulian    TYPEDEF STRONG.
          10 YYYY PIC 9(04).
