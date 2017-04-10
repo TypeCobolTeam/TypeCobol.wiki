@@ -1,5 +1,5 @@
 Welcome to the TypeCobol wiki!   *(Last build status: 
-[![Build status](https://ci.appveyor.com/api/projects/status/hum7rioly7mib3so?svg=true)](https://ci.appveyor.com/project/TypeCobolTeam/typecobol))*
+[![Build status](https://ci.appveyor.com/api/projects/status/hum7rioly7mib3so/branch/master?svg=true)](https://ci.appveyor.com/project/TypeCobolTeam/typecobol/branch/master))*
 
 &nbsp;
 
