@@ -8,6 +8,10 @@
 A `TYPE` is both a structure of data and definition of a type.
 
 == Structure of data
+
+|===
+| TypeCobol syntax | Translation into Cobol 85
+| You can declare a TYPE `Person` using the TYPEDEF keyword:
 ```cobol
 01 Person TYPEDEF STRICT. 
    05 Id         pic 9(05).     
@@ -15,11 +19,14 @@ A `TYPE` is both a structure of data and definition of a type.
    05 FirstName  pic X(30).      
    05 BirthDate  pic X(08).
 ```
-You can then use `Person` as a structure:
+Levels will be renumbered when used as a type
+|
+
+| You can then use `Person` as a structure:
 ```cobol
 01 person1 TYPE Person.
 ```
-Which is equivalent to:
+|Which is equivalent to:
 ```cobol
 01 person1.
    02 Id         pic 9(05).     
@@ -28,14 +35,14 @@ Which is equivalent to:
    02 BirthDate  pic X(08).
 ```
 
-A `TYPE` can be used at any level, but be aware that Cobol limits the number of level to 49.
+|A `TYPE` can be used at any level, but be aware that Cobol limits the number of level to 49.
 ```cobol
 01 person1 TYPE Person.
 01 MyData.
     05 Array occurs 5.
        10 person2 TYPE Person.
 ```
-Which is equivalent to:
+|Which is equivalent to:
 ```cobol
 01 person1.
    02 Id         pic 9(05).     
@@ -50,6 +57,8 @@ Which is equivalent to:
          11 FirstName  pic X(30).      
          11 BirthDate  pic X(08).
 ```
+|===
+
 
 == Type (only apply to STRICT and STRONG type)
 
