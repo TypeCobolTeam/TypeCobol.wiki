@@ -1,5 +1,4 @@
-= Parameters
-
+== List of parameters for `TypeCobol.CLI`
 
 |===
 | Parameter | Description
