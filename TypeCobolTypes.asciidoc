@@ -89,12 +89,12 @@ move person3 to person2  *> KO - type not equals
 
 = Weak, Strict and Strong type
 
-- *Weak* (like Cobol 2002 ISO Specifications)
-  -- The type is only used as a structure
-- *Strict* (TypeCobol)
-  -- Strict both a structure and a type
-- *Strong* (like Cobol 2002 ISO Specifications)
-  - Strong both a structure and a type
+* *Weak* (like Cobol 2002 ISO Specifications)
+** The type is only used as a structure
+* *Strict* (TypeCobol)
+** Strict both a structure and a type
+* *Strong* (like Cobol 2002 ISO Specifications)
+** Strong both a structure and a type
 
 
 In a future release:
