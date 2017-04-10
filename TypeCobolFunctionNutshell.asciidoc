@@ -43,7 +43,7 @@ By comparison against a standard Cobol 85 program/nested program
  * Control your arguments (input/output) at compilation time
     ** control the number of arguments and their types
     ** control the size of parameters (2017)
+ * Propose visibility mechanism (private and public)
  * Have the return code as an implicit parameter (2017)
  * Check if caller test the return code (2017)
- * Propose visibility mechanism (2017)
  * Function chaining (2017/2018)
