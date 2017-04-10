@@ -33,7 +33,9 @@ The `{PATH}` can contains wildcard (`*`).
 | `{Folder}` where COBOL copies can be found. This option can be specified more than once..
 
 | `-s` or `--skeletons={PATH}`
-| `{PATH}` to the skeletons files. The `{PATH}` can contains wildcard (`*`).
+| `{PATH}` to the skeletons files. 
+
+The `{PATH}` can contains wildcard (`*`).
 
 | `-hc` or `--haltonmissingcopy={PATH}`
 | HaltOnMissingCopy will generate a file (referenced by {PATH}) to list all the absent copies
