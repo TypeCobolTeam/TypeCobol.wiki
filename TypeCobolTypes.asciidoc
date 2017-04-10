@@ -10,7 +10,7 @@ A `TYPE` is both a structure of data and definition of a type.
 == Structure of data
 
 |===
-| TypeCobol syntax | Translation into Cobol 85
+| *TypeCobol syntax* | *Translation into Cobol 85*
 | You can declare a TYPE `Person` using the TYPEDEF keyword:
 ```cobol
 01 Person TYPEDEF STRICT. 
