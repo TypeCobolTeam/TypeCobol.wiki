@@ -3,13 +3,11 @@ What is a TYPE
 :toc:
 :toc-placement: preamble
 :toclevels: 1
-:Some attr: Some value
 
 // Need some preamble to get TOC:
 {empty}
 
 = What is a type?
-
 A `TYPE` is both a structure of data and definition of a type.
 
 == Structure of data
