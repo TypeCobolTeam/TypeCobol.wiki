@@ -1,10 +1,15 @@
-== Table of Contents
-* <<WhatIsAType>>
-* <<KindOfTypes>>
-* How to convert a type to another
+What is a TYPE
+==============
+:toc:
+:toc-placement: preamble
+:toclevels: 1
+:Some attr: Some value
 
-[[WhatIsAType]]
+// Need some preamble to get TOC:
+{empty}
+
 = What is a type?
+
 A `TYPE` is both a structure of data and definition of a type.
 
 == Structure of data
@@ -63,7 +68,7 @@ Levels will be renumbered when used as a type
 == Type (only apply to STRICT and STRONG type)
 
 A `TYPE` allow you to control assignment to a variable.
-Only variable of the same `TYPE` can be moved into each other. (Note: only
+Only variable of the same `TYPE` can be moved into each other.
 
 With the following declaration:
 ```cobol
@@ -85,45 +90,13 @@ move person3 to person2  *> KO - type not equals
 [[KindOfTypes]]
 = Weak, Strict and strong type
 
+- *Weak* (like Cobol 2002 ISO Specifications)
+  -- The type is only used as a structure
+- *Strict* (TypeCobol)
+  -- Strict both a structure and a type
+- *Strong* (like Cobol 2002 ISO Specifications)
+  - Strong both a structure and a type
 
-TODO:
-|===
-| TypeCobol syntax (almost like Cobol 2002) | Translation into Cobol 85
-| 
-```cobol
-01 Person TYPEDEF STRICT. 
-   05 Id         pic 9(05).     
-   05 lastName   pic X(30).     
-   05 FirstName  pic X(30).      
-   05 BirthDate  pic X(08).
-```
-| Define a type `Person`. +
-Levels will be renumbered when used as a type
-
-| 
-```cobol
-01 myPerson TYPE Person.
-```
-| 
-```cobol
-01 myPerson. 
-   02 Id         pic 9(05).     
-   02 lastName   pic X(30).     
-   02 FirstName  pic X(30).      
-   02 BirthDate  pic X(08).
-```
-
-| 
-```cobol
-01 myPerson    type Person.
-01 myPerson2   type Person.
-move myPerson  to myPerson2
-```
-| 
-```cobol
-*Ok because myPerson is of the same type as myPerson2
-move myPerson to myPerson2
-```
 
 In a future release:
  * typed pointer
