@@ -26,22 +26,22 @@ As content of a boolean should be restricted to values ‘TRUE’ and ‘FALSE�
 
 
 
-#Translation
+# Translation
 
-##Translation in Cobol 85
+## Translation in Cobol 85
 In Cobol 85, bool is translated to:
 ```cobol
 01 Identifier-value PIC X value low-value.
 88 Identifier value ‘T’.
 88 Identifier-false value ‘F’.
 ```
-###Set
+### Set
 ```cobol
 SET Identifier to TRUE	remains the same in COBOL
 SET Identifier to FALSE	will be translated as ‘SET Identifier-false’ to TRUE’
 ```
 
-##Cobol 2002
+## Cobol 2002
 Note that in Cobol 2002, you can use "set to false", so type bool is translated to:
 ```cobol
 01               pic X value low-value.
