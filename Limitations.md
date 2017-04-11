@@ -10,7 +10,6 @@
 * Symbolic characters, class name
 * Renames
 * COPY instruction without a terminal `.`
-* Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
 * Recursive programs
 * Replace of the following forms doesn't works.
 ```cobol
@@ -36,6 +35,8 @@ Following Replace is working:
 # Things that will certainly remains forever
 ### Cobol parsing known limitations
 
+* Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
+
 **The following cases are allowed by Cobol reference but will not be accepted:**
 * Paragraph and variables identifiers which contains only numeric characters. For example, `01.` is a valid data description entry but can also be a paragraph name.
 
@@ -46,7 +47,6 @@ Following Replace is working:
 * Because of the internal conversion of the program text to Unicode characters in .Net or Java, we do not support alphanumeric literals containing non printable EBCDIC characters
 * Because of the feature allowing free text format and variable line length, we do not support alphanumeric literals containing line ending characters
 * __TCLIMITATION_NO_CE_ACROSS_SOURCES__  A cobol statement (Cobol85, 2002, 2014 or TypeCobol) can't be written across more than 1 source file because it'll be too complicated to generate the code across theses source files.
-
 
 ### Potential problems with TypeCobol
 * Do not declare the same literal replaced twice. See an example here: https://github.com/TypeCobolTeam/TypeCobol/issues/320
