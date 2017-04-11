@@ -1,8 +1,7 @@
 # Current limitations that we are looking to fix
 
 ## Current known bugs that will be fixed soon
-* SQLCA definition is not found
-* Continuation line doesn't always works
+* Continuation line doesn't  works if the last character of the previous line ends with a quote (`'`).
 * Variables named `EBCDIC`, `PROCESS` or `ELEMENT`
 
 ## Current known bugs
