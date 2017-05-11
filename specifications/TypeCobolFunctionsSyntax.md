@@ -172,7 +172,7 @@ The `FUNCTION` or `PROCEDURE` keywords are not mandatory. If both of these keywo
 
 * __TCRFUN_FIXED_FORMAT__ In fixed column format, all keywords related to function or procedure, can start at any column between columns 8 and 72 included.
 
-* __TCRFUN_NO_DEFAULT_ACCESS_MODIFIER__ There must be exactly one of the `PRIVATE` or `PUBLIC` phrases. There is no « default » access modifier.
+* __TCRFUN_DEFAULT_ACCESS_MODIFIER__ Procedure or Function declaration will not need any of the PRIVATE or PUBLIC access modifier. The default Access modifier is PRIVATE if none is declared. 
   * The `PUBLIC` phrases gives a public visibility to the procedure or function.
   * The `PRIVATE` phrases gives a private visibility to the procedure or function. Only the enclosing program or others procedures and functions inside the same program can call it.
 
