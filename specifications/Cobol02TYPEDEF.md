@@ -244,3 +244,24 @@ element of the operand of a VALIDATE statement.
      `move MyDate1             to MyDate2`  It's allowed because MyDate1 is of the same type as MyDate2
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
+
+13\. __TCTYPE_DEFAULT_ACCESS_MODIFIER__ By default access modifier of a TypeDef is PRIVATE. However this access modifier could be also explicitly set to PRIVATE or PUBLIC.
+
+```cobol
+     **Default PRIVATE Typedef
+       01 DateJulian TYPEDEF STRICT.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+
+     **Explicitly set PRIVATE Typedef
+       01 DateJulian TYPEDEF STRICT PRIVATE.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+
+     **Explicitly set PUBLIC Typedef
+       01 DateJulian TYPEDEF STRICT PUBLIC.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+```
+
+    
