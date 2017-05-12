@@ -245,20 +245,22 @@ element of the operand of a VALIDATE statement.
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
 
-13\. __TCTYPE_DEFAULT_ACCESS_MODIFIER__ By default access modifier of a TypeDef is PRIVATE. However this access modifier could be also explicitly set to PRIVATE or PUBLIC.
+13\. __TCTYPE_DEFAULT_ACCESS_MODIFIER__ By default access modifier of a `TYPEDEF `is `PRIVATE`. However this access modifier could be also explicitly set to `PRIVATE `or `PUBLIC`.
+* The `PUBLIC` phrases gives a public visibility to the TYPE. From an external program, a PUBLIC TYPE will be accessible by typing `MyPGMName::MyPublicType`. Otherwise, a `PUBLIC` `TYPEDEF` could be called only by it's name in the enclosing program.
+* The `PRIVATE `phrases gives a private visibility to the Type. Only the enclosing program and procedures/functions inside the same program can call it.
 
 ```cobol
-     **Default PRIVATE Typedef
+     **Default TYPEDEF is PRIVATE 
        01 DateJulian TYPEDEF STRICT.
          10 YYYY PIC 9(04).
          10 DDD  PIC 9(03).
 
-     **Explicitly set PRIVATE Typedef
+     **Explicitly set TYPEDEF as PRIVATE 
        01 DateJulian TYPEDEF STRICT PRIVATE.
          10 YYYY PIC 9(04).
          10 DDD  PIC 9(03).
 
-     **Explicitly set PUBLIC Typedef
+     **Explicitly set TYPEDEF as PUBLIC 
        01 DateJulian TYPEDEF STRICT PUBLIC.
          10 YYYY PIC 9(04).
          10 DDD  PIC 9(03).
