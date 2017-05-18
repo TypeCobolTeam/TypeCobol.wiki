@@ -126,7 +126,9 @@ working-storage section.
 END PROGRAM PgmB.
 ```
 
+= Links
+Use https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolNameQualification[operator `::`] instead of operator `of` or `in`.
 
-In a future release:
+
+= In a future release:
 * typed pointer
-* link to operator ::
