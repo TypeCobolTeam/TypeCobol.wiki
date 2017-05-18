@@ -21,7 +21,7 @@ We also provide [minimal integration with RDZ](https://github.com/TypeCobolTeam/
 
 &nbsp;  
 
-**Version 1.0 Alpha 1 is targeted for May 2017 !**
+**Version 1.0 is targeted for June 2017 !**
 
 
 
