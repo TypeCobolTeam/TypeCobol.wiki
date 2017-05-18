@@ -91,13 +91,42 @@ move person3 to person2  *> KO - type not equals
 
 * *Weak* (like Cobol 2002 ISO Specifications)
 ** The type is only used as a structure
+
 * *Strict* (TypeCobol)
-** Strict both a structure and a type
+** Strict represent both a structure and a type
+
 * *Strong* (like Cobol 2002 ISO Specifications)
-** Strong both a structure and a type
+** Strong represent both a structure and a type. 
+** It's an equivalent of Strict, but you cannot have a `value` clause or a picture directly on the Typedef data element.
+
+
+= How to share type between programs?
+
+To reference a Type from another program, you must first declare it `PUBLIC`:
+```cobol
+ID DIVISION.
+PROGRAM-ID. PgmA.
+data division.
+working-storage section.
+01 Person TYPEDEF STRICT PUBLIC. 
+   05 Id         pic 9(05).     
+   05 lastName   pic X(30).     
+   05 FirstName  pic X(30).      
+   05 BirthDate  pic X(08).
+END PROGRAM PgmA.
+```
+
+You can then prefix the type with the program name:
+```cobol
+ID DIVISION.
+PROGRAM-ID. PgmB.
+data division.
+working-storage section.
+01 MyPerson TYPE PgmA::Person.
+END PROGRAM PgmB.
+```
 
 
 In a future release:
- * typed pointer
- * How to share type between programs
- * link to operator ::
+* typed pointer
+* link to operator ::
