@@ -2,10 +2,10 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 # Version 1.0 - Alpha 1 - Types and procedures (planned for May 2017)
-##User features
+## User features
 
 
-###TypeCobol language
+### TypeCobol language
 * [x] Type (weaked and strong) - specs comes from Cobol 2002 + Type `Strict` close to Strong
 * [x] Intrinsic type based on Cobol 2002 type:
     * Types Date, bool
@@ -19,7 +19,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
     *[x] Propose visibility mechanism: only public and private for now
 
 
-###Code generation
+### Code generation
 * [x] Generate Cobol 85 code from a TypeCobol source file
 
 ### IDE integration
@@ -31,7 +31,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * [x] Convert a TypeCobol source file to a Cobol 85 file
 
 
-##Technical Considerations
+## Technical Considerations
 ### Incremental parsing
 #### Do lexical analysis \[[?](https://en.wikipedia.org/wiki/Lexical_analysis)\]
 * [x] Integrate [ANTLR](http://www.antlr.org/about.html) *current version:* **4.5** *[since then](https://github.com/TypeCobolTeam/TypeCobol/commit/d996c1146acc7a42c40d0e3e6cf30863363bdbf3#diff-9f88ec3e69a2a3e079972ae3a6a48adb)*
@@ -62,9 +62,9 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-#Version 1.0 - Beta 1 - Types, procedures/**functions, error code** (Release for 2017)
-##User features
-###TypeCobol language
+# Version 1.1 - Types, procedures/**functions, error code** (Release for 2017)
+## User features
+### TypeCobol language
 * [ ] Full support for operator "::"
     * [ ] Operator ":::"
 * [ ] Functions support
@@ -74,9 +74,9 @@ Here is a list of features we would like to be implemented, grouped by milestone
     * [ ] Control caller arguments during compilation time (Full support)
     * [ ] Propose visibility mechanism (Full support)
 
-#Version 1.0 - Types, procedures/functions, error code and **namespaces** (Release for 2017)
-##User features
-###TypeCobol language
+# Version 1.2 - Types, procedures/functions, error code and **namespaces** (Release for 2017)
+## User features
+### TypeCobol language
 * [ ] Namespaces
     * [ ] Namespaces support for types, functions and procedures
 
