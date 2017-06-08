@@ -9,9 +9,10 @@ All these rules begin with **TCRFUN_**.
 * [Code generation](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolFunctionsCodegen)
 
 <a name="grammar"/>
-#Grammar reference
 
-####Procedure invocation syntax
+# Grammar reference
+
+#### Procedure invocation syntax
 ```cobol
 CALL <procedure-name>
     <INPUT clause>?
