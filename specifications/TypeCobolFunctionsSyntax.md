@@ -249,6 +249,9 @@ Compared to a nested program declaration, a procedure or function declaration ha
 `DECLARATIVES` are not allowed.
 * __TCRFUN_MANDATORY_END_DECLARE__ The `END-DECLARE.` phrase is mandatory.
 
+* __TCRFUN_LIBRARY_PROCEDURE_NO_USING__ 
+A library `PROCEDURE DIVISION` must not declare any `USING` clause.
+
 * __TCRFUN_ONLY_PARAGRAPH_AND_PUBLIC_FUNC_IN_LIBRARY__
 f you declare a PUBLIC procedure or function, then you can only write PARAGRAPH declaration inside the same PROCEDURE DIVISION.
 You can only declare PUBLIC procedure or functions inside this PROCEDURE DIVISION.
