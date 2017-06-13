@@ -83,7 +83,7 @@ else
 end-if
 ```
 
-##Common rules for functions and procedures calls
+## Common rules for functions and procedures calls
 
 * Rule that need to be validated _TCRFUN_FUNC_COMMA_SEPARATOR  You need to separate parameters with a comma (`,`)._
 
@@ -127,9 +127,9 @@ Following rules applies to determiner if a match is successful:
 
 
 <a name="declaration"/>
-#How to declare a function or procedure
+# How to declare a function or procedure
 
-##Procedure declaration
+## Procedure declaration
 ```cobol
 DECLARE PROCEDURE procedure-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
@@ -145,7 +145,7 @@ PROCEDURE DIVISION.
 END-DECLARE.
 ```
 
-##Function declaration
+## Function declaration
 ```cobol
 DECLARE FUNCTION function-name PRIVATE|PUBLIC
   INPUT       <parameter descriptions>
@@ -231,6 +231,7 @@ See page [Error](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolErrorS
 
 ### Other Rules:
 <a name="TCRFUN_DECLARATION_AS_NESTED_PROGRAM"/>
+
 __TCRFUN_DECLARATION_AS_NESTED_PROGRAM__ A procedure or a function is declared like a nested program. The declaration is inside the procedure division and outside of any section or paragraph.
 
 Compared to a nested program declaration, a procedure or function declaration has the following exceptions:
@@ -248,8 +249,12 @@ Compared to a nested program declaration, a procedure or function declaration ha
 `DECLARATIVES` are not allowed.
 * __TCRFUN_MANDATORY_END_DECLARE__ The `END-DECLARE.` phrase is mandatory.
 
+* __TCRFUN_ONLY_PARAGRAPH_AND_PUBLIC_FUNC_IN_LIBRARY__
+f you declare a PUBLIC procedure or function, then you can only write PARAGRAPH declaration inside the same PROCEDURE DIVISION.
+You can only declare PUBLIC procedure or functions inside this PROCEDURE DIVISION.
+A special paragraph named INIT-LIBRARY will be called when the library is called.
 
-##Where to put this declaration?
+## Where to put this declaration?
 It depends on the procedure visibility: *private* or *public*
 
 #### Private procedure 
