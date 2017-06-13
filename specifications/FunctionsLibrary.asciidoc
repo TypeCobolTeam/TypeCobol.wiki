@@ -9,14 +9,6 @@ Procedure or function codegen rules begin with **TCRFUN_CODEGEN_**.
 
 Such rules are written with one of the following 2 formats:
 
-* [x] **RULE NAME**   +
-Description of a rule which specification was validated.
-* [ ] **RULE NAME**   +
-Description of a rule which specification was not yet validated.
-It can thus change in the future:
-the rule can be renamed,
-it can be formulated differently,
-or it can be simply deleted (being replaced by other rules or just cancelled).
 
 == Declaration
 
@@ -28,14 +20,12 @@ or it can be simply deleted (being replaced by other rules or just cancelled).
 ----
 IDENTIFICATION DIVISION.
 PROGRAM-ID. LIBRARY.
-SERVICE ID YLIBCOPY. *> TCRFUN_LIBRARY_COPY
 
 DATA DIVISION.
 WORKING-STORAGE SECTION.
-*    nothing here
+
 
 PROCEDURE DIVISION.  *> TCRFUN_PROCEDURE_NO_USING
-* TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY
 
 *    function declaration
 *    - cannot have any OUTPUT or INOUT parameter
@@ -84,18 +74,9 @@ END-DECLARE.
 
 END PROGRAM LIBRARY.
 ----
-* [ ] **TCRFUN_LIBRARY_COPY**  +
-  A library can declare the filename of a copy to be generated.
-  If a filename is declared, the copy file will contain the declaration of all `PUBLIC` functions declared in the library,
-  so they can be called from a COBOL program with a `COPY`.  +
-  If no filename is declared:
-** no copy file is generated
-** **TCRFUN_CODEGEN_LIBRARY_COPY** doesn't apply
 ** Calling any function from this library using a `COPY` in a COBOL 85 program is discouraged.
-* [x] **TCRFUN_LIBRARY_PROCEDURE_NO_USING**  +
-A library `PROCEDURE DIVISION` must not declare any `USING` clause.
-* [x] **TCRFUN_NO_SECTION_OR_PARAGRAPH_IN_LIBRARY**  +
-If you declare a `PUBLIC` procedure or function, then you cannot write any section or paragraph inside the same `PROCEDURE DIVISION`. You can only declare `PUBLIC` procedure or functions inside this `PROCEDURE DIVISION`.
+
+
 
 === Codegen
 
