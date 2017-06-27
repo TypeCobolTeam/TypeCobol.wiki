@@ -1,9 +1,8 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
 
-# Version 1.0 - Alpha 1 - Types and procedures (planned for May 2017)
+# Version 1.0 - Types and procedures
 ## User features
-
 
 ### TypeCobol language
 * [x] Type (weaked and strong) - specs comes from Cobol 2002 + Type `Strict` close to Strong
@@ -62,7 +61,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-# Version 1.1 - Types, procedures/**functions, error code** (Release for 2017)
+# Version 1.1 - Types, procedures/**functions, error code** (Release for 2017/2018)
 ## User features
 ### TypeCobol language
 * [ ] Full support for operator "::"
@@ -74,7 +73,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
     * [ ] Control caller arguments during compilation time (Full support)
     * [ ] Propose visibility mechanism (Full support)
 
-# Version 1.2 - Types, procedures/functions, error code and **namespaces** (Release for 2017)
+# Version 1.2 - Types, procedures/functions, error code and **namespaces** (Release for 2018)
 ## User features
 ### TypeCobol language
 * [ ] Namespaces
