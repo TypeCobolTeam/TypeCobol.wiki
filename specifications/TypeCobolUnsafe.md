@@ -12,7 +12,7 @@ move corresponding identifier-1 to identifier-2
 In Cobol 2002 a `Move` with a strongly/strictly typed receiver implies that the sending identifier is declared with the same type.
  
  
-In some case it is however necessary to initialize a group item, to do this a new option of the 'MOVE' statement' will be introduced in TypeCobol to authorize the MOVE. This should be used in limited statements (otherwise it is better to declare identifier-2 without the Strong property).
+In some case it is however necessary to initialize a group item, to do this a new option of the 'MOVE' statement' will be introduced in TypeCobol to authorize the MOVE. This should be used in limited statements (otherwise it is better to declare identifier-2 without the Strong/Strict property).
 
 
 ## TypeCobol rules 
