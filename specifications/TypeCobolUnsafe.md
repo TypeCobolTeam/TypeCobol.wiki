@@ -8,7 +8,7 @@ move literal-1                  to identifier-2
 move corresponding identifier-1 to identifier-2
 ```
 
-##Cobol 2002 rules
+## Cobol 2002 rules
 In Cobol 2002 a `Move` with a Strong typed receiver implies that the sending identifier is declared with the same strong type.
  
  
