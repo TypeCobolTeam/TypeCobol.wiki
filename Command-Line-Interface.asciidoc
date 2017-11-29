@@ -59,6 +59,11 @@ The `{PATH}` can contains wildcard (`*`).
 
 | `--autoremarks`
 | Custom EI : Generate the REMARKS COPY special comment
+
+| `--outputFormat`
+| Possible values: `Cobol85` (default), `PublicSignatures`
+| `Cobol85`: generate a Cobol 85 file from TypeCobol
+| `PublicSignatures`: From a TypeCobol source, only keep public procedure signatures and public Typedef.
 |===
 
 
