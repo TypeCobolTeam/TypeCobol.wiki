@@ -83,6 +83,7 @@
 **Contributing**
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
+* [[How to create a release|HowToRelease]]
 * [[Architecture]]
   * [[Grammars Composition|GrammarComposition]]
 * Challenges and solutions
