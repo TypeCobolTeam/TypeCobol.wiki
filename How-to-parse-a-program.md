@@ -20,16 +20,34 @@ var compiler = new FileCompiler(project, "fileNameToParse.cbl", false);
 //First Compilation that may end because copies are missing
 compiler.CompileOnce();
 
+//Download missing copy - see explanation below
+//DownloadMissingCopy();
+
 
 var diagnostics = compiler.CompilationResultsForProgram.AllDiagnostics();
 //There should be no diagnostics
 Assert.IsFalse(diagnostics.Any());
 
-//You can also check if copy are missing
-var missingCopies = compiler.CompilationResultsForProgram.MissingCopies;
-if (missingCopies.Count > 0) {
-
-}
-
 //The whole AST is then accessible with compiler.CompilationResultsForProgram.ProgramClassDocumentSnapshot.Root
+```
+
+
+Note that there is a diagnostic for each copy missing.
+
+So if you need to download your copy from a remote location (Librarian, RTC, Git, ...) you can download them and then parse the program again.
+```C#
+private void DownloadMissingCopy(FileCompiler compiler)
+{
+            var missingCopies = compiler.CompilationResultsForProgram.MissingCopies;
+            if (missingCopies.Count > 0) {
+                //Retrieve all copies missing
+                foreach (var copyDirective in missingCopies) {
+                     //Download copy
+                     //CopyName = copyDirective.TextName
+                }
+
+                //Compile a second time with all copys
+                compiler.CompileOnce();
+            }
+}
 ```
