@@ -1,4 +1,6 @@
 # How to parse a program
+Here's a sample of C# code to parse a Cobol program and check if there is no diagnostics
+```c#
 var typeCobolOptions = new TypeCobolOptions
 {
     //Optional, the parser will stop if at least one copy is missing
@@ -22,8 +24,12 @@ compiler.CompileOnce();
 var diagnostics = compiler.CompilationResultsForProgram.AllDiagnostics();
 //There should be no diagnostics
 Assert.IsFalse(diagnostics.Any());
+
 //You can also check if copy are missing
 var missingCopies = compiler.CompilationResultsForProgram.MissingCopies;
 if (missingCopies.Count > 0) {
 
 }
+
+//The whole AST is then accessible with compiler.CompilationResultsForProgram.ProgramClassDocumentSnapshot.Root
+```
