@@ -35,15 +35,7 @@
 
 
 * [[Cobol concepts|CobolConcepts]]
-  * [[Source text|CobolSourceText]]
   * [[Program structure|CobolProgramStructure]]
-    * [[Identification|CobolIdentification]]
-    * [[Configuration|CobolConfiguration]]
-    * [[Data description|CobolDataDescription]]
-    * [[Procedures|CobolProcedure]]
-  * [[Data model|CobolDataModel]]
-  * [[Statements|CobolStatements]]
-  * [[Expressions|CobolExpressions]]
 
 
 **[[Command Line Interface|Command-Line-Interface]]**
@@ -52,11 +44,10 @@
 * [[TypeCobol Editor|EditorIntro]]
 * [[RDZ minimal integration|RDZPreprocessor]]
 
+**(Type)Cobol parser API**
+  * [[How to parse a (Type)Cobol program using our API|How-to-parse-a-program]]
 
-**TypeCobol library and analysis tools**
-* TypeCobol library user guide
-  * [[Common scenarios and code samples|TypeCobolSamplesLib]]
-  * [[TypeCobol Server interface|TypeCobolServer]]
+**TypeCobol architecture**
 * [[TypeCobol compiler architecture|TypeCobolArchitecture]]
   * [[Main phases|TypeCobolMainPhases]]
   * [[File|TypeCobolFile]]
