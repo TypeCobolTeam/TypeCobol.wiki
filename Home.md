@@ -19,9 +19,3 @@ TypeCobol allow you to use these new keywords. TypeCobol code is then translated
 
 We also provide [minimal integration with RDZ](https://github.com/TypeCobolTeam/TypeCobol/wiki/RDZPreprocessor)
 
-&nbsp;  
-
-**Version 1.0 is targeted for June 2017 !**
-
-
-
