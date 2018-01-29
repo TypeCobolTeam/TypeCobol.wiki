@@ -61,7 +61,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 
 
 
-# Version 1.1 - Types, procedures/**functions, error code** (Release for 2017/2018)
+# Version 1.1 - Types, procedures/**functions, error code** (Release for 2018)
 ## User features
 ### TypeCobol language
 * [ ] Full support for operator "::"
