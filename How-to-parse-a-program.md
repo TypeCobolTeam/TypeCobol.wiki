@@ -26,7 +26,7 @@ compiler.CompileOnce();
 
 var diagnostics = compiler.CompilationResultsForProgram.AllDiagnostics();
 //There should be no diagnostics
-Assert.IsFalse(diagnostics.Any());
+Assert.IsFalse(diagnostics.Any(d => d.Info.Severity == Severity.Error));
 
 //The whole AST is then accessible with compiler.CompilationResultsForProgram.ProgramClassDocumentSnapshot.Root
 ```
