@@ -7,7 +7,7 @@ var typeCobolOptions = new TypeCobolOptions
     //Otherwise it will continue (but expect errors if the copy is really needed)
     HaltOnMissingCopy = true,
 };
-CompilationProject project = new CompilationProject("MyProject", "root directory that contains copy", new[] { ".cpy"},  DocumentFormat.RDZReferenceFormat, typeCobolOptions);
+CompilationProject project = new CompilationProject("MyProject", "root directory", new[] { ".cpy"},  DocumentFormat.RDZReferenceFormat, typeCobolOptions);
 
 
 //Optional, 
