@@ -21,7 +21,7 @@ CALL <procedure-name>
 END-CALL?
 ```
 
-####Function invocation syntax
+#### Function invocation syntax
 ```cobol
 <function-name> ( <arguments>? )
 ```
@@ -40,13 +40,14 @@ BY? <CONTENT | REFERENCE | VALUE>
 INOUT <parameter-name>+
 ```
 
-####_OUTPUT_ clause syntax
+#### _OUTPUT_ clause syntax
 ```cobol
 OUTPUT <parameter-name>+
 ```
 
 <a name="call"/>
-#Caller / How to call a function or procedure
+
+# Caller / How to call a function or procedure
 
 ## Procedure
 ```cobol
@@ -127,6 +128,7 @@ Following rules applies to determiner if a match is successful:
 
 
 <a name="declaration"/>
+
 # How to declare a function or procedure
 
 ## Procedure declaration
