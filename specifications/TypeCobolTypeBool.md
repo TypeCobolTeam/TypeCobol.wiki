@@ -8,12 +8,8 @@ Main usages are:
 ```cobol
 SET Identifier to TRUE
 Set Identifier to false
-move true      to identifier
-move false     to identifier
 if identifier
-if identifier = true
 if not identifier
-if identifier = false
 when identifier
 ```
 
@@ -33,7 +29,8 @@ In Cobol 85, bool is translated to:
 ```cobol
 01 Identifier-value PIC X value low-value.
 88 Identifier value ‘T’.
-88 Identifier-false value ‘F’.
+88 Identifier-false value 'F' X'00' thru 'S'
+                              'U' thru X'FF'.
 ```
 ### Set
 ```cobol
