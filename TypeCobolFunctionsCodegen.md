@@ -1,8 +1,8 @@
-#Code generation for Functions and Procedure
+# Code generation for Functions and Procedure
 Each TypeCobol function or procedure translate in COBOL 85 into a program.
 This program is nested in the same `PROCEDURE DIVISION` as the original function or procedure.
 
-##Function/Procedure declaration
+## Function/Procedure declaration
 ### Example
 ```cobol
 DECLARE FUNCTION MyProcedure PRIVATE
