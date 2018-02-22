@@ -46,7 +46,6 @@
   * [[How to parse a (Type)Cobol program using our API|How-to-parse-a-program]]
 
 **TypeCobol architecture**
-* [[TypeCobol compiler architecture|TypeCobolArchitecture]]
   * [[Main phases|TypeCobolMainPhases]]
   * [[File|TypeCobolFile]]
     * [[Find on disk|TypeCobolFileLocation]]
