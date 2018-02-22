@@ -12,7 +12,6 @@
   * [[Procedures & Functions|TypeCobolFunctionNutshell]]
 
 * TypeCobol developer guide
-  * [[Concepts|TypeCobolConcepts]]
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
       * [[Dates|TypeCobolTypeDate]]
@@ -20,13 +19,12 @@
     * [[Procedures & Functions|TypeCobolFunctions]]
     * [[Namespaces|Namespaces]]
     * [[Error|TypeCobolError]] 
-* [[Detailled Rules|TypeCobolDetailledRules]] 
+* Detailled Rules 
   * [[Syntax reference|TypeCobolSyntax]]
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
     * [[UNSAFE clause|TypeCobolUnsafe]]
     * [[:: operator|TypeCobolNameQualificationSyntax]]
     * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
-    * [[Interface|TypeCobolInterfaceSyntax]] 
     * [[Error|TypeCobolErrorSyntax]] 
     * [[Pointer|Pointer]] 
   * [[Code generation|TypeCobolCodegen]]
