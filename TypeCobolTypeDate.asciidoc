@@ -1,6 +1,6 @@
 = Type Date
 
-"Date" is an intrinsic type of TypeCobol. A Date use the format `YYYYMMDD`.
+`Date` is an intrinsic type of TypeCobol. A Date use the format `YYYYMMDD`.
 
 You can use the type Date just like any other TypeCobol type.	
 ```cobol
