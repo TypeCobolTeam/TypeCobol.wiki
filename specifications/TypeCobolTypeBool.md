@@ -1,7 +1,7 @@
-"bool" is an intrinsic type of TypeCobol . A bool is limited to two values (TRUE and FALSE); this is not possible with current COBOL 85 syntax.
+`Bool` is an intrinsic type of TypeCobol . A bool is limited to two values (TRUE and FALSE); this is not possible with current COBOL 85 syntax.
 Format : 	
 ```cobol
-01 Identifier TYPE bool.
+01 Identifier TYPE Bool.
 ```
 
 Main usages are:
@@ -21,6 +21,12 @@ As content of a boolean should be restricted to values ‘TRUE’ and ‘FALSE�
  -	Initialize of a group with Booleans
 
 
+## Default value
+You can set a default value for bool just like you do in Cobol 85:
+```cobol
+01 var1 TYPE Bool value true.
+01 var2 TYPE Bool value false.
+```
 
 # Translation
 
