@@ -64,13 +64,12 @@
   * [[Type checker|TypeCobolStepTypeChecker]]
   * [[Error handler|TypeCobolStepErrorHandler]]
   * [[Code generation|TechCodeGeneration]]
-* [[API reference|APILib]]
+* [[API reference|API]]
 
 **Writing extensions**
 * [[Extension model and concepts|ExtensionConcepts]]
 * [[Common scenarios and code samples|ExtensionSamples]]
 * [[User-specific features|ExtensionSpecific]]
-* [[API reference|APIExtension]]
 
 **Contributing**
 * [[How to contribute|DevHowTo]]
@@ -82,4 +81,3 @@
   * [[Incremental challenges|DevIncremental]]
   * [[Multithreading challenges|DevMultithreading]]
   * [[Solutions|DevSolutions]]
-* [[API reference|APIDev]]
