@@ -63,8 +63,8 @@
   * [[Program class parser|TypeCobolStepParserProgramClass]]
   * [[Type checker|TypeCobolStepTypeChecker]]
   * [[Error handler|TypeCobolStepErrorHandler]]
+  * [[Grammars Composition|GrammarComposition]]
   * [[Code generation|TechCodeGeneration]]
-* [[API reference|API]]
 
 **Writing extensions**
 * [[Extension model and concepts|ExtensionConcepts]]
@@ -75,8 +75,6 @@
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
 * [[How to create a release|HowToRelease]]
-* [[Architecture]]
-  * [[Grammars Composition|GrammarComposition]]
 * Challenges and solutions
   * [[Incremental challenges|DevIncremental]]
   * [[Multithreading challenges|DevMultithreading]]
