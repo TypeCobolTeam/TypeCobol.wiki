@@ -66,11 +66,6 @@
   * [[Grammars Composition|GrammarComposition]]
   * [[Code generation|TechCodeGeneration]]
 
-**Writing extensions**
-* [[Extension model and concepts|ExtensionConcepts]]
-* [[Common scenarios and code samples|ExtensionSamples]]
-* [[User-specific features|ExtensionSpecific]]
-
 **Contributing**
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
