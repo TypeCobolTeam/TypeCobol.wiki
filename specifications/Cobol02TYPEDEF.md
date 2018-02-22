@@ -52,7 +52,8 @@ Example of TYPEDEF and TYPE use :
 ```
 
  
-
+## General Rules
+General rules that applies to all kind of types: Weak, Strict and Strong
 
 1\.  __TCTYPE_TYPEDEF_AFTER_NAME__ `TYPEDEF` clause must immediately follow type-name.
 *(source page 290 of ISO Cobol 2014)*  
@@ -134,10 +135,13 @@ OBJECT-COMPUTER. IBM-3090.
   End Program SEC2. 
   End Program PR.
 ```
-  7\. Group items can be strongly or weakly typed. A typed group item is strongly typed in any of the following cases:
-  1. __TCTYPE_GROUP_TYPED__ The item is described with a `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
-  2. __TCTYPE_ITEM_UNDER_STRONG_TYPE__ The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRONG` phrase.
+  7\. Group items can be weakly, strictly or strongly typed. 
+
+A typed group item is strictly/strongly typed in any of the following cases:
+  1. __TCTYPE_GROUP_TYPED__ The item is described with a `TYPE` clause that references a type declaration specifying the `STRICT` or `STRONG` phrase.
+  2. __TCTYPE_ITEM_UNDER_STRONG_TYPE__ The item is subordinate to a group item described with the `TYPE` clause that references a type declaration specifying the `STRICT` or `STRONG` phrase.
 *(source page 132 of ISO Cobol 2014)* 
+
 
 ```cobol
  01 TYPE-1 TYPEDEF.
@@ -150,35 +154,31 @@ OBJECT-COMPUTER. IBM-3090.
                                also strongly typed as subordinate of a strong group item.
 ```
 
-8\. __TCTYPE_NO_ELEMENTARY_STRONG__ Elementary items cannot be strongly typed.
 
-*(source page 132 of ISO Cobol 2014)* 
+8\. __TCTYPE_DEFAULT_ACCESS_MODIFIER__ By default access modifier of a `TYPEDEF `is `PRIVATE`. However this access modifier could be also explicitly set to `PRIVATE `or `PUBLIC`.
+* The `PUBLIC` phrases gives a public visibility to the TYPE. From an external program, a PUBLIC TYPE will be accessible by typing `MyPGMName::MyPublicType`. Otherwise, a `PUBLIC` `TYPEDEF` could be called only by it's name in the enclosing program.
+* The `PRIVATE `phrases gives a private visibility to the Type. Only the enclosing program and procedures/functions inside the same program can call it.
 
 ```cobol
-   01 NEW-TYPE IS TYPEDEF STRONG PIC X.    >> unauthorized as it is an elementary item
-   01 NEW-TYPE TYPEDEF STRONG.             >> correct
-      05 NEW-TYPE-PART1 PIC 9.   
+     **Default TYPEDEF is PRIVATE 
+       01 DateJulian TYPEDEF STRICT.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+
+     **Explicitly set TYPEDEF as PRIVATE 
+       01 DateJulian TYPEDEF STRICT PRIVATE.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
+
+     **Explicitly set TYPEDEF as PUBLIC 
+       01 DateJulian TYPEDEF STRICT PUBLIC.
+         10 YYYY PIC 9(04).
+         10 DDD  PIC 9(03).
 ```
 
 
-9\. __TCTYPE_STRONG_NO_VALUE__ The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
-a conditional variable. 
-
-*(source page 807 of ISO Cobol 2014)* 
-
-```cobol
-* Authorized use of Values with Elementary items
-01  TYPE_ELT TYPEDEF PIC X Value 'A'.    
-    88 TYPE-ELT-VALB VALUE 'B'.
-    88 TYPE-ELT-VALC VALUE 'C'.
-* Unauthorized use of Value as we have here a strongly typed group
-01  TYPE-GRP TYPEDEF.
-    05  TYPE-GRP-1 PIC X VALUE 'A'.
-    05  TYPE-GRP-2 PIC X VALUE 1. 
-```
-
-
-10\. Strongly-typed and Strictly-typed group items and elementary items subordinate to strongly-typed or strictly-typed group items cannot be any of
+## Strongly-typed and Strictly-type rules
+9\. Strongly-typed and Strictly-typed group items and elementary items subordinate to strongly-typed or strictly-typed group items cannot be any of
 the following: 
   1. implicitly or explicitly redefined
   2. renamed in whole or in part  (**TCTYPE_NO_RENAMES_IF_STRONG**)
@@ -213,7 +213,7 @@ PROCEDURE DIVISION
 
 
 
-11\. __TCTYPE_LIMITED_STRONG_RECEIVER__ A strongly-typed or strictly-typed group item may be referenced as a receiving operand only in one of the following:
+10\. __TCTYPE_LIMITED_STRONG_RECEIVER__ A strongly-typed or strictly-typed group item may be referenced as a receiving operand only in one of the following:
   1. a program, function or method activation as a formal parameter or returning item
   2. an INITIALIZE statement
   3. A MOVE statement
@@ -230,7 +230,7 @@ element of the operand of a VALIDATE statement.
 *(source page 807 of ISO Cobol 2014)* 
 
 
-12\. __TCTYPE_STRONG_COMPARE__ A strongly-typed or strictly group item can be compared only with another strongly-typed group item of the same type. 
+11\. __TCTYPE_STRONG_COMPARE__ A strongly-typed or strictly group item can be compared only with another strongly-typed group item of the same type. 
 *(source page 807 of ISO Cobol 2014)* 
  1. A strongly typed or a strictly-typed receiving variable of a move statement can only receive value from a variable of the same type.
     ```cobol
@@ -246,25 +246,33 @@ element of the operand of a VALIDATE statement.
 
      ~~`move NonTypedDateJulian  to MyDate2`~~   It's Not allowed because NonTypedDateJulian is not of type DateJulian
 
-13\. __TCTYPE_DEFAULT_ACCESS_MODIFIER__ By default access modifier of a `TYPEDEF `is `PRIVATE`. However this access modifier could be also explicitly set to `PRIVATE `or `PUBLIC`.
-* The `PUBLIC` phrases gives a public visibility to the TYPE. From an external program, a PUBLIC TYPE will be accessible by typing `MyPGMName::MyPublicType`. Otherwise, a `PUBLIC` `TYPEDEF` could be called only by it's name in the enclosing program.
-* The `PRIVATE `phrases gives a private visibility to the Type. Only the enclosing program and procedures/functions inside the same program can call it.
-
-```cobol
-     **Default TYPEDEF is PRIVATE 
-       01 DateJulian TYPEDEF STRICT.
-         10 YYYY PIC 9(04).
-         10 DDD  PIC 9(03).
-
-     **Explicitly set TYPEDEF as PRIVATE 
-       01 DateJulian TYPEDEF STRICT PRIVATE.
-         10 YYYY PIC 9(04).
-         10 DDD  PIC 9(03).
-
-     **Explicitly set TYPEDEF as PUBLIC 
-       01 DateJulian TYPEDEF STRICT PUBLIC.
-         10 YYYY PIC 9(04).
-         10 DDD  PIC 9(03).
-```
 
     
+
+## Strongly-typed rules
+12\. __TCTYPE_NO_ELEMENTARY_STRONG__ Elementary items cannot be strongly typed.
+
+*(source page 132 of ISO Cobol 2014)* 
+
+```cobol
+   01 NEW-TYPE IS TYPEDEF STRONG PIC X.    >> unauthorized as it is an elementary item
+   01 NEW-TYPE TYPEDEF STRONG.             >> correct
+      05 NEW-TYPE-PART1 PIC 9.   
+```
+
+
+13\. __TCTYPE_STRONG_NO_VALUE__ The data description entry of a strongly-typed group item cannot contain a VALUE clause, nor can the item be
+a conditional variable. 
+
+*(source page 807 of ISO Cobol 2014)* 
+
+```cobol
+* Authorized use of Values with Elementary items
+01  TYPE_ELT TYPEDEF PIC X Value 'A'.    
+    88 TYPE-ELT-VALB VALUE 'B'.
+    88 TYPE-ELT-VALC VALUE 'C'.
+* Unauthorized use of Value as we have here a strongly typed group
+01  TYPE-GRP TYPEDEF.
+    05  TYPE-GRP-1 PIC X VALUE 'A'.
+    05  TYPE-GRP-2 PIC X VALUE 1. 
+```
