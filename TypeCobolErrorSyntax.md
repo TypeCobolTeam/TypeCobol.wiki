@@ -1,4 +1,6 @@
-# Error code in TypeCobol
+# **Rules detailled here are not implemented yet **
+
+
 ## How to represent an error
 * __TCERR_INTRINSIC_TYPE__ Error are represented with the intrinsic type _ErrorCode_. This type is defined like this:
 ```cobol
