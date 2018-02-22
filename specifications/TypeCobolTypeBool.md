@@ -28,6 +28,8 @@ You can set a default value for bool just like you do in Cobol 85:
 01 var2 TYPE Bool value false.
 ```
 
+By default, the value is `false`.
+
 # Translation
 
 ## Translation in Cobol 85
