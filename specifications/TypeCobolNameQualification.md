@@ -1,7 +1,5 @@
 # `::` operator
 
-# TODO
-
 ## Format 
 
 ```
@@ -27,6 +25,74 @@ Instead of saying
 		``‘A of B’`` or ``‘A in B’`` 
 we will use a new syntax based on ``‘::’`` operator 
 		``‘B::A’``
+
+
+
+
+## TYPECOBOL to COBOL translation
+
+The following sentence:
+```
+A::B::C
+```
+will be translated as:
+```cobol
+C OF B OF A
+```
+
+
+## TYPECOBOL examples 
+
+### WORKING-STORAGE SECTION.
+
+```cobol
+01 GR1.
+   02 GR11.
+      05 ELT11   PIC X.
+
+01 GR2.
+   02 GR21.
+      05 ELT11   PIC X.
+01  GRX          PIC X(100).
+```
+
+### PROCEDURE DIVISION.
+
+```
+MOVE GR1::GR11::ELT11   TO GRX
+MOVE GR2::GR21::ELT11   TO GRX
+```
+In COBOL providing the complete hierarchical path is not mandatory. It is only needed to give minimal group names to avoid any ambiguity on elementary items.
+TypeCobol respect the same logic.
+
+
+## Multi dimensional tables  
+
+In Cobol language for a multi-dimensional table, all subscripts are specified after the elementary item.
+Operator ``::`` use the same logic.
+
+ 
+Examples
+```cobol
+01 A.
+    02 B OCCURS 10.
+      03 C.
+        04 D1 PIC X(10).
+        04 D2 PIC X(10) OCCURS 10.
+```
+
+To address a `D2` item we could use one of the following syntax:
+```cobol
+D2 OF A (x y)
+A::D2(x y)
+```
+```cobol
+D2 OF C OF B OF A (x y)
+A::B::C::D2(x y)
+```
+
+
+
 
 
 ## Cobol examples 
@@ -117,115 +183,3 @@ MOVE ELT21                  TO GRX
 **(5)**, **(6)**: With indication of sub-group or group, our item `ELT11` is uniquely defined.
 
 **(7)**, **(8)**, **(9)**, **(10)**: As `ELT21` is only declared once, we can use it with all the hierarchy, part of it, or only the elementary item.
-
-
-## TYPECOBOL to COBOL translation
-
-The following sentence:
-```
-A :: B :: C
-```
-will be translated as:
-```cobol
-C OF B OF A
-```
-
-
-## TYPECOBOL examples 
-
-### WORKING-STORAGE SECTION.
-
-```cobol
-01 GR1.
-   02 GR11.
-      05 ELT11   PIC X.
-   02 GR12.
-      05 ELT11   PIC X.
-   02 GR13.
-      05 ELT12   PIC X.
-
-01 GR2.
-   02 GR21.
-      05 ELT11   PIC X.
-   02 GR22.
-      05 ELT21   PIC X.
-01  GRX          PIC X(100).
-```
-
-### PROCEDURE DIVISION.
-
-```
-MOVE GR1::GR11::ELT11   TO GRX
-MOVE GR2::GR21::ELT11   TO GRX
-```
-In COBOL providing the complete hierarchical path is not mandatory: it is only needed to give minimal group names to avoid any ambiguity on elementary items.
-In TypeCobol however, as a rule of thumb, the complete path to the elementary item should always be provided. Even if some parts of the path could be made implicit, in the general case, being explicit improves code readability and sustainibility.
-
-## Multi dimensional tables  
-
-In Cobol language for a multi-dimensional table, all subscripts are specified after the elementary item.
-With TypeCobol and new ``::`` operator, each subscript will be mentioned at the exact level of the occurrence.
-Objective is to improve understanding and readability by using subscript at the level of the occursed element or group.
-
-
- 
-Examples
-```cobol
-01 A.
-    02 B OCCURS 10.
-      03 C.
-        04 D1 PIC X(10).
-        04 D2 PIC X(10) OCCURS 10.
-
-01 AA.
-    02 B OCCURS 10.
-      03 C.
-        04 D1 PIC X(10).
-        04 D2 PIC X(10) OCCURS 10.
-```
-
-In Cobol to address a `D2` item we could use one of the following syntax:
-```cobol
-D2 OF A (x y)
-```
-```cobol
-D2 OF C OF A (x y)
-```
-```cobol
-D2 OF B OF A (x y)
-```
-```cobol
-D2 OF C OF B OF A (x y)
-```
-
-Suggested syntax in TypeCobol with ``::`` operator
-```cobol
-A :: B (x) :: C :: D2 (y)
-```
-
-## Specific case : unnamed groups
-
-In Cobol, declaration of elements or groups not used without a name is possible.
-For Cobol syntax there is no impact because if we want to qualify an element of a group it is not necessary to give the complete hierarchy. 
-The Cobol syntax for multi dimensional table is also not impacted by this, i.e. :
-
-```cobol
-01  GROUPE.
-    05            OCCURS 5.
-			10   		OCCURS 5.
-				15 ELEMENT1 PIC X.
-```
-In Cobol syntax we have all subscripts at the end then we address with 
-```cobol
-	ELEMENT-1 (i j)
-```
-Or
-```cobol
-	ELEMENT-1 OF GROUPE (i j)
-```
-
-This has an impact on TypeCobol new operator ``‘::’`` because we should use some subscript without any name :
-```cobol
-GROUPE::(i)::(j)::ELEMENT1
-```
-It should be considered as a best practice to avoid these groups.
