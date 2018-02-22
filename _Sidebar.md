@@ -14,7 +14,7 @@
 * TypeCobol developer guide
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
-      * [[Dates|TypeCobolTypeDate]]
+      * [[Date|TypeCobolTypeDate]]
     * [[:: operator|TypeCobolNameQualification]]
     * [[Procedures & Functions|TypeCobolFunctions]]
     * [[Namespaces|Namespaces]]
