@@ -75,7 +75,3 @@
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
 * [[How to create a release|HowToRelease]]
-* Challenges and solutions
-  * [[Incremental challenges|DevIncremental]]
-  * [[Multithreading challenges|DevMultithreading]]
-  * [[Solutions|DevSolutions]]
