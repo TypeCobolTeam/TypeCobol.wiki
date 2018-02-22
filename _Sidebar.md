@@ -24,6 +24,7 @@
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
     * [[UNSAFE clause|TypeCobolUnsafe]]
     * [[:: operator|TypeCobolNameQualificationSyntax]]
+      * [[:: operator with Index|TypeCobolIndexQualification]]
     * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
     * [[Error|TypeCobolErrorSyntax]] 
     * [[Pointer|Pointer]] 
