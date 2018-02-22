@@ -17,7 +17,7 @@ These type definitions act like templates that can be used, using the `TYPE` cla
 ## Syntax
 __Format : `TYPEDEF` clause__
 ```cobol
-type-name TYPEDEF (STRICT | STRONG)
+type-name TYPEDEF (STRICT | STRONG) (PRIVATE | PUBLIC)
 ```
 
 Use of the defined user types is done with TYPE clause.
