@@ -20,7 +20,7 @@
     * [[Namespaces|Namespaces]]
     * [[Error|TypeCobolError]] 
 * Detailled Rules 
-  * [[Syntax reference|TypeCobolSyntax]]
+  * Syntax reference
     * [[TYPE & TYPEDEF clauses|Cobol02TYPEDEF]]
     * [[UNSAFE clause|TypeCobolUnsafe]]
     * [[:: operator|TypeCobolNameQualificationSyntax]]
