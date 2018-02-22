@@ -1,5 +1,3 @@
-# Pointer
-
 ## The need
 In Cobol 85 pointers, cannot be incremented or decremented by a numeric variable (like in C for example).
 
