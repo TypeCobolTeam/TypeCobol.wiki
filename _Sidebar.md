@@ -35,8 +35,6 @@
     * [[Error|TypeCobolErrorCodeGen]] 
 
 
-* [[Cobol concepts|CobolConcepts]]
-  * [[Program structure|CobolProgramStructure]]
 
 
 **[[Command Line Interface|Command-Line-Interface]]**
@@ -65,6 +63,10 @@
   * [[Error handler|TypeCobolStepErrorHandler]]
   * [[Grammars Composition|GrammarComposition]]
   * [[Code generation|TechCodeGeneration]]
+
+**(Type)Cobol concepts / reference doc**
+* [[Cobol concepts|CobolConcepts]]
+  * [[Program structure|CobolProgramStructure]]
 
 **Contributing**
 * [[How to contribute|DevHowTo]]
