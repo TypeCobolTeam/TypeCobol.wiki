@@ -11,7 +11,7 @@
   * [[Types|TypeCobolTypesNutshell]]
   * [[Procedures & Functions|TypeCobolFunctionNutshell]]
 
-* TypeCobol developer guide
+* TypeCobol concepts
     * [[Types|TypeCobolTypes]]
       * [[Booleans|TypeCobolTypeBool]]
       * [[Date|TypeCobolTypeDate]]
