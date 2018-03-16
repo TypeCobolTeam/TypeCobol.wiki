@@ -2,7 +2,7 @@ Welcome to the TypeCobol wiki!
 
 &nbsp;
 
-TypeCobol is a superset to [COBOL 85](https://en.wikipedia.org/wiki/COBOL) currently in development.   
+TypeCobol is a superset to [COBOL 85](https://en.wikipedia.org/wiki/COBOL).   
 
 Following features are implemented:
 - [Type mechanism](https://github.com/TypeCobolTeam/TypeCobol/wiki/TypeCobolTypesNutshell)
