@@ -1,15 +1,31 @@
 # Git commit rules
+
+## In a nutshell
 - A commit must not fail a build. Most important!
 - It should be made of one logical unit of change - whether a single line/character or a whole file/class with corresponding changes in other parts of code, still following #1.
+   - It shouldn't have any value if done partly
 - What is a logical unit of change? In terms of git, if you can specify the changes in the commit message in least number of characters, in one sentence (without ANDs of-course), and you can not break that description further into smaller units, that I call one unit.
 - Commit message should clearly specify the essence of the commit.
   - Use infinitive verbs like Fix, Merge, ... Instead of Fixed, Merged.
 - Commit message should be small, typically no greater than 80 chars. Any more elaboration should be part of the description.
+-  It shouldn't contain a lot of diff noise (whitespace and style changes, unless the commit is specific for that)
 
 - separate code reformatting into specific commit
 - A commit must always be linked to an issue, exceptions are:
    - Code reformatting
    - Typo correction
+
+
+## How to write commit messages:
+### DO
+Write the summary line and description of what you have done in the imperative mode, that is as if you were commanding someone. Start the line with "Fix", "Add", "Change" instead of "Fixed", "Added", "Changed".
+Always leave the second line blank.
+Line break the commit message (to make the commit message readable without having to scroll horizontally in gitk).
+### DON'T
+Don't end the summary line with a period - it's a title and titles don't end with a period.
+### Tips
+If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using git add -p.
+
 
 # References
 ## Git commit granularity
@@ -22,3 +38,4 @@ https://sethrobertson.github.io/GitBestPractices/
 
 ## How to write commit messages
 https://chris.beams.io/posts/git-commit/
+https://github.com/erlang/otp/wiki/writing-good-commit-messages
