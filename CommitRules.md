@@ -5,15 +5,20 @@
 - It should be made of one logical unit of change - whether a single line/character or a whole file/class with corresponding changes in other parts of code, still following #1.
    - It shouldn't have any value if done partly
 - What is a logical unit of change? In terms of git, if you can specify the changes in the commit message in least number of characters, in one sentence (without ANDs of-course), and you can not break that description further into smaller units, that I call one unit.
-- Commit message should clearly specify the essence of the commit.
-  - Use infinitive verbs like Fix, Merge, ... Instead of Fixed, Merged.
-- Commit message should be small, typically no greater than 80 chars. Any more elaboration should be part of the description.
--  It shouldn't contain a lot of diff noise (whitespace and style changes, unless the commit is specific for that)
+- Commit message is composed of:
+  - A title that starts with "Issue `#xxx`, `Verb` `title`".
+    - The title should not exceed 80 characters. Any more elaboration should be part of the description.
+    - `#xxx` : Is the reference to an issue
+    - `Verb` : Use infinitive verbs like Fix, Merge, ... Instead of Fixed, Merged.
+    - `title` : description of the commit. No `.` at the end
+  - A blank line followed by a description (optional)
+- It shouldn't contain a lot of diff noise (whitespace and style changes, unless the commit is specific for that)
+- A commit must always be linked to an issue (except cases in following item)
+- Use separate commit with no associated Issue for:
+  - Code reformatting
+  - Remove dead code
+  - Fix typo
 
-- separate code reformatting into specific commit
-- A commit must always be linked to an issue, exceptions are:
-   - Code reformatting
-   - Typo correction
 
 
 ## How to write commit messages:
