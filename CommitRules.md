@@ -6,7 +6,7 @@
    - It shouldn't have any value if done partly
 - What is a logical unit of change? In terms of git, if you can specify the changes in the commit message in least number of characters, in one sentence (without ANDs of-course), and you can not break that description further into smaller units, that I call one unit.
 - Commit message is composed of:
-  - A title that starts with "Issue `#xxx`, `Verb` `title`".
+  - A title whose pattern is "Issue `#xxx`, `Verb` `title`".
     - The title should not exceed 80 characters. Any more elaboration should be part of the description.
     - `#xxx` : Is the reference to an issue
     - `Verb` : Use infinitive verbs like Fix, Merge, ... Instead of Fixed, Merged.
@@ -30,6 +30,9 @@ Line break the commit message (to make the commit message readable without havin
 Don't end the summary line with a period - it's a title and titles don't end with a period.
 ### Tips
 If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using git add -p.
+
+## Git tips
+- if your file contains changes about different issues, use "git add -p" to split changes into separate commit
 
 
 # References
