@@ -22,14 +22,27 @@
 
 
 ## How to write commit messages:
-### DO
-Write the summary line and description of what you have done in the imperative mode, that is as if you were commanding someone. Start the line with "Fix", "Add", "Change" instead of "Fixed", "Added", "Changed".
-Always leave the second line blank.
-Line break the commit message (to make the commit message readable without having to scroll horizontally in gitk).
+- Separate title from body with a blank line
+  - Always leave the second line blank.
+- Limit the title line to 50 characters
+- Capitalize the title line
+- Do not end the title line with a period
+- Use the imperative mood in the title line
+  - Write the summary line and description of what you have done in the imperative mode, that is as if you were commanding someone. Start the line with "Fix", "Add", "Change" instead of "Fixed", "Added", "Changed".
+- Wrap the body at 72 characters
+  - Line break the commit message (to make the commit message readable without having to scroll horizontally in gitk).
+- Use the body to explain what and why vs. how
+
+
+
+
 ### DON'T
 Don't end the summary line with a period - it's a title and titles don't end with a period.
 ### Tips
 If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using git add -p.
+
+
+See https://chris.beams.io/posts/git-commit/ for complete explanation. Especially why there rules exists.
 
 ## Git tips
 - if your file contains changes about different issues, use "git add -p" to split changes into separate commit
