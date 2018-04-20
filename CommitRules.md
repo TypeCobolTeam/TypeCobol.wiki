@@ -44,13 +44,8 @@ Description (optional)
 
 
 
-
 ## Tips
 - If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using git add -p.
-
-  - See https://chris.beams.io/posts/git-commit/ for complete explanation. Especially why there rules exists.
-
-
 - if your file contains changes about different issues, use "git add -p" to split changes into separate commit
 
 
