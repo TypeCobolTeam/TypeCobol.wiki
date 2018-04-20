@@ -2,7 +2,8 @@
 
 ## In a nutshell
 - A commit must not fail a build. Most important!
-- It should be made of one logical unit of change - whether a single line/character or a whole file/class with corresponding changes in other parts of code, still following #1.
+- Don't Commit Half-Done Work
+   - A commit should be made of one logical unit of change - whether a single line/character or a whole file/class with corresponding changes in other parts of code, still following #1.
    - It shouldn't have any value if done partly
 - What is a logical unit of change? In terms of git, if you can specify the changes in the commit message in least number of characters, in one sentence (without ANDs of-course), and you can not break that description further into smaller units, that I call one unit.
 - It shouldn't contain a lot of diff noise (whitespace and style changes, unless the commit is specific for that)
