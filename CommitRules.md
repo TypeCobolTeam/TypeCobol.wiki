@@ -28,22 +28,23 @@
 
 ### Pattern of a commit message
 ```cobol
-WI #xxx Verb summary
+GitHubVerbOrWI #xxx Verb summary
 
 Description (optional)
 ```
 
 - Summary line(s):    
+  - `GitHubVerbOrWI` : If you want to automatically close the issue when your commit is pushed to the default branch of the repo. You can use of one this keyword : `Close`, `Fix`. Otherwise just use `WI`.
   - `#xxx` : Is the reference to an issue
-  - `Verb` : Use infinitive verbs like Fix, Merge, ... Instead of Fixed, Merged.
+  - `Verb` : 
+    - If you used `Fix` before, then skip `Verb`
+    - Otherwise Use infinitive verbs like Add, Refactor, Merge, ... Instead of Added, Refactored, Merged.
   - `Summary` : description of the commit. 
   - Do not end the title line with a period
   - Try to limit the summary line(s) to 80 characters. Any more elaboration should be part of the description.
 
 - Next lines (optional):
   - If there is a description, the second line must be blank
-
-
 
 ## Tips
 - If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using git add -p.
