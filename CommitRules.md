@@ -20,6 +20,7 @@
 
 ## How to write commit messages:
 - Use the message to explain what and why vs. how
+- Never start a line with `#` because these lines will be interpreted as comment by some git command (like rebase)
 - Wrap each line of the message at 72 characters
   - Line break the commit message (to make the commit message readable without having to scroll horizontally in gitk).
 - Use the imperative mood
