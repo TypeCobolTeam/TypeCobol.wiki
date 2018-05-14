@@ -70,4 +70,5 @@
 **Contributing**
 * [[How to contribute|DevHowTo]]
 * [[Guidelines|DevGuidelines]]
+* [[Commit guidelines|CommitRules]]
 * [[How to create a release|HowToRelease]]
