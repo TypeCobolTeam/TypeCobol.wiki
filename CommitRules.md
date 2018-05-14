@@ -39,7 +39,7 @@ Description (optional)
   - `#xxx` : Is the reference to an issue
   - `Verb` : 
     - If you used `Fix` before, then skip `Verb`
-    - Otherwise Use infinitive verbs like Add, Refactor, Merge, ... Instead of Added, Refactored, Merged.
+    - Otherwise Use infinitive verbs like Add, Refactor, Merge, ... Instead of Added, Adding, Refactored, Merged.
   - `Summary` : description of the commit. 
   - Do not end the title line with a period
   - Try to limit the summary line(s) to 80 characters. Any more elaboration should be part of the description.
