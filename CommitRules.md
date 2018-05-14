@@ -63,4 +63,5 @@ https://sethrobertson.github.io/GitBestPractices/
 
 ## How to write commit messages
 https://chris.beams.io/posts/git-commit/
+
 https://github.com/erlang/otp/wiki/writing-good-commit-messages
