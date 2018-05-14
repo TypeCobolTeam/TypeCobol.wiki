@@ -27,6 +27,7 @@
       * [[:: operator with Index|TypeCobolIndexQualification]]
     * [[Procedures & Functions|TypeCobolFunctionsSyntax]]
     * [[Error|TypeCobolErrorSyntax]] 
+    * [[Comment|TypeCobolComment]] 
     * [[Pointer|Pointer]] 
   * [[Code generation|TypeCobolCodegen]]
     * [[Type |TypeCobolTypeCodegen]]
