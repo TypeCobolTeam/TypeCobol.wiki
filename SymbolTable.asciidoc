@@ -8,11 +8,34 @@ A SymbolTable always has an enclosing symboltable except for intrinsic scope. Th
 
 * *Namespace Scope* : This scope is the first one enclosed into Intrinsic Scope. The namespace scope contains all the program already parsed by the TypeCobol Parser. It’s really usefull to find back some public function or procedure in another program but also a public type which is not referenced into intrinsic scope. The use of Namespace scope to find a function or a type into a program is to use a Namespace represented by a `QualifiedName` like MYPGM::PublicFunction.
 
-* *Global Scope* : Global Scope is enclosed by NameSpace symbol table. The Global scope contains all the variables declared in a DATA DIVISION as GLOBAL. This will expose all the GLOBAL variables to the entire program in which they are declared and for all nested programs contained in the main program. 
+* *Global-Storage Scope* : The Global-Storage scope is used to store variables that will be available for any program in a Cobol Module. (Like MainPGM, Nested program, Stacked Program). The Global-Storage scope will store all the variables declared inside a Global-Storage Section. Global-Storage variables will also be available inside Procedure/Function core. 
 
-* *Program Scope* : Program Scope is enclosed by Global Scope. The program scope will contain the current source program being parsed, all the variables declared in DATA DIVISION *whithout* GLOBAL are going to be visible to the entire program in which they are declared. 
+* *Global Scope* : Global Scope is enclosed by Global-Storage symbol table. The Global scope contains all the variables declared in a DATA DIVISION as GLOBAL. This will expose all the GLOBAL variables to the entire program in which they are declared and for all nested programs contained in the main program. 
+
+* *Declaration Scope* : Declaration scope is enclosed by Global Scope symbol table. This scope will store all the available procedure/function and types declared inside the program. 
+
+* *Program Scope* : Program Scope is enclosed by Declaration Scope. The program scope will contain the current source program being parsed, all the variables declared in DATA DIVISION *whithout* GLOBAL are going to be visible to the entire program in which they are declared. 
 
 * *Function Scope* : Function Scope is enclosed by Program Scope. It will contain all the function and procedure of the current parsed program. 
+
+[format="csv",options="header"]
+|===================================================
+,Declared in,,program,others procedures,nested program,procedure in nested,stacked program,procedure in stacked
+Variable,program,working or local without global,Y,,,,,
+Variable,program,global,Y,,Y,,,
+Variable,program,global-storage,Y,Y,Y,Y,,
+,,,,,,,,
+Type,program,(private by default),Y,Y,,,,
+Type,program,global,Y,Y,Y,Y,,
+Type,program,private global,Y,Y,Y,Y,,
+Type,program,public,Y,Y,Y with program prefix,Y with program prefix,Y with program prefix,Y with program prefix
+Type,program,public global,Y,Y,Y,Y,Y with program prefix,Y with program prefix
+,,,,,,,,
+Type,procedure,(private by default),Y,Y,,,,
+Type,procedure,global (forbiden),,,,,,
+Type,procedure,public,Y,Y,Y with program prefix,Y with program prefix,Y with program prefix,Y with program prefix
+
+|===================================================
   
 
 == Where is it use ? 
