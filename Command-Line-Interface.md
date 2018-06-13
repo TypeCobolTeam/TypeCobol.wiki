@@ -81,7 +81,7 @@ ________________________________________________________________________________
 |	1028	|	CopiesError				|	Copies files given are unreachable.																																				|
 |	1029	|	DependenciesError		|	Dependencies files given are unreachable.																																		|
 |	1030	|	MaxDiagnosticsError		|	Maximum diagnostics	have to be an integer.																																		|
-|	1031	|	OutputFormatError		|	Unexpected parameter given for Output format option. Accepted parameters are Cobol85/0(default), PublicSignature/1.																|
+|	1031	|	OutputFormatError		|	Unexpected parameter given for Output format option. Accepted parameters are Cobol85/0(default), PublicSignature/1, MixedTransform/3.																|
 |	1032	|	ExpandingCopyError		|	Expanding copy path given is unreachable.																															|
 |	1033	|	ExtractusedCopyError	|	Extractused copy path given is unreachable.																																	|
 |			|							|																																													|
