@@ -26,6 +26,7 @@ Command Line Interface (TypeCobol.CLI)
 |		h		|	help				|		N		|		 ----			|	N		|					|										|	Output a usage message and exit.
 |		V		|	version				|		N		|		 ----			|	N		|					|										|	Output the version number of " + PROGNAME + " and exit.
 |		p		|	pipename			|		N		|		 string			|	N		| TypeCobol.Server	|										|	Pipename used if running as server. Default: "TypeCobol.Server"
+|		cmr		|	copymovereport			|		N		|		 {PATH}			|			| 	|										|	{PATH} to Report all Move and Initialize statements that target a COPY.
 
 
 
