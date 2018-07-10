@@ -247,8 +247,6 @@ Compared to a nested program declaration, a procedure or function declaration ha
     * __TCRFUN_DECLARATION_NO_DUPLICATE_NAME__ No `LINKAGE SECTION` item can have the same name as a parameter declared as `INPUT`, `OUTPUT`, `IN-OUT` or `RETURNING`.
 * `PROCEDURE DIVISION` is equivalent to COBOL 85 program, with the following exceptions:
     * __TCRFUN_DECLARATION_NO_USING__ The `USING` phrase is not allowed.
-    * __TCRFUN_DECLARATION_NO_DECLARATIVES__ [[http://www.teamtown.com/happinesslocator/images/qm_icon.gif]]
-`DECLARATIVES` are not allowed.
 * __TCRFUN_MANDATORY_END_DECLARE__ The `END-DECLARE.` phrase is mandatory.
 
 * __TCRFUN_LIBRARY_PROCEDURE_NO_USING__ 
