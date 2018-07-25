@@ -62,6 +62,7 @@
   * [[Error handler|TypeCobolStepErrorHandler]]
   * [[Grammars Composition|GrammarComposition]]
   * [[Code generation|TechCodeGeneration]]
+  * [[TypeCobol Incremental Pipeline|TypeCobolIncrementalPipeline]]
 
 **(Type)Cobol concepts / reference doc**
 * [[Cobol concepts|CobolConcepts]]
