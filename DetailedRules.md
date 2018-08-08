@@ -3,6 +3,9 @@ In our wiki, a detailed rules is identifier by an unique name starting with `TC`
 - `TCNS` for namespace
 - `TCRFUN` for function and procedure
 
+For Codegen rules, we add: `_CGEN` just after the prefix:
+- `TCNS_CGEN` for codegen of namespace
+- `TCRFUN_CGEN` for codegen of function and procedure
 
 Visually we use bold and italic:
 _**TCNS_ONLY_MAIN_CAN_DECLARE_NS**_
