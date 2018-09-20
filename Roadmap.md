@@ -34,7 +34,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * Incremental parsing is done till syntactic phase
 
 
-# Version 1.1 - Implement Language Server (Marc 2018)
+# Version 1.1 - Implement Language Server (March 2018)
 Implement LanguageServer protocol for : 
 * parsing in real time
 * completion
