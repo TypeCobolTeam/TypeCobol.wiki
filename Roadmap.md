@@ -1,7 +1,7 @@
 Here is a list of features we would like to be implemented, grouped by milestone.
 
 
-# Version 1.0 - Types and procedures
+# Version 1.0 - Types and procedures (June 2017)
 ## User features
 
 ### TypeCobol language
@@ -34,7 +34,7 @@ Here is a list of features we would like to be implemented, grouped by milestone
 * Incremental parsing is done till syntactic phase
 
 
-# Version 1.1 - Implement Language Server
+# Version 1.1 - Implement Language Server (Marc 2018)
 Implement LanguageServer protocol for : 
 * parsing in real time
 * completion
@@ -42,7 +42,7 @@ Implement LanguageServer protocol for :
 * go to definition
 
 
-# Version 1.2 - Optimization
+# Version 1.2 - Optimization (June 2018)
 * Migration from Antlr to CUPS. Semantic phase is now 10x faster.
 
-# Version 1.3 - Namespace support
+# Version 1.3 - Namespace support (end of 2018)
