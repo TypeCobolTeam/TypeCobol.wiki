@@ -9,7 +9,6 @@
 * In a nutshell
   * [[Types|TypeCobolTypesNutshell]]
   * [[Type samples|TypesSample]]
-  * [[Common scenarios and code samples|TypeCobolSamples]]
   * [[Procedures & Functions|TypeCobolFunctionNutshell]]
 
 * TypeCobol concepts
