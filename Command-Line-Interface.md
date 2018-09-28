@@ -3,30 +3,30 @@ Command Line Interface (TypeCobol.CLI)
 
 ## List of parameters
 
-| name(min) | name (full)        | needed        | arguments          | default value          | description
+| name(min) | name (full)        | needed        | arguments          | default value    | description
 |:---------:|:------------------:|:-------------:|:------------------:|:----------------:|:------------------------------------------------------------
-|     i     | input              |       Y       | {PATH}(1)          |                  |	{PATH} to an input file to parse. This option can be specified more than once
-|     o     | output             |       N       | {PATH}(1)(2)       |                  |	{PATH} to an ouput file where to generate code. This option can be specified more than once
-|     d     | diagnostics        |       N       | {PATH}(2)          |                  |	{PATH} to the error diagnostics file
-|     s     | skeletons          | N(Y if ets=5) | {PATH}             |                  |	{PATH} to the skeletons file
-|     a     | autoremarks        |       N       | ----               |                  |	Enable automatic remarks creation while parsing and generating Cobol
-|     hc    | haltonmissingcopy  |       N       | {PATH}(2)          |                  |	HaltOnMissing Copy will generate a file to list all the absent copies
-|     ets   | exectostep         |       N       | [0-5]|string       |	Generate(5)      |	ExecToStep will execute TypeCobol Compiler until the included given step (Scanner/0, Preprocessor/1, SyntaxCheck/2, SemanticCheck/3, CrossCheck/4, Generate/5)
-|     e     | encoding           |       N       | "rdz"|"zos"|"utf8" |	rdz              |	{ENCODING} of the file(s) to parse. It can be one of "rdz" (this is the default), "zos" or "utf8". If this option is not present, the parser will attempt to guess the {ENCODING} automatically
-|     y     | intrinsic          |       N       | {PATH}1            |                  |	{PATH} to intrinsic definitions to load. This option can be specified more than once
-|     c     | copies             |       N       | {PATH}1            |                  |	Folder where COBOL copies can be found. This option can be specified more than once
-|     dp    | dependencies       |       N       | {PATH}1            |                  |	Path to folder containing programs to load and to use for parsing a generating the input program
+|     i     | input              |       Y       | {PATH}(1)          |                  | {PATH} to an input file to parse. This option can be specified more than once
+|     o     | output             |       N       | {PATH}(1)(2)       |                  | {PATH} to an ouput file where to generate code. This option can be specified more than once
+|     d     | diagnostics        |       N       | {PATH}(2)          |                  | {PATH} to the error diagnostics file
+|     s     | skeletons          | N(Y if ets=5) | {PATH}             |                  | {PATH} to the skeletons file
+|     a     | autoremarks        |       N       | ----               |                  | Enable automatic remarks creation while parsing and generating Cobol
+|     hc    | haltonmissingcopy  |       N       | {PATH}(2)          |                  | HaltOnMissing Copy will generate a file to list all the absent copies
+|     ets   | exectostep         |       N       | [0-5]/string       |	Generate(5)      | ExecToStep will execute TypeCobol Compiler until the included given step (Scanner/0, Preprocessor/1, SyntaxCheck/2, SemanticCheck/3, CrossCheck/4, Generate/5)
+|     e     | encoding           |       N       | "rdz"/"zos"/"utf8" |	rdz              | {ENCODING} of the file(s) to parse. It can be one of "rdz" (this is the default), "zos" or "utf8". If this option is not present, the parser will attempt to guess the {ENCODING} automatically
+|     y     | intrinsic          |       N       | {PATH}1            |                  | {PATH} to intrinsic definitions to load. This option can be specified more than once
+|     c     | copies             |       N       | {PATH}1            |                  | Folder where COBOL copies can be found. This option can be specified more than once
+|     dp    | dependencies       |       N       | {PATH}1            |                  | Path to folder containing programs to load and to use for parsing a generating the input program
 |     t     | telemetry          |       N       | ----               |                  | If set to true telemetry will send automatic email in case of bug and it will provide to TypeCobol Team data on your usage
-|     md    | maximumdiagnostics |       N       | int                |                  |	Wait for an int value that will represent the maximum number of diagnostics that TypeCobol have to return
-|     f     | outputFormat       |       N       | "0"|"1"|strings    |	Cobol85	         |	Output format (default is Cobol 85). (Cobol85/0, PublicSignature/1)
-|     ec    | expandingcopy      |       N       | {PATH}(2)          |                  |	Generate a file with all COPY directives expanded in the source code. This option will be executed if the Preprocessor step is enabled.
-|     exc   | extractusedcopy    |       N       | {PATH}(2)          |                  |	Generate a file with all COPIES detected by the parser
-|     k		| startServer        |       N       | "hidden"           |	NormalWindow     |   Start the server if not already started, and executes commandline. By default the server is started in window mode, '{hidden}' hide the window.
-|     1     | once               |       N       | ----               |                  |	Parse one set of files and exit. If present, this option does NOT launch the server.
-|     h     | help               |       N       | ----               |                  |	Output a usage message and exit.
-|     V     | version            |       N       | ----               |                  |	Output the version number of " + PROGNAME + " and exit.
-|     p     | pipename           |       N       | string             | TypeCobol.Server |	Pipename used if running as server. Default: "TypeCobol.Server"
-|     cmr   | copymovereport     |       N       | {PATH}             |                  |	{PATH} to Report all Move and Initialize statements that target a COPY.
+|     md    | maximumdiagnostics |       N       | int                |                  | Wait for an int value that will represent the maximum number of diagnostics that TypeCobol have to return
+|     f     | outputFormat       |       N       | "0"/"1"/strings    |	Cobol85	         | Output format (default is Cobol 85). (Cobol85/0, PublicSignature/1)
+|     ec    | expandingcopy      |       N       | {PATH}(2)          |                  | Generate a file with all COPY directives expanded in the source code. This option will be executed if the Preprocessor step is enabled.
+|     exc   | extractusedcopy    |       N       | {PATH}(2)          |                  | Generate a file with all COPIES detected by the parser
+|     k		| startServer        |       N       | "hidden"           |	NormalWindow     | Start the server if not already started, and executes commandline. By default the server is started in window mode, '{hidden}' hide the window.
+|     1     | once               |       N       | ----               |                  | Parse one set of files and exit. If present, this option does NOT launch the server.
+|     h     | help               |       N       | ----               |                  | Output a usage message and exit.
+|     V     | version            |       N       | ----               |                  | Output the version number of " + PROGNAME + " and exit.
+|     p     | pipename           |       N       | string             | TypeCobol.Server | Pipename used if running as server. Default: "TypeCobol.Server"
+|     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move and Initialize statements that target a COPY.
 
 (1): multiple paths can be specified. - (2): create the directory and file if they does not exist.
 
