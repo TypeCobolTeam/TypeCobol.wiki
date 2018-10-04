@@ -18,7 +18,7 @@
 
 
 
-## How to write commit messages:
+## How to write commit messages
 - Use the message to explain what and why vs. how
 - Never start a line with `#` because these lines will be interpreted as comment by some git command (like rebase)
 - Wrap each line of the message at 72 characters
