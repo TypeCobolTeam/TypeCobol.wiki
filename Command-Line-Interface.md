@@ -18,7 +18,7 @@ Command Line Interface (TypeCobol.CLI)
 |     dp    | dependencies       |       N       | {PATH}1            |                  | Path to folder containing programs to load and to use for parsing a generating the input program
 |     t     | telemetry          |       N       | ----               |                  | If set to true telemetry will send automatic email in case of bug and it will provide to TypeCobol Team data on your usage
 |     md    | maximumdiagnostics |       N       | int                |                  | Wait for an int value that will represent the maximum number of diagnostics that TypeCobol have to return
-|     f     | outputFormat       |       N       | "0"/"1"/strings    |	Cobol85	         | Output format (default is Cobol 85). (Cobol85/0, PublicSignature/1)
+|     f     | outputFormat       |       N       | "0"-"4"/strings    |	Cobol85	         | Cobol85/0, PublicSignature/1, ExpandingCopy/2, Cobol85Mixed/3, Documentation/4)
 |     ec    | expandingcopy      |       N       | {PATH}(2)          |                  | Generate a file with all COPY directives expanded in the source code. This option will be executed if the Preprocessor step is enabled.
 |     exc   | extractusedcopy    |       N       | {PATH}(2)          |                  | Generate a file with all COPIES detected by the parser
 |     k		| startServer        |       N       | "hidden"           |	NormalWindow     | Start the server if not already started, and executes commandline. By default the server is started in window mode, '{hidden}' hide the window.
