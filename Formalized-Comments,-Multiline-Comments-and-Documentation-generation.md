@@ -16,26 +16,191 @@ Les TokenTypes et leur TokenFamilly sont présents dans TypeCobol/Compiler/Scann
 
 Tout d’abord les balises ouvrantes et fermantes (des commentaires formalisés et multilignes) ne sont pas prises comme des commentaires standards pour qu’ils passent dans le scanner. 
 
-**[IMAGE HERE]**
+```C#
+// Comment line => return only one token with type CommentLine
+// Debug line => treated as a comment line if debugging mode was not activated
+if (textLine.Type == CobolTextLineType.Comment ||
+   (textLine.Type == CobolTextLineType.Debug && !tokensLine.InitialScanState.WithDebuggingMode))
+{
+    string lineText = textLine.Text.Trim();
+    if (!lineText.StartsWith("*<<") && !lineText.StartsWith("*>>"))
+    {
+        Token commentToken = new Token(TokenType.CommentLine, startIndex, lastIndex, tokensLine);
+        tokensLine.AddToken(commentToken);
+        return;
+    }
+}
+```
+>TypeCobol.Compiler.Scanner.Scanner.cs : 104-116
+
 
 Les balises ouvrantes sont traitées dans le switch principale :
 
-**[IMAGE HERE]**
+```C#
+// --- Main switch ---
+
+    switch (line[startIndex])
+    {
+        case '<':
+            else if (line[currentIndex - 1] == '*' && line[currentIndex + 1] == '<')
+                {
+                    if (line.Length > currentIndex + 2 && line[currentIndex + 2] == '<')
+                    {
+                        // We are in the case of a Formalize Comment start
+                        // consume the three < chars
+                        currentIndex += 3;
+                        return new Token(TokenType.FormalizedCommentsStart, startIndex-1, startIndex + 2, tokensLine);
+                    }
+                    else
+                    {
+                        // We are in the case of a Multiline comments start
+                        currentIndex += 2;
+                        return new Token(TokenType.MultilinesCommentsStart, startIndex-1, startIndex + 1, tokensLine);
+                    }
+                }
+    }
+```
+>TypeCobol.Compiler.Scanner.Scanner.cs : 728-969
+
 
 Le premier caractère visible par le scanner est le ‘<’ car le ‘*’ se trouve en colonne 7 et le scanner regarde a partir de la colonne 8. On teste quand même la présence du ‘*’ à la position n-1.
 
 
 On détecte aussi les balises ouvrantes hors colonne 7 pour mettre un warning et quand même créer les Tokens pour ne pas gêner le parsing.
 
-**[IMAGE HERE]**
+```C#
+// --- Main switch ---
+
+switch (line[startIndex])
+{
+    case '*':
+        // Multiline Comments or Formalized Comments start should begin on column 7
+        else if (line.Length > currentIndex + 2 && line[currentIndex + 1] == '<' && line[currentIndex + 2] == '<')
+        {
+            if (line.Length > currentIndex + 3 && line[currentIndex + 3] == '<')
+            { 
+                // It is a Formalized Comment start that is not well positioned
+                tokensLine.AddDiagnostic(MessageCode.WrongFormalizedCommentMarckupPosition,
+                    startIndex,
+                    startIndex + 3);
+                // consume the * char and the three < chars
+                currentIndex += 4;
+                return new Token(TokenType.FormalizedCommentsStart, startIndex, startIndex + 3, tokensLine);
+            }
+            else
+            {
+                // It is a Multiline Comment start that is not well positioned
+                tokensLine.AddDiagnostic(MessageCode.WrongMultilineCommentMarckupPosition,
+                    startIndex,
+                    startIndex + 2);
+                // We are in the case of a Multiline Comment start
+                // consume the * char and the two < chars
+                currentIndex += 3;
+                return new Token(TokenType.MultilinesCommentsStart, startIndex, startIndex + 2, tokensLine);
+            }
+        }
+}
+```
+>TypeCobol.Compiler.Scanner.Scanner.cs : 728-852
+
 
 Quand ajoute un Token de balise ouvrante ou fermante, on modifie le ScanState (MultilineScanState.cs) pour indiquer que l’on se trouve dans le contexte d’un commentaire formalisée.
 
-**[IMAGE HERE]**
+```C#
+// Inspect the new token and see if it changes the current Scan state
+switch (newToken.TokenType)
+{
+    case TokenType.FormalizedCommentsStart:
+        // Register the begin of the formalized Comments
+        InsideFormalizedComment = true;
+        break;
+    case TokenType.FormalizedCommentsStop:
+        // Register the end of the formalized Comments
+        InsideFormalizedComment = false;
+        InsideParamsField = false;
+        break;
+     case TokenType.MultilinesCommentsStart:
+        // Register the begin of the formalized Comments
+        InsideMultilineComments = true;
+        break;
+    case TokenType.MultilinesCommentsStop:
+        // Register the end of the formalized Comments
+        InsideMultilineComments = false;
+        return;
+}
+```
+>TypeCobol.Compiler.Scanner.MultilineScanState.cs : 178-261
+
 
 Pour ne pas générer des Token propre à TypeCobol qui n’ont pas de sens dans le contexte des commentaires formalisées ou des commentaires multilignes, le reste du scanne se fait dans un switch séparé du switch principale.  
 
-**[IMAGE HERE]**
+```C#
+// --- switch dedicated to formalized Comments as they are not compatible with TypeCobol grammar ---
+if (currentState.InsideFormalizedComment)
+{
+    switch (line[startIndex])
+    {
+        case ' ':
+            //SpaceSeparator=1,
+            return ScanWhitespace(startIndex);
+        case '-':
+            currentIndex++;
+            return new Token(TokenType.MinusOperator, startIndex, currentIndex - 1, tokensLine);
+        case '@':
+            currentIndex++;
+            return new Token(TokenType.AtSign, startIndex, currentIndex - 1, tokensLine); 
+        case ':':
+            currentIndex++;
+            return new Token(TokenType.ColonSeparator, startIndex, currentIndex - 1, tokensLine);
+        case '*':
+            if (line[currentIndex + 1] == '>' && line[currentIndex + 2] == '>' && line[currentIndex + 3] == '>')
+            {
+                // We are in the case of a Formalize Comment stop with the '*' on column other than 7 wich is forbidden
+                tokensLine.AddDiagnostic(MessageCode.WrongFormalizedCommentMarckupPosition,
+                    startIndex,
+                    startIndex + 3);
+                // consume the * char and the three < chars
+                currentIndex += 4;
+                return new Token(TokenType.FormalizedCommentsStop, startIndex, startIndex + 3, tokensLine);
+            }
+            currentIndex ++;
+            return new Token(TokenType.MultiplyOperator, startIndex, currentIndex - 1, tokensLine);
+        case '>':
+            if (line[currentIndex - 1] == '*' && line[currentIndex + 1] == '>' && line[currentIndex + 2] == '>')
+            {
+                // We are in the case of a Formalize Comment stop with the '*' on column 7
+                // consume the three > chars
+                currentIndex += 3;
+                return new Token(TokenType.FormalizedCommentsStop, startIndex-1, startIndex + 2, tokensLine);
+            }
+            currentIndex++;
+            return new Token(TokenType.GreaterThanOperator, startIndex, currentIndex - 1, tokensLine);
+        default:
+            // If the previous significant Token is an At Sign then the following word have to be a field keyword
+            // If the previous significant Token is a Minus Operator then the following have to be a key in case of Params field
+            if (tokensLine.ScanState.LastSignificantToken.TokenType == TokenType.AtSign ||
+                (tokensLine.ScanState.LastSignificantToken.TokenType == TokenType.MinusOperator &&
+                tokensLine.ScanState.InsideParamsField))
+            {
+                Token token = ScanCharacterString(startIndex);
+                if (tokensLine.ScanState.LastSignificantToken.TokenType == TokenType.AtSign
+                    && token.TokenFamily != TokenFamily.FormalizedCommentsFamily)
+                {
+                    tokensLine.AddDiagnostic(MessageCode.WrongFormalizedCommentKeyword, token);
+                }
+                else if (tokensLine.ScanState.LastSignificantToken.TokenType == TokenType.MinusOperator
+                    && token.TokenFamily == TokenFamily.FormalizedCommentsFamily)
+                {
+                    token.CorrectType(TokenType.UserDefinedWord);
+                }
+                return token;
+            }
+            return ScanUntilDelimiter(startIndex, TokenType.FormComsValue, "*>>>");
+    }
+}
+```
+>TypeCobol.Compiler.Scanner.Scanner.cs : 664-726
+
 
 Ainsi,  comme le scanner ne passe que dans le switch dédié aux commentaires formalisés si une balise ouvrant est trouvé, la détection de la balise fermante ne se fait que dans ce switch.
 
