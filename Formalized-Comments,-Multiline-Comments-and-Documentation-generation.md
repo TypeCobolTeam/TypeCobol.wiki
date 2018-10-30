@@ -69,9 +69,9 @@ La grammaire des commentaires formalisée se décompose comme suit :
 
 Elle est composé de : une balise ouvrante, n lignes et une balise fermante.
 Il existe trois types de lignes :
-•	Les lignes de niveau « extérieur » qui commencent par ‘’@’’ sont composé d’un mot clé + ‘’ : ’’ (optionnel, le ‘’ : ‘’ n’a qu’un but de clarté du code)  et une valeur (optionnel)
-•	Les lignes de niveau « intérieur » servant à lister des valeurs se composent de ‘’-‘’ + une valeur dans le cas d’un listing simple (pour Todo et Needs) ou de ‘’-‘’ + clé (UserDefinedWord) + ‘’ : ’’ (optionnel, toujours un but de clarté) et une valeur. Un listItem de type clé-valeur ne s’applique que à ‘@Params’.
-•	Les lignes simplement composé d’une valeur qui sera rattaché à l’instruction précédente.
+* Les lignes de niveau « extérieur » qui commencent par ‘’@’’ sont composé d’un mot clé + ‘’ : ’’ (optionnel, le ‘’ : ‘’ n’a qu’un but de clarté du code)  et une valeur (optionnel)
+* Les lignes de niveau « intérieur » servant à lister des valeurs se composent de ‘’-‘’ + une valeur dans le cas d’un listing simple (pour Todo et Needs) ou de ‘’-‘’ + clé (UserDefinedWord) + ‘’ : ’’ (optionnel, toujours un but de clarté) et une valeur. Un listItem de type clé-valeur ne s’applique que à ‘@Params’.
+* Les lignes simplement composé d’une valeur qui sera rattaché à l’instruction précédente.
 Cette grammaire s’intègre au début de celle d’une Fonction, d’une définition de type et d’une Procedure Division ainsi les token du commentaire formalisé sont inclue dans le CodeElements suivant et il n’y a donc pas de CodeElements dédié aux commentaires formalisées
  
 **[IMAGE HERE]**
