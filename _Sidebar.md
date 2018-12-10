@@ -70,6 +70,6 @@
 
 **Contributing**
 * [[How to contribute|DevHowTo]]
-* [[Guidelines|DevGuidelines]]
+* [[Git branching model|BranchingModel]]
 * [[Commit guidelines|CommitRules]]
 * [[How to create a release|HowToRelease]]
