@@ -60,6 +60,7 @@ http://gitforteams.com/resources/commit-granularity.html
 
 https://sethrobertson.github.io/GitBestPractices/
 
+https://homes.cs.washington.edu/~mernst/advice/version-control.html
 
 ## How to write commit messages
 https://chris.beams.io/posts/git-commit/
