@@ -16,7 +16,11 @@
 - Commit message respect the pattern described in the next chapter
 
 
-
+## Example
+Issue https://github.com/TypeCobolTeam/TypeCobol/issues/893 was about 2 rules.
+The developer made 2 separated commits for each rules.
+A few weeks later, 1 rule was obsolete. As there was a dedicated commit for each rule, we just had to revert the commit.
+If only commit was made for the 2 rules, it would have been more complicated.
 
 ## How to write commit messages
 - Use the message to explain what and why vs. how
