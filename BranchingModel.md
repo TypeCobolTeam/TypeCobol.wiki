@@ -19,5 +19,6 @@ Then a new PR is made on this new branch.
 ## Example
 Original PR:
 https://github.com/TypeCobolTeam/TypeCobol/pull/1125
+
 And now see the same PR but with a rewritten history:
 https://github.com/TypeCobolTeam/TypeCobol/pull/1212
