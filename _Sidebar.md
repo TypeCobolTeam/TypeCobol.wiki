@@ -45,7 +45,7 @@
 
 **(Type)Cobol parser API**
   * [[How to parse a (Type)Cobol program using our API|How-to-parse-a-program]]
-  * [[Hot to read data from a program|How-to-read-data-from-a-program]]
+  * [[How to read data from a program|How-to-read-data-from-a-program]]
 
 **TypeCobol architecture**
   * [[Main phases|TypeCobolMainPhases]]
