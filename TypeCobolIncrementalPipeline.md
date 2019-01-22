@@ -32,7 +32,7 @@ In this step, we are always located into Workspace.cs | UpdateSourceFile() metho
 File | Method | Input | Output 
 ---|---|---|---
 Workspace.cs | UpdateSourceFile() | List(TextChangedEvent) | void
-FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCopy, | void
+FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCopy, bool useAntlrProgramParsing | void
 
 **Goals**: This step is going to refresh the CodeElements of the CompilationDocument.  
 
