@@ -32,7 +32,7 @@ In this step, we are always located into Workspace.cs | UpdateSourceFile() metho
 File | Method | Input | Output 
 ---|---|---|---
 Workspace.cs | UpdateSourceFile() | List(TextChangedEvent) | void
-FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCopy, bool useAntlrProgramParsing | void
+FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCopy, | void
 
 **Goals**: This step is going to refresh the CodeElements of the CompilationDocument.  
 
@@ -47,7 +47,7 @@ After the event timer is triggered, the method RefreshSyntaxTree() is called. Th
 File | Method | Input | Output 
 ---|---|---|---
 Workspace.cs | RefreshSyntaxTree() | FileCompiler fileCompiler, bool forceRefresh = false  | void
-CompilationUnit.cs | ProduceTemporarySemanticDocument() | bool useAntlrProgramParsing  | void *but it will create a temporary nodes snapshot*
+CompilationUnit.cs | ProduceTemporarySemanticDocument() |  | void *but it will create a temporary nodes snapshot*
 
 ### Step 2 - Refresh ProgramClassDocument (CrossCheck Phase)
 After creating a temporary semantic snapshot containing all the new Nodes, this step will do the CrossCheck phase of TypeCobol Parser. 
