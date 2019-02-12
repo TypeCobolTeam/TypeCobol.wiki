@@ -37,7 +37,7 @@ FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCo
 **Goals**: This step is going to refresh the CodeElements of the CompilationDocument.  
 Refreshing CodeElements can be done incrementally by
 
-- First incrementally refreshing Tokens using the method CompilationDocument.UpdateTokensLines(...). **This method ensure that all lines having the tokens updated, will also have their code element reset to null, so that incremental parsing of CodeElement will also invalidate these lines.** This method uses another method  *ScannerStep.ScanTextLinesChanges(...)* which does the main job of incrementally updating text lines changed. The incremental scanning algorithm will be described in [#1277](https://github.com/TypeCobolTeam/TypeCobol/issues/1277).
+- First incrementally refreshing Tokens using the method CompilationDocument.UpdateTokensLines(...). **This method ensure that all lines having the tokens updated, will also have their code element reset to null, so that incremental parsing of CodeElement will also invalidate these lines.** This method uses another method  *ScannerStep.ScanTextLinesChanges(...)* which does the main job of incrementally updating text lines changed. The incremental scanning algorithm will be described in [#1277](https://github.com/TypeCobolTeam/TypeCobol/issues/1277). The main idea behind incremental scanning is to associated a state at each line and to parse previous line until the the state does not change anymore and to parse lines that follow until the state and tokens no longer change.
 
 
 
