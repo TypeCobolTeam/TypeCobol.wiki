@@ -35,6 +35,10 @@ Workspace.cs | UpdateSourceFile() | List(TextChangedEvent) | void
 FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCopy, bool useAntlrProgramParsing | void
 
 **Goals**: This step is going to refresh the CodeElements of the CompilationDocument.  
+Refreshing CodeElements can be done incrementally by
+
+- First incrementally refreshing Tokens using the method CompilationDocument.UpdateTokensLines(...). **This method ensure that all lines having the tokens updated, will also have their code element reset to null, so that incremental parsing of CodeElement will also invalidate these lines.** 
+
 
 ***
 
