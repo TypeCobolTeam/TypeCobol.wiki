@@ -49,6 +49,7 @@
 
 **TypeCobol architecture**
   * [[Main phases|TypeCobolMainPhases]]
+  * [[How to extend the grammar and semantic check (full example) | ExtendFormalizedComment]]
   * [[File|TypeCobolFile]]
     * [[Find on disk|TypeCobolFileLocation]]
     * [[Encoding|TypeCobolFileEncoding]]
