@@ -37,7 +37,7 @@ FileCompiler.cs | CompileOnce() | ExecutionStep? exec2Step, bool haltOnMissingCo
 **Goals**: This step is going to refresh the CodeElements of the CompilationDocument.  
 Refreshing CodeElements can be done incrementally by
 
-- First incrementally refreshing lines Tokens using the method**_ CompilationDocument.UpdateTokensLines(...)_**. **This method ensure that all lines having their tokens updated, will also have their code element reset to null, so that incremental parsing of CodeElement will also invalidate these lines.** 
+- First incrementally refreshing lines Tokens using the method _CompilationDocument.UpdateTokensLines(...)_. **This method ensure that all lines having their tokens updated, will also have their code element reset to null, so that incremental parsing of CodeElement will also invalidate these lines.** 
 
 
 ***
