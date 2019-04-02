@@ -2,7 +2,6 @@
 
 ## Current known bugs that will be fixed soon
 * Continuation line doesn't  works if the last character of the previous line ends with a quote (`'`).
-* Variables named `EBCDIC`, `PROCESS` or `ELEMENT`
 
 ## Current known bugs
 * `EXEC SQL INCLUDE` on multiple line.  `EXEC SQL INCLUDE` on the same line works fine.
