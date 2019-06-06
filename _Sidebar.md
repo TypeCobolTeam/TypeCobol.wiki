@@ -48,6 +48,7 @@
   * [[How to read data from a program|How-to-read-data-from-a-program]]
 
 **TypeCobol architecture**
+  * [[Glossary|ArchitectureGlossary]]
   * [[Main phases|TypeCobolMainPhases]]
   * [[How to extend the grammar and semantic check (full example) | https://github.com/TypeCobolTeam/TypeCobol/issues/1176]]
   * [[File|TypeCobolFile]]
