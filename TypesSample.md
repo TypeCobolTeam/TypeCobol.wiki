@@ -1,5 +1,5 @@
 # Types
-Here's a sample type created with TypeCobol.
+Here's a sample of typedef created with TypeCobol.
 ```cobol
        01 DateJulian TYPEDEF STRICT PUBLIC.
          10 YYYY PIC 9(04).
