@@ -1,4 +1,4 @@
-## Prerequisites
+# Prerequisites
 
 Our project is [hosted on GitHub](https://github.com/TypeCobolTeam/TypeCobol). [GitHub](https://github.com/) is a glorified front-end to a source control repository called Git. So, there are a few things you should know:
 * [What is a Version Control System?](https://en.wikipedia.org/wiki/Version_control)
@@ -9,7 +9,7 @@ Our project is [hosted on GitHub](https://github.com/TypeCobolTeam/TypeCobol). [
 If you're okay with that, cheers!
 Here, take this [cute cheat sheet](http://rogerdudler.github.io/git-guide/) so we keep everything in mind, and we shall begin!
 
-## <a name="requests">About pull requests</a>
+# <a name="requests">About pull requests</a>
 
 If you are interested in contributing to the TypeCobol project, but you don't belong to the TypeCobolTeam [[organization|https://github.com/blog/674-introducing-organizations]], you have to use Github [pull requests](https://help.github.com/articles/using-pull-requests) feature. This is how it works for our project:
 
@@ -27,7 +27,7 @@ If you are interested in contributing to the TypeCobol project, but you don't be
 6. If your modification is all good, a TypeCobol Team member will **Merge** your pull request.
 
 
-#### And if my pull request is not good ?
+## And if my pull request is not good ?
 
 Discussion between you and the TypeCobolTeam members will ensue.
 This discussion can happen either:
@@ -37,7 +37,7 @@ This discussion can happen either:
 
 We will hopefuly be able to solve together the points preventing your pull request to be merged as is. That's how social programming works!
 
-##### Best case scenario
+### Best case scenario
 
 If your PR can be merged with our `master`'s HEAD without any conflict, you will directly appear in the repository commits history. There will be a "merge commit" by the TypeCobolTeam member who analysed your pull request, but the commit(s) grouped in your pull request will be yours.
 
@@ -57,14 +57,19 @@ And this is how it will look like:
  width="900" alt="Easy merge screenshot">
 **laurentprudhon**'s pull request could be merged without any conflict by **wiztigers**.
 
-##### Worst case scenario
+### Worst case scenario
 
 If your pull request cannot be merged "as is" because of conflicts between our `develop`'s HEAD and the code proposed by your pull request, we'll have corrections to do. In many cases, this will mean solve conflicts in a way that prevents your original commits to be kept untouched.
 
 
 That's why it is always better that you make sure your pull request can be merged in our `develop` without any conflict.
 
-## <a name="specific">Integration of user-specific features</a>
+
+## Rebase 
+If the commits of your PR contains a lot of noise, we may ask you to create a new PR with a rewritten history.
+See [commits guidelines](https://github.com/TypeCobolTeam/TypeCobol/wiki/CommitRules) 
+
+# <a name="specific">Integration of user-specific features</a>
 
 One of our main goals is to make TypeCobol extensible, so any user can provide its own features or behaviours without the need to modify the core software. However there might be cases when this is not possible. We can then have a discussion about how TypeCobol can solve your problem.
 
