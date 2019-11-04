@@ -13,12 +13,18 @@ Here, take this [cute cheat sheet](http://rogerdudler.github.io/git-guide/) so w
 
 If you are interested in contributing to the TypeCobol project, but you don't belong to the TypeCobolTeam [[organization|https://github.com/blog/674-introducing-organizations]], you have to use Github [pull requests](https://help.github.com/articles/using-pull-requests) feature. This is how it works for our project:
 
-1. Create an issue describing what you want to do, labelling this issue with the _proposal_ label. Discussion ensues. If accepted by the TypeCobol Team, the issue gets the _enhancement_ label (see [[Issues lifecycle|IssueLifeCycle]] for more details).
+1. Create an issue describing what you want to do or use an existing issue. Discussion ensues.
 2. [[Fork|https://help.github.com/articles/fork-a-repo/]] the TypeCobol Repository.
 3. Hack the code as desired. Altough it is not mandatory, we suggest you do it in a branch of your repository: this allows you to work on different features inside a given repository. Don't forget to implement unit tests!
-4. **Open** a pull request.
+4. **Open** a pull request against the _develop_ branch
 5. Your pull request will then be analyzed by TypeCobol Team members at the earliest opportunity.
+  - Code is reviewed by at least 1 person and 2 different roles:
+      - A C# developer
+      - A Cobol developer
+  - By default all active TypeCobol developers will review the PR
+  - A reviewer can remove itself from a PR if he feels that he's no added value. 
 6. If your modification is all good, a TypeCobol Team member will **Merge** your pull request.
+
 
 #### And if my pull request is not good ?
 
@@ -29,15 +35,6 @@ This discussion can happen either:
 * directly [under specific lines of code](https://help.github.com/articles/commenting-on-the-diff-of-a-pull-request/)
 
 We will hopefuly be able to solve together the points preventing your pull request to be merged as is. That's how social programming works!
-
-#### About authorship
-
-When you submit your code to our repo, giving credit where it's due is the least we can do.
-
-In any case, the issue and pull requests page will leave no doubt that you are the real author of a given feature or bugfix.
-
-You *should* appear in the repository commits history, too.
-However, due to git inner workings, this can be more tricky than it seems.
 
 ##### Best case scenario
 
@@ -61,9 +58,10 @@ And this is how it will look like:
 
 ##### Worst case scenario
 
-If your pull request cannot be merged "as is" because of conflicts between our `master`'s HEAD and the code proposed by your pull request, we'll have corrections to do. In many cases, this will mean solve conflicts in a way that prevents your original commits to be kept untouched.
+If your pull request cannot be merged "as is" because of conflicts between our `develop`'s HEAD and the code proposed by your pull request, we'll have corrections to do. In many cases, this will mean solve conflicts in a way that prevents your original commits to be kept untouched.
 
-That's why it is always better that you make sure your pull request can be merged in our `master` without any conflict.
+
+That's why it is always better that you make sure your pull request can be merged in our `develop` without any conflict.
 
 ## <a name="specific">Integration of user-specific features</a>
 
