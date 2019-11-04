@@ -21,6 +21,7 @@ If you are interested in contributing to the TypeCobol project, but you don't be
   - Code is reviewed by at least 1 person and 2 different roles:
       - A C# developer
       - A Cobol developer
+  - Big PR which changes a lot of fundemantal aspects must be reviewed by all C# developers
   - By default all active TypeCobol developers will review the PR
   - A reviewer can remove itself from a PR if he feels that he's no added value. 
 6. If your modification is all good, a TypeCobol Team member will **Merge** your pull request.
