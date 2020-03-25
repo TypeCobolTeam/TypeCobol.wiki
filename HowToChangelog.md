@@ -1,21 +1,16 @@
 # Overview
 
-The changelog is the summary of every commit within the new release.
+The text of the release must specify what is new and what have been fixed in the associated milestone. You can use this MarkDown template to describe the tag:
+```
+**A short description to explain the main goal of this release**
 
-The Changelog should outline the different enhancements and bug fixes featured in the release. This should be organized in different paragraph, for example:
+# New
+- Description of issue (#IssueNumber)
 
-### News
-- Added control on ... #xxxx
-- ..                   #xxxx
+# Fixed
+- Description of issue (#IssueNumber)
 
-### Bug fixes
-- Completion on end keyword...   #xxxx
-- ...
-
-### Error handling
-- Error on multiple index iteration ... #xxx
-
-
+```
 # How to create the changelog
 
 The following steps may be followed as to produce a proper changelog
