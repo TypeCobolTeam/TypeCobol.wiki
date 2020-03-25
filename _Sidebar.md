@@ -76,3 +76,4 @@
 * [[Git branching model|BranchingModel]]
 * [[Commit guidelines|CommitRules]]
 * [[How to create a release|HowToRelease]]
+* [[How to create a changelog|HowToChangelog]]
