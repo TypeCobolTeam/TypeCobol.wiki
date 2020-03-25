@@ -26,7 +26,9 @@ Command Line Interface (TypeCobol.CLI)
 |     h     | help               |       N       | ----               |                  | Output a usage message and exit.
 |     V     | version            |       N       | ----               |                  | Output the version number of " + PROGNAME + " and exit.
 |     p     | pipename           |       N       | string             | TypeCobol.Server | Pipename used if running as server. Default: "TypeCobol.Server"
-|     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move and Initialize statements that target a COPY.
+|     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move 
+and Initialize statements that target a COPY.
+|     zcr   |zcallreport         |       N       | {PATH}              |                 | {PATH} to report of all program called by zcallpgm.
 
 (1): multiple paths can be specified. - (2): create the directory and file if they does not exist.
 
