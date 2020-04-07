@@ -5,6 +5,7 @@
 4. Create a PR from this branch to master. The description of this PR will already contains the text of the release.
 5. Someone else approve the PR
    - Wait for AppVeyor to complete
+   - Merge into Master once PR is validated
 6. Create a release from master (tag) with the text used in the PR
 7. Close the milestone
 
@@ -40,7 +41,7 @@ The following steps may be followed as to produce a proper changelog
 When you create a tag on the master. AppVeyor will detect and make a special build:
  - Compile and run tests
  - Package the solution: a zip for the configuration `Release` and one zip for the configuration `EI_Release`
- - Package the sour code
+ - Package the source code
 
 ** Warning AppVeyor will erase the description of the release, so you have to put it again after the build is complete.**
 ** Always put the description before creating the release (even if AppVeyor will delete it), because a mail is sent to all users watching the project with the description of the release.**
