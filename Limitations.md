@@ -34,7 +34,7 @@ Following Replace is working:
 # Things that will certainly remains forever
 ### Cobol parsing known limitations
 
-* Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on Cobol V5 specs.
+* Some old syntax are not supported (ex: `COPY SUPPRESS copyname`) we are based on IBM Cobol V6.1 specs.
 
 **The following cases are allowed by Cobol reference but will not be accepted:**
 * Paragraph and variables identifiers which contains only numeric characters. For example, `01.` is a valid data description entry but can also be a paragraph name.
