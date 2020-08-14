@@ -1,5 +1,10 @@
 # Git commit rules
 
+_Following rules apply for "official" branches._
+
+_You can always use more "personal/temporary" branches to save your code and/or share code with your teammates before you go on vacation._
+_On these "personal/temporary" branches, there is no specific rules._
+
 ## In a nutshell
 - A commit must not fail a build. Most important!
 - Don't Commit Half-Done Work
