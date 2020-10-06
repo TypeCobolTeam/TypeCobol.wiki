@@ -2,7 +2,7 @@
 1. Be sure that all commits of the milestone are present in branch develop
 2. Create a branch from develop. The name of the branch is `vX.Y.Z` (eg. `v1.2.5`)
 3. Test the branch
-4. Create a PR from this branch to master. The description of this PR will already contains the text of the release.
+4. Create a PR from this branch to master. The description of this PR will already contain the text of the release.
 5. Someone else approve the PR
    - Wait for AppVeyor to complete
    - Merge into Master once PR is validated
