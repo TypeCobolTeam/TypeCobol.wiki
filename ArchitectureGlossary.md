@@ -21,3 +21,5 @@ Example:
 move Var1 to Var2
 ```
 On the first line: `01`, `Var1`, `pic`, `X`, `.` are tokens.
+
+## SyntaxProperty
