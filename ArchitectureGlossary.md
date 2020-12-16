@@ -32,6 +32,14 @@ The `GLOBAL` keyword will be turned into a `SyntaxProperty<bool>` which associat
 See classes : `TypeCobol.Compiler.CodeElements.SyntaxProperty` and `TypeCobol.Compiler.Parser.CodeElementBuilder`
 
 ## SymbolDefinition
+Example:
+```cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. MyPgm1.
+```
+The token `MyPgm1` will be turned into a `SymbolDefinition` with a type of `ProgramName`. The `SymbolDefinition` class associates a name (materialized by a token) with basic type information indicating the nature of the definition.
+See classes : `TypeCobol.Compiler.CodeElements.SymbolDefinition` and `TypeCobol.Compiler.Parser.CobolWordsBuilder`
+
 ## SymbolReference
 ## StorageArea
 ## Variable
