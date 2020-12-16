@@ -2,7 +2,7 @@ Some definitions useful to understand the main concepts of TypeCobol:
 
 |Concept|Definition|
 |--|--|
-|Token|| 
+|Token|Elementary text part of source code. A token cannot be subdivided, tokens are produced during Scanning step| 
 |SyntaxProperty|Used to associate a Token to a value. It's especially useful for codegen and languageServer| 
 |SymbolDefinition|One or more token used to **define** something. It can be a variable, a program name, a file name, ...|
 |SymbolReference|One or more token used to **reference** something. It can be a variable, a program name, a file name, ...|
@@ -21,6 +21,19 @@ Example:
 move Var1 to Var2
 ```
 On the first line: `01`, `Var1`, `pic`, `X`, `.` are tokens.
-See class : ...
+See classes : `TypeCobol.Compiler.Scanner.Token` and `TypeCobol.Compiler.Scanner.Scanner`
 
 ## SyntaxProperty
+Example:
+```cobol
+01 Var1 PIC X(02) GLOBAL.
+```
+The `GLOBAL` keyword will be turned into a `SyntaxProperty<bool>` which associates the `GLOBAL` keyword with the logical value `true`. It materializes the presence of the GLOBAL modifier for this data definition.
+See classes : `TypeCobol.Compiler.CodeElements.SyntaxProperty` and `TypeCobol.Compiler.Parser.CodeElementBuilder`
+
+## SymbolDefinition
+## SymbolReference
+## StorageArea
+## Variable
+## CodeElement
+## Node
