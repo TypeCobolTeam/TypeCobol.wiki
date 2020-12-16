@@ -77,6 +77,18 @@ END-IF
 ```
 `IF var1 = 'C' THEN`, `DISPLAY "OK"`, `ELSE`, `DISPLAY "KO"` and `END-IF` are all distinct `CodeElement` instances. Usually a `CodeElement` spans a single line of code, it is an intermediate structured representation between Tokens and Nodes. Unlike a `Node`, a `CodeElement` has no parent-children relationships but it already captures the nature of statements or declarations. Here the two `DISPLAY` lines are described as `DisplayStatement` code elements, both using a literal variable.
 CodeElements are produced during the SyntaxCheck step.
-See classes : `TypeCobol.Compiler.CodeElements.CodeElement` and its derived classes, `TypeCobol.Compiler.Parser.CobolStatementsBuilder`
+See classes : `TypeCobol.Compiler.CodeElements.CodeElement` and its derived classes, `TypeCobol.Compiler.Parser.CobolStatementsBuilder`, `TypeCobol.Compiler.Parser.CodeElementsParserStep`
 
 ## Node
+Example:
+```cobol
+IF var1 = 'C' THEN
+   DISPLAY "OK"
+ELSE
+   DISPLAY "KO"
+END-IF
+```
+Using the same example as above, the whole code is turned into a `Node`, the `If` node produced here has 3 children a `Then` node, an `Else` node and an `End` node. `Then` and `Else` nodes contains each one children which are theire respective display statements. The condition is located on the root `If` node.
+Nodes are the final structured representation of a Cobol program, in fact the whole source file is represented as a single Node object, this root node is the AST - Abstract Syntax Tree of the supplied source code.
+Nodes are produced during the SemanticCheck step.
+See classes : `TypeCobol.Compiler.Nodes.Node` and its derived classes, `TypeCobol.Compiler.CupParser.NodeBuilder.ProgramClassBuilder`, `TypeCobol.Compiler.Parser.ProgramClassParserStep`
