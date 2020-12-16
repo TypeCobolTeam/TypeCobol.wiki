@@ -56,6 +56,7 @@ Example:
 MOVE var1 TO var2
 ```
 Both `var1` and `var2` are `Variable` objects using a `StorageArea`. A `StorageArea` object is defined primarily by a `SymbolReference` and two booleans `IsReadFrom` and `IsWrittenTo` indicating how the data is used in the current context. So here `var1` is read and `var2` is written.
+See classes : `TypeCobol.Compiler.CodeElements.StorageArea` and `TypeCobol.Compiler.Parser.CobolExpressionsBuilder`
 
 ## Variable
 ## CodeElement
