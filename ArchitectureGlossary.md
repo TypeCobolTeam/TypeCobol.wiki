@@ -41,6 +41,13 @@ The token `MyPgm1` will be turned into a `SymbolDefinition` with a type of `Prog
 See classes : `TypeCobol.Compiler.CodeElements.SymbolDefinition` and `TypeCobol.Compiler.Parser.CobolWordsBuilder`
 
 ## SymbolReference
+Example:
+```cobol
+PERFORM para-1 THRU para-4
+```
+Both `para-1` and `para-4` tokens will be turned into `SymbolReference` instances. Just like `SymbolDefinition`, a type is associated with the reference to describe the nature of the name used. Here the names are ambiguous because `para-1` and `para-4` may refer to paragraphs or sections.
+See classes : `TypeCobol.Compiler.CodeElements.SymbolReference` and `TypeCobol.Compiler.Parser.CobolWordsBuilder`
+
 ## StorageArea
 ## Variable
 ## CodeElement
