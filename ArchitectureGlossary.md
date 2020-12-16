@@ -49,6 +49,14 @@ Both `para-1` and `para-4` tokens will be turned into `SymbolReference` instance
 See classes : `TypeCobol.Compiler.CodeElements.SymbolReference` and `TypeCobol.Compiler.Parser.CobolWordsBuilder`
 
 ## StorageArea
+Example:
+```cobol
+01 var1 PIC X.
+01 var2 PIC X.
+MOVE var1 TO var2
+```
+Both `var1` and `var2` are `Variable` objects using a `StorageArea`. A `StorageArea` object is defined primarily by a `SymbolReference` and two booleans `IsReadFrom` and `IsWrittenTo` indicating how the data is used in the current context. So here `var1` is read and `var2` is written.
+
 ## Variable
 ## CodeElement
 ## Node
