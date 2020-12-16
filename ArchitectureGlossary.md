@@ -59,5 +59,12 @@ Both `var1` and `var2` are `Variable` objects using a `StorageArea`. A `StorageA
 See classes : `TypeCobol.Compiler.CodeElements.StorageArea` and `TypeCobol.Compiler.Parser.CobolExpressionsBuilder`
 
 ## Variable
+Example:
+```cobol
+MOVE 'A' TO var1
+```
+Both the literal `'A'` and `var1` are represented as `Variable` objects for this statement. `Variable` objects are abstractions for all items manipulated inside a given Cobol statement. Here `'A'` will be defined with an `AlphanumericValue` and the `IsLiteral` property will be true, whereas `var1` will get a `StorageArea` pointing to the 'var1' symbol.
+See classes : `TypeCobol.Compiler.CodeElements.Variable` and `TypeCobol.Compiler.Parser.CobolExpressionsBuilder`
+
 ## CodeElement
 ## Node
