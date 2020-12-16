@@ -67,4 +67,15 @@ Both the literal `'A'` and `var1` are represented as `Variable` objects for this
 See classes : `TypeCobol.Compiler.CodeElements.Variable` and `TypeCobol.Compiler.Parser.CobolExpressionsBuilder`
 
 ## CodeElement
+Example:
+```cobol
+IF var1 = 'C' THEN
+   DISPLAY "OK"
+ELSE
+   DISPLAY "KO"
+END-IF
+```
+`IF var1 = 'C' THEN`, `DISPLAY "OK"`, `ELSE`, `DISPLAY "KO"` and `END-IF` are all distinct `CodeElement` instances. Usually a `CodeElement` spans a single line of code, it is an intermediate structured representation between Tokens and Nodes. Unlike a `Node`, a `CodeElement` has no parent-children relationships but it already captures the nature of statements or declarations. Here the two `DISPLAY` lines are described as `DisplayStatement` code elements, both using a literal variable.
+See classes : `TypeCobol.Compiler.CodeElements.CodeElement` and its derived classes, `TypeCobol.Compiler.Parser.CobolStatementsBuilder`
+
 ## Node
