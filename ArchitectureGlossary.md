@@ -20,7 +20,7 @@ Example:
 01 Var2 pic X.
 move Var1 to Var2
 ```
-On the first line: `01`, `Var1`, `pic`, `X`, `.` are tokens.
+On the first line: `01`, `Var1`, `pic`, `X`, `.` are tokens. The Move statement is made of 4 significative tokens `move`, `Var1`, `to` and `Var2`, all of which separated by space-separator tokens
 
 See classes : `TypeCobol.Compiler.Scanner.Token` and `TypeCobol.Compiler.Scanner.Scanner`
 
