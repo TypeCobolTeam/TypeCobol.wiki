@@ -29,6 +29,7 @@ Command Line Interface (TypeCobol.CLI)
 |     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move and Initialize statements that target a COPY.
 |     zcr   |zcallreport         |       N       | {PATH}              |                 | {PATH} to report of all program called by zcallpgm.
 | ie        |inputencoding       |       N       |  name                | | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie "Windows-1252".
+|     cfg   |cfgbuid         |       N       | ----              |                 | Standard CFG build.
 
 (1): multiple paths can be specified. - (2): create the directory and file if they does not exist.
 
