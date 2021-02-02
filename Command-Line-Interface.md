@@ -29,7 +29,10 @@ Command Line Interface (TypeCobol.CLI)
 |     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move and Initialize statements that target a COPY.
 |     zcr   |zcallreport         |       N       | {PATH}              |                 | {PATH} to report of all program called by zcallpgm.
 | ie        |inputencoding       |       N       |  name                | | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie "Windows-1252".
+|     glm   |genlinemap         |       N       | {PATH}             |                 | {PATH} to an output file where line mapping will be generated.
+|     log     | logfilepath        |       N       | {PATH}          |                  | {PATH} to TypeCobol.CLI.log log file
 |     cfg   |cfgbuid         |       N       | ----              |                 | Standard CFG build.
+|     ca   |customanalyzer         |       N       | {PATH}             |                 | {PATH} to a custom DLL file containing code analyzers. This option can be specified more than once.
 
 (1): multiple paths can be specified. - (2): create the directory and file if they does not exist.
 
