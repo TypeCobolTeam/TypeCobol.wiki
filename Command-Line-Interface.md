@@ -13,7 +13,7 @@ Command Line Interface (TypeCobol.CLI)
 |     hc    | haltonmissingcopy  |       N       | {PATH}(2)          |                  | HaltOnMissing Copy will generate a file to list all the absent copies
 |     ets   | exectostep         |       N       | [0-5]/string       |	Generate(5)      | ExecToStep will execute TypeCobol Compiler until the included given step (Scanner/0, Preprocessor/1, SyntaxCheck/2, SemanticCheck/3, CrossCheck/4, Generate/5)
 |     e     | encoding           |       N       | "rdz"/"zos"/"utf8" |	rdz              | {ENCODING} of the file(s) to parse. It can be one of "rdz" (this is the default), "zos" or "utf8". If this option is not present, the parser will attempt to guess the {ENCODING} automatically
-|     ie    | inputencoding      |       N       | "rdz"/"zos"/"utf8" |	rdz              | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie \"Windows-1252\".
+|     ie    | inputencoding      |       N       | string |	rdz              | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie \"Windows-1252\".
 |     y     | intrinsic          |       N       | {PATH}1            |                  | {PATH} to intrinsic definitions to load. This option can be specified more than once
 |     c     | copies             |       N       | {PATH}1            |                  | Folder where COBOL copies can be found. This option can be specified more than once
 |     dp    | dependencies       |       N       | {PATH}1            |                  | Path to folder containing programs to load and to use for parsing a generating the input program
@@ -26,11 +26,13 @@ Command Line Interface (TypeCobol.CLI)
 |     1     | once               |       N       | ----               |                  | Parse one set of files and exit. If present, this option does NOT launch the server.
 |     h     | help               |       N       | ----               |                  | Output a usage message and exit.
 |     V     | version            |       N       | ----               |                  | Output the version number of " + PROGNAME + " and exit.
-|     p     | pipename           |       N       | string             | TypeCobol.Server | Pipename used if running as server. Default: "TypeCobol.Server"
+|     p     | pipename           |       N       | string             | TypeCobol.Server | Pipename used if running as server. Default: "TypeCobol.Server".
+|     alr   | antlrprogparse     |       N       | ----               |                  | Use ANTLR to parse a program.
 |     cmr   | copymovereport     |       N       | {PATH}             |                  | {PATH} to Report all Move and Initialize statements that target a COPY.
 |     zcr   |zcallreport         |       N       | {PATH}              |                 | {PATH} to report of all program called by zcallpgm.
-| ie        |inputencoding       |       N       |  name                | | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie "Windows-1252".
+|     dcs   |disablecopysuffixing  |       N       | ----              |                 | Deactivate Euro-Information suffixing.
 |     glm   |genlinemap         |       N       | {PATH}             |                 | {PATH} to an output file where line mapping will be generated.
+|  diag.cea |diagnostic.checkEndAlignment|       N       | string             |                 | Indicate level of check end aligment: warning, error, info, ignore.
 |     log     | logfilepath        |       N       | {PATH}          |                  | {PATH} to TypeCobol.CLI.log log file
 |     cfg   |cfgbuid         |       N       | ----              |                 | Standard CFG build.
 |     ca   |customanalyzer         |       N       | {PATH}             |                 | {PATH} to a custom DLL file containing code analyzers. This option can be specified more than once.
