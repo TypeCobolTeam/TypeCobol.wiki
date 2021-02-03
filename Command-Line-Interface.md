@@ -13,6 +13,7 @@ Command Line Interface (TypeCobol.CLI)
 |     hc    | haltonmissingcopy  |       N       | {PATH}(2)          |                  | HaltOnMissing Copy will generate a file to list all the absent copies
 |     ets   | exectostep         |       N       | [0-5]/string       |	Generate(5)      | ExecToStep will execute TypeCobol Compiler until the included given step (Scanner/0, Preprocessor/1, SyntaxCheck/2, SemanticCheck/3, CrossCheck/4, Generate/5)
 |     e     | encoding           |       N       | "rdz"/"zos"/"utf8" |	rdz              | {ENCODING} of the file(s) to parse. It can be one of "rdz" (this is the default), "zos" or "utf8". If this option is not present, the parser will attempt to guess the {ENCODING} automatically
+|     ie    | inputencoding      |       N       | "rdz"/"zos"/"utf8" |	rdz              | Allows to change default encoding when used with RDZ format. Specify a valid encoding name, example : -ie \"Windows-1252\"."
 |     y     | intrinsic          |       N       | {PATH}1            |                  | {PATH} to intrinsic definitions to load. This option can be specified more than once
 |     c     | copies             |       N       | {PATH}1            |                  | Folder where COBOL copies can be found. This option can be specified more than once
 |     dp    | dependencies       |       N       | {PATH}1            |                  | Path to folder containing programs to load and to use for parsing a generating the input program
