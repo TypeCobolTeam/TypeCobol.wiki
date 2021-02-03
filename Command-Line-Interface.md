@@ -67,34 +67,29 @@ TypeCobol.CLI.exe -1 -i PGM1.cbl -o PGM1.out.cbl -e rdz -d error.txt --haltonmis
 _____________________________________________________________________________________________________________________________________________________________________________________________________________________________
 |	Error code	|			Name			|											Message																																	|
 |-----------|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|	   0	|			Success			|																																													|
-|			|							|																																													|
-|	   1	|			Warning			|																																													|
-|			|							|																																													|
+|	   0	|			Success			|
+|	   1	|			Warning			|
 |	1000	|	ParsingDiagnostics		|	Syntax or semantic error in one or more input file.																																|
 |	1001	|	OutputFileError			|	The number of output files must be equal to the number of input files.																											|
 |	1002	|	MissingCopy				|	Use of option --haltonmissingcopy and at least one COPY is missing.																												|
 |	1003	|	GenerationError			|	Error during Code generatio.																																					|
 |	1004	|	FatalError				|	Not managed error.																																								|
-|	1005	|	UnexpectedParamError	|	Unexpected parameter given.																																						|
-|			|							|																																													|
-|	1010	|	InputFileMissing		|	Input file(s) are required.  																																					|
-|	1011	|	OutputFileMissing		|	Output are required in execution to generate step.																																|
-|	1012	|	SkeletonMissing			|	Skeleton file is required in execution to generate step.																														|
-|			|							|																																													|
-|	1020	|	InputFileError			|	Input files given are unreachable.																																			|
-|	1021	|	OutputFileErrorBis		|	Output paths given are unreachable.																																			|
-|	1022	|	ErrorFileError			|	Error diagnostics path is unreachable.																																			|
-|	1023	|	SkeletonFileError		|	Skeleton file is unreachable.																																					|
-|	1024	|	HaltOnMissingCopyError	|	Missing copy path given is unreachable.																																		|
+|	1005	|	UnexpectedParamError	        |	Unexpected parameter given.						|
+|	1010	|	InputFileMissing		|	Input file(s) are required.  						|
+|	1011	|	OutputFileMissing		|	Output are required in execution to generate step.	                |
+|	1020	|	InputFileError			|	Input files given are unreachable.					|
+|	1021	|	OutputFileErrorBis		|	Output paths given are unreachable.					|
+|	1022	|	ErrorFileError			|	Error diagnostics path is unreachable.					|
+|	1024	|	HaltOnMissingCopyError	        |	Missing copy path given is unreachable.				        |
 |	1025	|	ExecToStepError			|	Unexpected parameter given for ExecToStep. Accepted parameters are "Scanner"/0, "Preprocessor"/1, "SyntaxCheck"/2, "SemanticCheck"/3, "CrossCheck"/4, "Generate"/5(default).	|
 |	1026	|	EncodingError			|	Unexpected parameter given for encoding	option. Accepted parameters are "rdz"(default), "zos", "utf8".  																		|
 |	1027	|	IntrinsicError			|	Intrinsic files given are unreachable.																																			|
 |	1028	|	CopiesError				|	Copies files given are unreachable.																																				|
 |	1029	|	DependenciesError		|	Dependencies files given are unreachable.																																		|
 |	1030	|	MaxDiagnosticsError		|	Maximum diagnostics	have to be an integer.																																		|
-|	1031	|	OutputFormatError		|	Unexpected parameter given for Output format option. Accepted parameters are Cobol85/0(default), PublicSignature/1, MixedTransform/3.																|
-|	1032	|	ExpandingCopyError		|	Expanding copy path given is unreachable.																															|
-|	1033	|	ExtractusedCopyError	|	Extractused copy path given is unreachable.																																	|
-|			|							|																																													|
-|	9999	|	MultipleErrors			|
+|	1031	|	OutputFormatError	|	Unexpected user input for outputFormat option	|
+|	1032	|	ExpandingCopyError      |	Expanding copy path given is unreachable.       |
+|	1033	|	ExtractusedCopyError	|	Extractused copy path given is unreachable.     |
+|	1034	|	LogFileError       	|	Wrong log path given.                           |
+|	1035	|	CustomAnalyzerFileError |	Invalid path to custom analyzer DLL file.       |
+|	9999	|	MultipleErrors	        |                                                       |
